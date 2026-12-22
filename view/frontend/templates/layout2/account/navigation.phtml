@@ -1,0 +1,89 @@
+<?php
+    $isPartner= $block->helper->isUserLoggedIn();
+    $isAdmin= $block->helper->isAdminLoggedIn();
+    $magentoCurrentUrl = $block->getCurrentUrl();
+    $cartItemCount = $block->getitemNotificationCount();
+?>
+<nav data-mage-init='{"Loom_VMS/js/sellerNavigation": {}}' class="wk-mp-menu wk-mp-main">
+    <ul id="wk-mp-nav">
+        <!-- if vendor logged in -->
+        <?php if ($isPartner): ?>
+            
+                <li class="wk-mp-item-dashboard level-0 <?= /* @noEscape */ strpos($magentoCurrentUrl, 'vms/account/dashboard')? "current active":"";?>" id="wk-mp-menu-dashboard" >
+                    <a href="<?= $block->escapeUrl($block->getUrl('vms/account/dashboard', ['_secure' => $this->getRequest()->isSecure()])); ?>" class="<?= /* @noEscape */ strpos($magentoCurrentUrl, 'vms/account/dashboard')? "active":"";?>">
+                        <span><?= /* @noEscape */ __('Dashboard') ?></span>
+                    </a>
+                </li>
+           
+            
+                <li class="nav item wk-mp-item-order level-0 <?= /* @noEscape */ strpos($magentoCurrentUrl, 'vms/order/history') ? "current active":"";?>" id="wk-mp-menu-order" >
+                    <a href="<?= $block->escapeUrl($block->getUrl('vms/order/history', ['_secure' => $this->getRequest()->isSecure()])); ?>" class="<?= /* @noEscape */ strpos($magentoCurrentUrl, 'vms/order/history') ? "active":"";?>">
+                        <span><?= /* @noEscape */ __('Orders') ?></span>
+                    </a>
+                </li>
+
+                <li class="nav notification-link item wk-mp-item-product level-0 <?= /* @noEscape */ strpos($magentoCurrentUrl, 'vms/order/bagitem') ? "current active":"";?>" id="wk-mp-menu-product" >
+                    <a href="<?= $block->escapeUrl($block->getUrl('vms/order/bagitem', ['_secure' => $this->getRequest()->isSecure()])); ?>" class="<?= /* @noEscape */ strpos($magentoCurrentUrl, 'vms/order/bagitems')? "active":"";?>">
+                        <span><?= /* @noEscape */ __('View Bag Items') ?></span>
+                    </a>
+                   
+                    <!-- cart item Notification -->
+                    <div class="notification-block">                      
+                        <span class="notification-count"><?= $block->escapeHtml($cartItemCount); ?></span>              
+                    </div>
+                    
+                    <!-- cart item Notification End -->
+                </li>
+            
+                <li class="nav item wk-mp-item-settings level-0 <?= /* @noEscape */ strpos($magentoCurrentUrl, 'vms/order/reprint') ? "current active":"";?>" id="wk-mp-menu-order" >
+                    <a href="<?= $block->escapeUrl($block->getUrl('vms/order/reprint', ['_secure' => $this->getRequest()->isSecure()])); ?>" class="<?= /* @noEscape */ strpos($magentoCurrentUrl, 'vms/order/reprint') ? "active":"";?>">
+                        <span><?= /* @noEscape */ __('Reprint Challan') ?></span>
+                    </a>
+                </li>
+
+                <li class="nav item wk-mp-item-order level-0 <?= /* @noEscape */ strpos($magentoCurrentUrl, 'vms/order/stocksheet') ? "current active":"";?>" id="wk-mp-menu-order" >
+                    <a href="<?= $block->escapeUrl($block->getUrl('vms/order/stocksheet', ['_secure' => $this->getRequest()->isSecure()])); ?>" class="<?= /* @noEscape */ strpos($magentoCurrentUrl, 'vms/order/stocksheet') ? "active":"";?>">
+                        <span><?= /* @noEscape */ __('Stock Sheet') ?></span>
+                    </a>
+                </li>
+
+            <?= $block->getChildHtml('layout2_seller_account_navigation');?>
+            <?= $block->getChildHtml('layout2_seller_account_navigation_settings_menu'); ?>
+        <?php endif; ?>
+
+        <!-- if admin logged in -->
+        <?php if($isAdmin) { ?>
+            <li class="wk-mp-item-dashboard level-0 <?= /* @noEscape */ strpos($magentoCurrentUrl, 'vms/admin_account/dashboard')? "current active":"";?>" id="wk-mp-menu-dashboard" >
+                <a href="<?= $block->escapeUrl($block->getUrl('vms/admin_account/dashboard', ['_secure' => $this->getRequest()->isSecure()])); ?>" class="<?= /* @noEscape */ strpos($magentoCurrentUrl, 'vms/admin_account/dashboard')? "active":"";?>">
+                    <span><?= /* @noEscape */ __('Dashboard') ?></span>
+                </a>
+            </li>
+        
+            <li class="nav item wk-mp-item-order level-0 <?= /* @noEscape */ strpos($magentoCurrentUrl, 'vms/admin_vendor/history') ? "current active":"";?>" id="wk-mp-menu-order" >
+                <a href="<?= $block->escapeUrl($block->getUrl('vms/admin_vendor/history', ['_secure' => $this->getRequest()->isSecure()])); ?>" class="<?= /* @noEscape */ strpos($magentoCurrentUrl, 'vms/admin_vendor/history') ? "active":"";?>">
+                    <span><?= /* @noEscape */ __('Vendor List') ?></span>
+                </a>
+            </li>
+
+            <li class="nav item wk-mp-item-product level-0 <?= /* @noEscape */ strpos($magentoCurrentUrl, 'vms/admin_challan/history') ? "current active":"";?>" id="wk-mp-menu-order" >
+                <a href="<?= $block->escapeUrl($block->getUrl('vms/admin_challan/history', ['_secure' => $this->getRequest()->isSecure()])); ?>" class="<?= /* @noEscape */ strpos($magentoCurrentUrl, 'vms/admin_challan/history') ? "active":"";?>">
+                    <span><?= /* @noEscape */ __('Delivery Challan') ?></span>
+                </a>
+            </li>
+
+            <!-- vendor return challan list -->
+            <li class="nav item wk-mp-item-settings level-0 <?= /* @noEscape */ strpos($magentoCurrentUrl, 'vms/admin_challan/returns') ? "current active":"";?>" id="wk-mp-menu-order" >
+                <a href="<?= $block->escapeUrl($block->getUrl('vms/admin_challan/returns', ['_secure' => $this->getRequest()->isSecure()])); ?>" class="<?= /* @noEscape */ strpos($magentoCurrentUrl, 'vms/admin_challan/returns') ? "active":"";?>">
+                    <span><?= /* @noEscape */ __('Vendor Returns') ?></span>
+                </a>
+            </li>
+
+             <!-- stock sheet form -->
+             <li class="nav item wk-mp-item-order level-0 <?= /* @noEscape */ strpos($magentoCurrentUrl, 'vms/admin_vendor/stockform') ? "current active":"";?>" id="wk-mp-menu-order" >
+                <a href="<?= $block->escapeUrl($block->getUrl('vms/admin_vendor/stockform', ['_secure' => $this->getRequest()->isSecure()])); ?>" class="<?= /* @noEscape */ strpos($magentoCurrentUrl, 'vms/admin_vendor/stockform') ? "active":"";?>">
+                    <span><?= /* @noEscape */ __('Stock Entry') ?></span>
+                </a>
+            </li>
+        <?php } ?>
+    </ul>
+</nav>

@@ -1,0 +1,85 @@
+<?php 
+    [$vendorModel, $challanColl] = $block->getReturnChallanDetails();
+    $rcNumber = '';
+    foreach($challanColl as $challan){
+        $rcNumber = $challan['rc_number'];
+        break;
+    }
+?>
+
+<div class="print-main">
+    <div class="vendor-details">
+        <span> LOOMIN TEXTILES PRIVATE LIMITED </span>
+        <span> A-35 WAZIRPUR INDUSTRIAL AREA EXCEPT GROUND FLOOR DELHI110052 </span>
+        <span> GSTIN:- 07AAFCL7567F1Z8 </span>
+        <span> State:- DELHI </span>
+    </div>
+    <div>
+        <h3 class="heading"> Delivery Challan (Vendor Returns) </h3>
+        <div>
+            <table class="rough-estimate">
+                <tr>
+                    <td colspan="2"> 
+                        <div> <span> Delivery Challan Barcode: 
+                        </span> <span class="barcode"><?= $rcNumber ?></span></div>                       
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span> Delivery Challan No: <?= $rcNumber ?> </span>
+                    </td>
+                    <td> 
+                        <span> Transport Mode: </span>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span> Date: <?= date('Y-m-d') ?></span>
+                    </td>
+                    <td>
+                        <span> Vehicle Number: </span>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span> State: DELHI</span>
+                    </td>
+                    <td>
+                        <span> Place of Supply: DELHI</span>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </div>
+    <div>
+        <table class="rough-estimate">
+            <thead>
+                <tr>
+                    <th>Bill To Party</th>
+                    <th>Ship To Party</th>
+                </tr>
+            </thead>
+            <tr>
+                <td>
+                    <span><?= $vendorModel->getbillingName() ?></span><br>
+                    <span><?= $vendorModel->getVendorName() ?></span><br>
+                    <span><?= $vendorModel->getBillingAddress() ?> </span><br>
+                    <span> State:- <?= $block->getStateName($vendorModel->getState()) ?></span><br>
+                    <span>GSTIN: <?= $vendorModel->getGstNumber() ?></span>
+                </td>
+                <td>
+                    <span><?= $vendorModel->getbillingName() ?></span><br>
+                    <span><?= $vendorModel->getVendorName() ?></span><br>
+                    <span><?= $vendorModel->getBillingAddress() ?> </span><br>
+                    <span> State:- <?= $block->getStateName($vendorModel->getState()) ?></span><br>
+                    <span>GSTIN: <?= $vendorModel->getGstNumber() ?></span>
+                </td>
+            </tr>
+        </table>
+    </div>  
+    <?php if($vendorModel->getState() == 'DL'){ ?>
+        <?= $block->getChildHtml('retrun_challan_cgst_item') ?>
+    <?php } else { ?>
+        <?= $block->getChildHtml('retrun_challan_igst_item') ?>
+    <?php } ?>       
+</div>

@@ -1,0 +1,50 @@
+.print-main{
+    border: 1px solid;
+}
+
+.vendor-details{
+    padding: 6px;
+    border: 1px solid;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    align-items: center;
+}
+
+.rough-estimate th, .rough-estimate td {
+    border: 1px solid;
+}
+
+.heading{
+    text-align: center;
+}
+
+.column.main{
+    width: 100% !important;
+}
+
+.barcode {
+    font-family: 'Libre Barcode 128', cursive;
+    font-size: 48px;
+}
+
+.watermark {
+    position: fixed;
+    top: 5%;
+    left: 15%;
+    width: 100%;
+    font-size: 283px;
+    color: rgba(0, 0, 0, 0.04);
+    transform: rotate(-30deg);
+    z-index: 9999;
+    pointer-events: none;
+    user-select: none;
+}
+
+@media print {
+    .watermark {
+        color: rgba(0, 0, 0, 0.04) !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}

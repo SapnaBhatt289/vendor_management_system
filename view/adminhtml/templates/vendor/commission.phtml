@@ -1,0 +1,106 @@
+<?php
+$remianingData = [];
+[$firstRow, $remianingData] = $block->getCommissionData();
+// if($firstRow){
+//     if($firstRow['max_price'] == '0.00'){
+//         $firstRow['max_price'] = 'And Above';
+//     }
+// }
+?>
+<span class="error-msg"></span>
+<fieldset class="fieldset">   
+    <div class="admin__control-table-wrapper" id="manage-options-panel" data-index="attribute_options_select_container">
+        <table class="admin__control-table wk-pricebody" data-index="attribute_options_select">
+            <thead>
+                <tr id="attribute-options-table">
+                    <!-- <th class="col-draggable"></th> -->
+                    <th class="col-default control-table-actions-th">
+                        <span><?= $block->escapeHtml(__('Commission Effective From')) ?></span>
+                    </th>
+                    <th class="col-default control-table-actions-th">
+                        <span><?= $block->escapeHtml(__('Commission Effective To')) ?></span>
+                    </th>
+                    <th class="col-default control-table-actions-th">
+                        <span><?= $block->escapeHtml(__('Commission %')) ?></span>
+                    </th> 
+                    <th class="col-delete"><span><?= $block->escapeHtml(__('Action')) ?></span></th>      
+                </tr>
+            </thead>
+            <tbody data-role="options-container" class="ignore-validate">
+              <tr id='option[tr][option_0]' row="0" class="new-option">
+                <td> 
+                    <input type="text" value="<?= isset($firstRow['from_date']) ? $firstRow['from_date'] : ''?>" id="option[min][option_0]" data-form-part="vendor_form" name="commission[0][from]" class="input-price min-price datepicker" /> 
+                </td>
+                <td> 
+                    <input type="text" value="<?= isset($firstRow['to_date']) ? $firstRow['to_date'] : '' ?>" id="option[max][option_0]" data-form-part="vendor_form" row="0" name="commission[0][to]" class="input-price max-price datepicker" /> 
+                </td>
+                <td> 
+                    <input type="text" value="<?= isset($firstRow['commission']) ? $firstRow['commission'] : ''?>" data-form-part="vendor_form" id="option[points][option_0]" name="commission[0][rate]" class="input-price rewards-point" /> 
+                </td>
+                <td></td> 
+              </tr>
+            </tbody>
+            <tfoot>
+                <tr>
+                  <th colspan="4" class="col-actions-add">                      
+                      <button id="add_new_option_button" data-action="add_new_row"
+                              title="<?= $block->escapeHtml(__('Add Option')) ?>"
+                              type="button" class="action- scalable add">
+                          <span><?= $block->escapeHtml(__('Add Option')) ?></span>
+                      </button>                      
+                  </th>
+              </tr>
+            </tfoot>
+        </table>
+    </div>
+    <script id="row-template" type="text/x-magento-template">
+        <tr id="option[tr][<%- data.id %>]" row="<%- data.row %>" <% if (data.rowClasses) { %>class="<%- data.rowClasses %>"<% } %>>
+            <td>
+                <input class="input-price min-price" data-form-part="vendor_form" type="text" name="commission[<%- data.row %>][from]" id="option[min][<%- data.id %>]" value="<%- data.from_date %>" disabled="disabled" />
+            </td>
+            <td>
+                <input class="input-price max-price datepicker" row="<%- data.itemCount %>" data-form-part="vendor_form" type="text" name="commission[<%- data.row %>][to]" id="option[max][<%- data.id %>]" value="<%- data.to_date %>" />
+            </td>
+            <td>
+                <input class="input-price rewards-point" data-form-part="vendor_form" type="text" name="commission[<%- data.row %>][rate]" id="option[points][<%- data.id %>]" value=""/>
+            </td>
+            <td id="delete_button_container_<%- data.id %>" class="col-delete">
+                <input type="hidden" class="delete-flag" data-form-part="vendor_form" name="commission[<%- data.row %>][delete]" value="" />                
+                <button id="delete_button_<%- data.id %>" title="<?= $block->escapeHtml(__('Delete')) ?>" type="button"
+                    class="action- scalable delete delete-option">
+                    <span><?= $block->escapeHtml(__('Delete')) ?></span>
+                </button>               
+            </td>
+        </tr>
+    </script>
+    <script id="row-updated-template" type="text/x-magento-template">
+        <tr id="option[tr][<%- data.id %>]" <% if (data.rowClasses) { %>class="<%- data.rowClasses %>"<% } %>>
+            <td>
+                <input class="input-price min-price" data-form-part="vendor_form" type="text" name="commission[<%- data.itemCount %>][from]" id="option[min][<%- data.id %>]" value="<%- data.from_date %>" disabled="disabled" />
+            </td>
+            <td>
+                <input class="input-price max-price datepicker" row="<%- data.itemCount %>" data-form-part="vendor_form" type="text" name="commission[<%- data.itemCount %>][to]" id="option[max][<%- data.id %>]" value="<%- data.to_date %>" />
+            </td>
+            <td>
+                <input class="input-price rewards-point" data-form-part="vendor_form" type="text" name="commission[<%- data.itemCount %>][rate]" id="option[points][<%- data.id %>]" value="<%- data.commission %>"/>
+            </td>
+            <td id="delete_button_container_<%- data.id %>" class="col-delete">
+                <input type="hidden" class="delete-flag" data-form-part="vendor_form" name="commission[<%- data.itemCount %>][delete]" value="" />                
+                <button id="delete_button_<%- data.id %>" title="<?= $block->escapeHtml(__('Delete')) ?>" type="button"
+                    class="action- scalable delete delete-option <%- data.displayNone %>">
+                    <span><?= $block->escapeHtml(__('Delete')) ?></span>
+                </button>               
+            </td>
+        </tr>
+    </script>
+    <script type="text/x-magento-init">
+        {
+            "*": {
+                "Loom_VMS/js/vendor/add-dynamic-row": {
+                    "attributesData": <?= /* @noEscape */ json_encode($remianingData) ?>
+                }
+            }
+        }
+    </script>
+</fieldset>
+<?= /* @noEscape */ $secureRenderer->renderTag('script', [], "jQuery('body').trigger('contentUpdated');", false) ?>

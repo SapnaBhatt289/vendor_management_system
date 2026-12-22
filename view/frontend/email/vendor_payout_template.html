@@ -1,0 +1,46 @@
+<!--@subject {{trans "Vendor Payment %date" date=$currentDate}} @-->
+{{customVar code=theloom-email-header }}
+<tbody>
+    <tr>
+        <td>
+            <table style="width:100%; max-width:700px; border:0; border-collapse:collapse;" cellpadding="0" cellspacing="0">
+                <tr>
+                    <td style="text-align:left; padding: 0 10px 5px 10px;">
+                        <p class="greeting" style="font-size: 1.5rem; font-family:'Lato', sans-serif; font-weight: 600; text-align: center;">
+                            {{trans "Please find the details for Vendor Payment"}}
+                        </p>
+                        <p style="font-size:16px; font-weight:bold; font-family:'Lato', sans-serif; margin:10px 0 4px 0;">
+                            {{trans "Total Amount:"}} &#8377; {{var totalAmount}}
+                        </p>
+                        <p style="font-size:16px; font-weight:bold; font-family:'Lato', sans-serif; margin:0 0 10px 0;">
+                            {{trans "Amount in Words:"}} {{var totalAmtInWords}}
+                        </p>
+                        <table style="width:100%; border:1px solid #ddd; border-collapse:collapse; margin-top:10px; margin-bottom:10px;" cellpadding="8" cellspacing="0">
+                            <thead>
+                                <tr>
+                                    <th style="border:1px solid #ddd; background-color:#f5f5f5;">Amount</th>
+                                    <th style="border:1px solid #ddd; background-color:#f5f5f5;">Bank_Code_Indicator</th>
+                                    <th style="border:1px solid #ddd; background-color:#f5f5f5;">Debit_Narration</th>
+                                    <th style="border:1px solid #ddd; background-color:#f5f5f5;">Beneficiary_Name</th>
+                                    <th style="border:1px solid #ddd; background-color:#f5f5f5;">Beneficiary_Bank</th>
+                                    <th style="border:1px solid #ddd; background-color:#f5f5f5;">Beneficiary_Branch/IFSCCode</th>
+                                    <th style="border:1px solid #ddd; background-color:#f5f5f5;">Beneficiary_Acc_No</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {{depend templateVariable}}
+                                {{block class='Magento\Framework\View\Element\Template' area='frontend' template='Loom_VMS::email/vendor_payout_email.phtml' items=$templateVariable}}
+                                {{else}}
+                                <tr>
+                                    <td colspan="7" style="border:1px solid #ddd; text-align:center; padding:10px;">No records found</td>
+                                </tr>
+                                {{/depend}}
+                            </tbody>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+</tbody>
+{{customVar code=theloom-email-footer}}

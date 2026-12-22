@@ -1,0 +1,280 @@
+<?php 
+$vendorList = $block->getRegisteredVendor();
+?>
+<!-- The classes 'form-card' and 'display-none' are added to your original form tag -->
+<section class="manualStockEntry">
+    <div class="form-container">
+        <div class="form-card">
+            <form
+                action="<?= $block->escapeUrl($block->getUrl('vms/admin_vendor/savemanualstock', ['_secure' => $this->getRequest()->isSecure()])) ?>"
+                enctype="multipart/form-data" method="post" id="edit-product">
+
+                <?= $block->getBlockHtml('formkey')?>
+
+                <div class="form-header">
+                    <i class="fa-solid fa-boxes-stacked"></i>
+                    <h2>Manual Stock Entry</h2>
+                </div>
+
+                <!-- NEW: The grid container that will hold all the form fields -->
+                <div class="form-grid">
+                    <div class="form-group">
+                        <div class="field required listed-vendor">
+                            <label class="label"><?= $block->escapeHtml(__('Select Vendor')) ?>:</label>
+                            <div class="control">
+                                <input type="text" placeholder="Choose a vendor..."
+                                    class="required-entry input-text vendor-name" name="vendor-name" autocomplete="off"
+                                    id="vendor-name" value="" required />
+                                <input type="hidden" class="input-text" name="vendor_id" id="vendor_id" value="" />
+                                <ul id="vendor-suggestions" class="suggestions display-none">
+                                    <?php foreach($vendorList as $vendor){ ?>
+                                    <li data-vendorid="<?= $vendor['value'] ?>"><?= $vendor['label'] ?></li>
+                                    <?php } ?>
+                                </ul>
+                                <span
+                                    class="error select-vendor display-none"><?= $block->escapeHtml(__('Please select vendor.')) ?></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Row 1, Column 2: SKU -->
+                    <div class="form-group">
+                        <div class="field required">
+                            <label class="label"><?= $block->escapeHtml(__('Sku')) ?>:</label>
+                            <div class="control">
+                                <input type="text" placeholder="e.g., TS-BL-LG-001" class="required-entry input-text"
+                                    name="sku" id="sku" value="" required />
+                            </div>
+                            <!-- Your validation messages are preserved -->
+                            <div class="display-none sku-error">
+                                <span class="cross-mark"></span> <span
+                                    class="error"><?= $block->escapeHtml(__('Sku is not availalbe')) ?></span>
+                            </div>
+                            <div style="display:flex" class="display-none sku-success">
+                                <span class="check-mark"></span> <span
+                                    class="success"><?= $block->escapeHtml(__('Sku is available')) ?></span>
+                            </div>
+                        </div>
+                    </div>
+
+                  
+
+                    <!-- Row 2: Product Name (Spanning full width) -->
+                    <div class="form-group">
+                        <div class="field required">
+                            <label class="label"><?= $block->escapeHtml(__('Product Name')) ?>:</label>
+                            <div class="control">
+                                <input type="text" placeholder="e.g., Midnight Blue Silk Scarf"
+                                    class="required-entry input-text" name="product_name" id="prod_name" value=""
+                                    required />
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Row 3, Column 1: Size -->
+                    <div class="form-group">
+                        <div class="field required">
+                            <label class="label"><?= $block->escapeHtml(__('Size')) ?>:</label>
+                            <div class="control">
+                                <select class="required-entry" name="size" id="size">
+                                    <option value="" disabled selected>Select a size...</option>
+
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="field required">
+                            <label class="label"><?= $block->escapeHtml(__('Item Id')) ?>:</label>
+                            <div class="control">
+                                <input type="text" placeholder="Enter unique item identifier"
+                                    class="required-entry input-text" name="item_id" id="item_id" value="" />
+                                <input type="hidden" class="input-text" name="order_id" id="order_id" value="" />
+                            </div>
+                            <div class="display-none item-error">
+                                <span class="cross-mark"></span> <span
+                                    class="error"><?= $block->escapeHtml(__('Item Id not found')) ?></span>
+                            </div>
+                            <div style="display:flex" class="display-none item-success">
+                                <span class="check-mark"></span> <span
+                                    class="success"><?= $block->escapeHtml(__('Item Id available')) ?></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="field required">
+                            <label class="label"><?= $block->escapeHtml(__('Allotable')) ?>:</label>
+                            <div class="control">
+                                <select class="required-entry" name="allotable" id="allotable">
+                                    <option value="" disabled selected>Select a Allotable...</option>
+                                    <option value="1">Yes</option>
+                                    <option value="0">No</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="field required">
+                            <label class="label"><?= $block->escapeHtml(__('Delivery Challlan No')) ?>:</label>
+                            <div class="control">
+                                <input type="text" placeholder="Enter challan number"
+                                    class="required-entry input-text" name="dc_number" id="dc_no" value="" required />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="field required">
+                            <label class="label"><?= $block->escapeHtml(__('Remarks')) ?>:</label>
+                            <div class="control">
+                                <textarea class="required-entry" rows="4" placeholder="Add Remarks" name="remarks" cols="50"></textarea> 
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="form-actions">                
+                    <button class="button wk-mp-btn reset-btn" title="<?= $block->escapeHtml(__('Reset')) ?>"
+                        type="button" id="reset-btn">
+                        <span><span><?= $block->escapeHtml(__('Reset')) ?></span></span>
+                    </button>
+                    <button class="button wk-mp-btn submit-btn" title="<?= $block->escapeHtml(__('Save')) ?>"
+                        type="submit" id="save-btn">
+                        <span><span><?= $block->escapeHtml(__('Save & close')) ?></span></span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+<form
+    action="<?= $block->escapeUrl($block->getUrl('vms/admin_vendor/savemanualstock', ['_secure' => $this->getRequest()->isSecure()])) ?>"
+    enctype="multipart/form-data" method="post" id="edit-product" class="display-none">
+    <div class="wk-mp-design" id="wk-bodymain">
+        <?= $block->getBlockHtml('formkey')?>
+        <fieldset class="fieldset info wk-mp-fieldset">
+            <div class="wk-mp-page-title">
+                <div>
+                    <button class="button wk-mp-btn" title="<?= $block->escapeHtml(__('Reset')) ?>" type="button"
+                        id="reset-btn">
+                        <span><span><?= $block->escapeHtml(__('Reset')) ?></span></span>
+                    </button>
+                    <button class="button wk-mp-btn" title="<?= $block->escapeHtml(__('Save')) ?>" type="submit"
+                        id="save-btn">
+                        <span><span><?= $block->escapeHtml(__('Save & close')) ?></span></span>
+                    </button>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xl-12">
+                    <div class="card">
+                        <div class="card-body">
+                            <h4 class="header-title mb-3"></h4>
+                            <div class="col-12">
+                                <div class="field required listed-vendor">
+                                    <label class="label"><?= $block->escapeHtml(__('Select Vendor')) ?>:</label>
+                                    <div class="control">
+                                        <input type="text" class="required-entry input-text vendor-name"
+                                            name="vendor-name" autocomplete="off" id="vendor-name" value="" required />
+                                        <input type="hidden" class="input-text" name="vendor_id" id="vendor_id"
+                                            value="" />
+                                        <ul id="vendor-suggestions" class="suggestions display-none">
+                                            <?php foreach($vendorList as $vendor){ ?>
+                                            <li data-vendorid="<?= $vendor['value'] ?>"><?= $vendor['label'] ?></li>
+                                            <?php } ?>
+                                        </ul>
+                                        <span
+                                            class="error select-vendor display-none"><?= $block->escapeHtml(__('Please select vendor.')) ?></span>
+                                    </div>
+                                </div>
+
+                                <div class="field required">
+                                    <label class="label"><?= $block->escapeHtml(__('Sku')) ?>:</label>
+                                    <div class="control">
+                                        <input type="text" class="required-entry input-text" name="sku" id="sku"
+                                            value="" required />
+                                    </div>
+                                    <div class="display-none sku-error">
+                                        <span class="cross-mark"></span> <span
+                                            class="error"><?= $block->escapeHtml(__('Sku is not availalbe')) ?></span>
+                                    </div>
+                                    <div style="display:flex" class="display-none sku-success">
+                                        <span class="check-mark"></span> <span
+                                            class="success"><?= $block->escapeHtml(__('Sku is available')) ?></span>
+                                    </div>
+                                </div>
+
+                                <div class="field required">
+                                    <label class="label"><?= $block->escapeHtml(__('Product Name')) ?>:</label>
+                                    <div class="control">
+                                        <input type="text" class="required-entry input-text" name="product_name"
+                                            id="prod_name" value="" required />
+                                    </div>
+                                </div>
+
+                                <div class="field required">
+                                    <label class="label"><?= $block->escapeHtml(__('Size')) ?>:</label>
+                                    <div class="control">
+                                        <select class="required-entry" name="size" id="size">
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="field required">
+                                    <label class="label"><?= $block->escapeHtml(__('Item Id')) ?>:</label>
+                                    <div class="control">
+                                        <input type="text" class="required-entry input-text" name="item_id" id="item_id"
+                                            value="" />
+                                        <input type="hidden" class="input-text" name="order_id" id="order_id"
+                                            value="" />
+                                    </div>
+                                    <div class="display-none item-error">
+                                        <span class="cross-mark"></span> <span
+                                            class="error"><?= $block->escapeHtml(__('Item Id not found')) ?></span>
+                                    </div>
+                                    <div style="display:flex" class="display-none item-success">
+                                        <span class="check-mark"></span> <span
+                                            class="success"><?= $block->escapeHtml(__('Item Id available')) ?></span>
+                                    </div>
+                                </div>
+
+                                <div class="field required">
+                                    <label class="label"><?= $block->escapeHtml(__('Allotable')) ?>:</label>
+                                    <div class="control">
+                                        <select class="required-entry" name="allotable" id="allotable">
+                                            <option value="1">Yes</option>
+                                            <option value="0">No</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="field required">
+                                    <label class="label"><?= $block->escapeHtml(__('Delivery Challlan No')) ?>:</label>
+                                    <div class="control">
+                                        <input type="text" class="required-entry input-text" name="dc_number" id="dc_no"
+                                            value="" required />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </fieldset>
+    </div>
+</form>
+<?php
+    $formData = [
+       'validate_sku' => $block->getUrl('vms/admin_vendor/validatesku'),
+       'validate_itemId' => $block->getUrl('vms/admin_vendor/validateitemid'),
+    ];
+    $serilaizeData = json_encode($formData);
+?>
+<script type="text/x-magento-init">
+    {
+        "*": {
+            "Loom_VMS/js/manual-stock" : <?= $serilaizeData ?>
+        }
+    }
+</script>

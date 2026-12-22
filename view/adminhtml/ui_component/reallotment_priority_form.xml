@@ -1,0 +1,266 @@
+<form xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+    <argument name="data" xsi:type="array">
+        <item name="js_config" xsi:type="array">
+            <item name="provider" xsi:type="string">reallotment_priority_form.reallotment_priority_form_data_source</item>
+        </item>
+        <item name="label" xsi:type="string" translate="true">Item Reallotment Priority</item>
+        <item name="reverseMetadataMerge" xsi:type="boolean">true</item>
+    </argument>
+    <settings>
+        <buttons>
+            <button name="back" class="Magento\Customer\Block\Adminhtml\Edit\BackButton"/>
+            <button name="reset" class="Magento\Customer\Block\Adminhtml\Edit\ResetButton"/>
+            <button name="save" class="Loom\VMS\Block\Adminhtml\Vendor\SaveButton"/>
+        </buttons>
+        <layout>
+            <navContainerName>left</navContainerName>
+            <type>tabs</type>
+        </layout>
+        <deps>
+            <dep>reallotment_priority_form.reallotment_priority_form_data_source</dep>
+        </deps>
+        </settings>         
+    <dataSource name="reallotment_priority_form_data_source">
+        <argument name="data" xsi:type="array">
+            <item name="js_config" xsi:type="array">
+                <item name="component" xsi:type="string">Magento_Ui/js/form/provider</item>
+            </item>
+        </argument>
+        <settings>
+            <!-- <validateUrl path="customer/index/validate"/> -->
+            <submitUrl path="vms/reallotment/save"/>
+        </settings>
+        <dataProvider class="Loom\VMS\Ui\Component\DataProvider\Form\PriorityFormProvider" name="reallotment_priority_form_data_source">
+            <settings>
+                <requestFieldName>id</requestFieldName>
+                <primaryFieldName>id</primaryFieldName>
+            </settings>
+        </dataProvider>
+    </dataSource>
+    <fieldset name="genera_details">
+        <settings>            
+            <label translate="true">Details</label>
+        </settings>
+        <field name="entity_id">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="visible" xsi:type="boolean">false</item>
+                    <item name="dataType" xsi:type="string">text</item>
+                    <item name="formElement" xsi:type="string">input</item>
+                    <item name="source" xsi:type="string">entity_id</item>
+                </item>
+            </argument>
+        </field>  
+        <field name="status">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="dataType" xsi:type="string">boolean</item>
+                    <item name="label" xsi:type="string" translate="true">Enable</item>
+                    <item name="formElement" xsi:type="string">checkbox</item>
+                    <item name="source" xsi:type="string">banner</item>
+                    <item name="dataScope" xsi:type="string">status</item>
+                    <item name="prefer" xsi:type="string">toggle</item>
+                    <item name="valueMap" xsi:type="array">
+                        <item name="true" xsi:type="number">1</item>
+                        <item name="false" xsi:type="number">0</item>
+                    </item>
+                    <item name="default" xsi:type="number">1</item>
+                </item>
+            </argument>
+        </field>
+        <field name="schedule_date" formElement="date">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="source" xsi:type="string">schedule_date</item>
+                </item>
+            </argument>
+            <settings>
+                <validation>
+                    <rule name="validate-date" xsi:type="boolean">true</rule>
+                    <rule name="required-entry" xsi:type="boolean">true</rule>
+                </validation>
+                <dataType>text</dataType>
+                <label translate="true">Schedule Date</label>
+                <visible>true</visible>
+                <dataScope>schedule_date</dataScope>
+            </settings>
+        </field>
+         <field name="expiry_date" formElement="date">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="source" xsi:type="string">expiry_date</item>
+                </item>
+            </argument>
+            <settings>
+                <validation>
+                    <rule name="validate-date" xsi:type="boolean">true</rule>
+                    <rule name="required-entry" xsi:type="boolean">true</rule>
+                </validation>
+                <dataType>text</dataType>
+                <label translate="true">Expiry Date</label>
+                <visible>true</visible>
+                <dataScope>expiry_date</dataScope>
+            </settings>
+        </field>
+        <field name="priority_one">
+            <argument name="data" xsi:type="array">
+                <item name="options" xsi:type="object">Loom\VMS\Model\Config\Vendor\PriorityOption</item>
+                <item name="config" xsi:type="array">
+                    <item name="label" xsi:type="string" translate="true">Priority Level 1</item>
+                    <item name="dataType" xsi:type="string">text</item>
+                    <item name="formElement" xsi:type="string">select</item>
+                    <item name="component" xsi:type="string">Magento_Ui/js/form/element/select</item>
+                    <item name="template" xsi:type="string">ui/form/field</item>
+                    <item name="dataScope" xsi:type="string">priority_one</item>
+                    <item name="validation" xsi:type="array">
+                        <item name="required-entry" xsi:type="boolean">true</item>
+                    </item>
+                </item>
+            </argument>
+        </field>
+        <field name="priority_two">
+            <argument name="data" xsi:type="array">
+                <item name="options" xsi:type="object">Loom\VMS\Model\Config\Vendor\PriorityOption</item>
+                <item name="config" xsi:type="array">
+                    <item name="label" xsi:type="string" translate="true">Priority Level 2</item>
+                    <item name="dataType" xsi:type="string">text</item>
+                    <item name="formElement" xsi:type="string">select</item>
+                    <item name="component" xsi:type="string">Magento_Ui/js/form/element/select</item>
+                    <item name="template" xsi:type="string">ui/form/field</item>
+                    <item name="dataScope" xsi:type="string">priority_two</item>
+                    <item name="validation" xsi:type="array">
+                        <item name="required-entry" xsi:type="boolean">true</item>
+                    </item>
+                </item>
+            </argument>
+        </field>
+        <field name="priority_three">
+            <argument name="data" xsi:type="array">
+                <item name="options" xsi:type="object">Loom\VMS\Model\Config\Vendor\PriorityOption</item>
+                <item name="config" xsi:type="array">
+                    <item name="label" xsi:type="string" translate="true">Priority Level 3</item>
+                    <item name="dataType" xsi:type="string">text</item>
+                    <item name="formElement" xsi:type="string">select</item>
+                    <item name="component" xsi:type="string">Magento_Ui/js/form/element/select</item>
+                    <item name="template" xsi:type="string">ui/form/field</item>
+                    <item name="dataScope" xsi:type="string">priority_three</item>
+                    <item name="validation" xsi:type="array">
+                        <item name="required-entry" xsi:type="boolean">true</item>
+                    </item>
+                </item>
+            </argument>
+        </field>
+        <field name="priority_four">
+            <argument name="data" xsi:type="array">
+                <item name="options" xsi:type="object">Loom\VMS\Model\Config\Vendor\PriorityOption</item>
+                <item name="config" xsi:type="array">
+                    <item name="label" xsi:type="string" translate="true">Priority Level 4</item>
+                    <item name="dataType" xsi:type="string">text</item>
+                    <item name="formElement" xsi:type="string">select</item>
+                    <item name="component" xsi:type="string">Magento_Ui/js/form/element/select</item>
+                    <item name="template" xsi:type="string">ui/form/field</item>
+                    <item name="dataScope" xsi:type="string">priority_four</item>
+                    <item name="validation" xsi:type="array">
+                        <item name="required-entry" xsi:type="boolean">true</item>
+                    </item>
+                </item>
+            </argument>
+        </field>
+        <field name="priority_five">
+            <argument name="data" xsi:type="array">
+                <item name="options" xsi:type="object">Loom\VMS\Model\Config\Vendor\PriorityOption</item>
+                <item name="config" xsi:type="array">
+                    <item name="label" xsi:type="string" translate="true">Priority Level 5</item>
+                    <item name="dataType" xsi:type="string">text</item>
+                    <item name="formElement" xsi:type="string">select</item>
+                    <item name="component" xsi:type="string">Magento_Ui/js/form/element/select</item>
+                    <item name="template" xsi:type="string">ui/form/field</item>
+                    <item name="dataScope" xsi:type="string">priority_five</item>
+                    <item name="validation" xsi:type="array">
+                        <item name="required-entry" xsi:type="boolean">true</item>
+                    </item>
+                </item>
+            </argument>
+        </field>
+        <field name="priority_six">
+            <argument name="data" xsi:type="array">
+                <item name="options" xsi:type="object">Loom\VMS\Model\Config\Vendor\PriorityOption</item>
+                <item name="config" xsi:type="array">
+                    <item name="label" xsi:type="string" translate="true">Priority Level 6</item>
+                    <item name="dataType" xsi:type="string">text</item>
+                    <item name="formElement" xsi:type="string">select</item>
+                    <item name="component" xsi:type="string">Magento_Ui/js/form/element/select</item>
+                    <item name="template" xsi:type="string">ui/form/field</item>
+                    <item name="dataScope" xsi:type="string">priority_six</item>
+                    <item name="validation" xsi:type="array">
+                        <item name="required-entry" xsi:type="boolean">true</item>
+                    </item>
+                </item>
+            </argument>
+        </field>
+        <field name="priority_seven">
+            <argument name="data" xsi:type="array">
+                <item name="options" xsi:type="object">Loom\VMS\Model\Config\Vendor\PriorityOption</item>
+                <item name="config" xsi:type="array">
+                    <item name="label" xsi:type="string" translate="true">Priority Level 7</item>
+                    <item name="dataType" xsi:type="string">text</item>
+                    <item name="formElement" xsi:type="string">select</item>
+                    <item name="component" xsi:type="string">Magento_Ui/js/form/element/select</item>
+                    <item name="template" xsi:type="string">ui/form/field</item>
+                    <item name="dataScope" xsi:type="string">priority_seven</item>
+                    <item name="validation" xsi:type="array">
+                        <item name="required-entry" xsi:type="boolean">true</item>
+                    </item>
+                </item>
+            </argument>
+        </field>
+        <field name="priority_eight">
+            <argument name="data" xsi:type="array">
+                <item name="options" xsi:type="object">Loom\VMS\Model\Config\Vendor\PriorityOption</item>
+                <item name="config" xsi:type="array">
+                    <item name="label" xsi:type="string" translate="true">Priority Level 8</item>
+                    <item name="dataType" xsi:type="string">text</item>
+                    <item name="formElement" xsi:type="string">select</item>
+                    <item name="component" xsi:type="string">Magento_Ui/js/form/element/select</item>
+                    <item name="template" xsi:type="string">ui/form/field</item>
+                    <item name="dataScope" xsi:type="string">priority_eight</item>
+                    <item name="validation" xsi:type="array">
+                        <item name="required-entry" xsi:type="boolean">true</item>
+                    </item>
+                </item>
+            </argument>
+        </field>
+        <field name="priority_nine">
+            <argument name="data" xsi:type="array">
+                <item name="options" xsi:type="object">Loom\VMS\Model\Config\Vendor\PriorityOption</item>
+                <item name="config" xsi:type="array">
+                    <item name="label" xsi:type="string" translate="true">Priority Level 9</item>
+                    <item name="dataType" xsi:type="string">text</item>
+                    <item name="formElement" xsi:type="string">select</item>
+                    <item name="component" xsi:type="string">Magento_Ui/js/form/element/select</item>
+                    <item name="template" xsi:type="string">ui/form/field</item>
+                    <item name="dataScope" xsi:type="string">priority_nine</item>
+                    <item name="validation" xsi:type="array">
+                        <item name="required-entry" xsi:type="boolean">true</item>
+                    </item>
+                </item>
+            </argument>
+        </field>
+        <field name="priority_ten">
+            <argument name="data" xsi:type="array">
+                <item name="options" xsi:type="object">Loom\VMS\Model\Config\Vendor\PriorityOption</item>
+                <item name="config" xsi:type="array">
+                    <item name="label" xsi:type="string" translate="true">Priority Level 10</item>
+                    <item name="dataType" xsi:type="string">text</item>
+                    <item name="formElement" xsi:type="string">select</item>
+                    <item name="component" xsi:type="string">Magento_Ui/js/form/element/select</item>
+                    <item name="template" xsi:type="string">ui/form/field</item>
+                    <item name="dataScope" xsi:type="string">priority_ten</item>
+                    <item name="validation" xsi:type="array">
+                        <item name="required-entry" xsi:type="boolean">true</item>
+                    </item>
+                </item>
+            </argument>
+        </field>
+	</fieldset>   
+</form>

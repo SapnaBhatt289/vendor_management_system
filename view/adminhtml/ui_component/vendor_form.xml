@@ -1,0 +1,355 @@
+<form xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+    <argument name="data" xsi:type="array">
+        <item name="js_config" xsi:type="array">
+            <item name="provider" xsi:type="string">vendor_form.vendor_form_data_source</item>
+        </item>
+        <item name="label" xsi:type="string" translate="true">Vendor Information</item>
+        <item name="reverseMetadataMerge" xsi:type="boolean">true</item>
+    </argument>
+    <settings>
+        <buttons>
+            <button name="back" class="Magento\Customer\Block\Adminhtml\Edit\BackButton"/>
+            <button name="reset" class="Magento\Customer\Block\Adminhtml\Edit\ResetButton"/>
+            <button name="save" class="Loom\VMS\Block\Adminhtml\Vendor\SaveButton"/>
+        </buttons>
+        <layout>
+            <navContainerName>left</navContainerName>
+            <type>tabs</type>
+        </layout>
+        <deps>
+            <dep>vendor_form.vendor_form_data_source</dep>
+        </deps>
+        </settings>         
+    <dataSource name="vendor_form_data_source">
+        <argument name="data" xsi:type="array">
+            <item name="js_config" xsi:type="array">
+                <item name="component" xsi:type="string">Magento_Ui/js/form/provider</item>
+            </item>
+        </argument>
+        <settings>
+            <!-- <validateUrl path="customer/index/validate"/> -->
+            <submitUrl path="vms/vendor/save"/>
+        </settings>
+        <dataProvider class="Loom\VMS\Ui\Component\DataProvider\Form\VendorFormDataProvider" name="vendor_form_data_source">
+            <settings>
+                <requestFieldName>id</requestFieldName>
+                <primaryFieldName>id</primaryFieldName>
+            </settings>
+        </dataProvider>
+    </dataSource>
+    <fieldset name="store_general_details" class="Loom\VMS\Ui\Component\Form\FieldSet\Visibility">
+        <settings>            
+            <label translate="true">General Details</label>
+        </settings>
+        <!-- This field represents form id and is hidden -->
+        <field name="entity_id">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="visible" xsi:type="boolean">false</item>
+                    <item name="dataType" xsi:type="string">text</item>
+                    <item name="formElement" xsi:type="string">input</item>
+                    <item name="source" xsi:type="string">store</item>
+                </item>
+            </argument>
+        </field>    
+        <field name="vendor_name">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="dataType" xsi:type="string">text</item>
+                    <item name="label" xsi:type="string" translate="true">Vendor Name</item>
+                    <item name="formElement" xsi:type="string">input</item>
+                    <item name="source" xsi:type="string">vendor</item>
+                    <item name="dataScope" xsi:type="string">vendor_name</item>
+                    <item name="validation" xsi:type="array">
+                        <item name="required-entry" xsi:type="boolean">true</item>
+                    </item>
+                    <item name="additionalClasses" xsi:type="string">vendor-name</item>
+                </item>
+            </argument>
+        </field>
+        <field name="billing_name">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="dataType" xsi:type="string">text</item>
+                    <item name="label" xsi:type="string" translate="true">BIlling Name</item>
+                    <item name="formElement" xsi:type="string">input</item>
+                    <item name="source" xsi:type="string">vendor</item>
+                    <item name="dataScope" xsi:type="string">billing_name</item>
+                    <item name="validation" xsi:type="array">
+                        <item name="required-entry" xsi:type="boolean">true</item>
+                    </item>
+                </item>
+            </argument>
+        </field>
+         <field name="billing_address">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="dataType" xsi:type="string">text</item>
+                    <item name="label" xsi:type="string" translate="true">Billing Address</item>
+                    <item name="formElement" xsi:type="string">textarea</item>
+                    <item name="source" xsi:type="string">vendor</item>
+                    <item name="dataScope" xsi:type="string">billing_address</item>
+                    <item name="notice" xsi:type="string" translate="true">Address should be 130 character</item>
+                    <item name="validation" xsi:type="array">
+                        <item name="required-entry" xsi:type="boolean">true</item>
+                    </item>
+                </item>
+            </argument>
+        </field>
+         <field name="shipping_address">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="dataType" xsi:type="string">text</item>
+                    <item name="label" xsi:type="string" translate="true">Shipping Address</item>
+                    <item name="formElement" xsi:type="string">textarea</item>
+                    <item name="source" xsi:type="string">vendor</item>
+                    <item name="cols" xsi:type="number">15</item>
+                    <item name="rows" xsi:type="number">5</item>
+                    <item name="dataScope" xsi:type="string">shipping_address</item>
+                    <item name="notice" xsi:type="string" translate="true">Address should be 130 character</item>
+                    <item name="validation" xsi:type="array">
+                        <item name="required-entry" xsi:type="boolean">true</item>
+                    </item>
+                </item>
+            </argument>
+        </field>
+        <field name="state">
+            <argument name="data" xsi:type="array">
+                <item name="options" xsi:type="object">Loom\VMS\Model\Config\Vendor\VendorStateOption</item>
+                <item name="config" xsi:type="array">
+                    <item name="label" xsi:type="string" translate="true">State</item>
+                    <item name="dataType" xsi:type="string">text</item>
+                    <item name="formElement" xsi:type="string">select</item>
+                    <item name="component" xsi:type="string">Magento_Ui/js/form/element/select</item>
+                    <item name="template" xsi:type="string">ui/form/field</item>
+                    <item name="dataScope" xsi:type="string">state</item>
+                    <item name="validation" xsi:type="array">
+                        <item name="required-entry" xsi:type="boolean">true</item>
+                    </item>
+                </item>
+            </argument>
+        </field>
+        <field name="gst_status">
+            <argument name="data" xsi:type="array">
+                <item name="options" xsi:type="object">Loom\VMS\Model\Config\Vendor\GstStatusOption</item>
+                <item name="config" xsi:type="array">
+                    <item name="label" xsi:type="string" translate="true">GST Status</item>
+                    <item name="dataType" xsi:type="string">text</item>
+                    <item name="formElement" xsi:type="string">select</item>
+                    <item name="component" xsi:type="string">Magento_Ui/js/form/element/select</item>
+                    <item name="template" xsi:type="string">ui/form/field</item>
+                    <item name="dataScope" xsi:type="string">gst_status</item>
+                    <item name="validation" xsi:type="array">
+                        <item name="required-entry" xsi:type="boolean">true</item>
+                    </item>
+                </item>
+            </argument>
+        </field>
+        <field name="gst_number">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="dataType" xsi:type="string">text</item>
+                    <item name="label" xsi:type="string" translate="true">GST Number</item>
+                    <item name="formElement" xsi:type="string">input</item>
+                    <item name="source" xsi:type="string">vendor</item>
+                    <item name="dataScope" xsi:type="string">gst_number</item>
+                    <item name="additionalClasses" xsi:type="string">gst-number</item>
+                </item>
+            </argument>
+        </field>
+        <field name="phone_number">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="dataType" xsi:type="string">text</item>
+                    <item name="label" xsi:type="string" translate="true">Brand Owner Number</item>
+                    <item name="formElement" xsi:type="string">input</item>
+                    <item name="source" xsi:type="string">vendor</item>
+                    <item name="dataScope" xsi:type="string">phone_number</item>
+                    <item name="validation" xsi:type="array">
+                        <item name="required-entry" xsi:type="boolean">true</item>
+                    </item>
+                </item>
+            </argument>
+        </field>
+        <field name="email">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="dataType" xsi:type="string">text</item>
+                    <item name="label" xsi:type="string" translate="true">Email Id</item>
+                    <item name="formElement" xsi:type="string">input</item>
+                    <item name="source" xsi:type="string">vendor</item>
+                    <item name="dataScope" xsi:type="string">email</item>
+                    <item name="validation" xsi:type="array">
+                        <item name="required-entry" xsi:type="boolean">true</item>
+                    </item>
+                </item>
+            </argument>
+        </field>
+         <container name="validate_fields_container">
+        	<argument name="data" xsi:type="array">
+            	<item name="config" xsi:type="array">
+                	<item name="sortOrder" xsi:type="string">10</item>
+            	</item>
+        	</argument>
+            <htmlContent name="txt_field_content">
+                <settings>
+                    <additionalClasses>
+                        <class name="txt-content-class">true</class>
+                    </additionalClasses>
+                </settings>
+                <block name="txt_field_content_block" class="Loom\VMS\Block\Adminhtml\Vendor\Form"
+                template="Loom_VMS::vendor/validate_data.phtml"/>
+            </htmlContent>        	
+    	</container>
+    </fieldset>    
+    <fieldset name="commission_field" class="Loom\VMS\Ui\Component\Form\FieldSet\Visibility">
+    	<argument name="data" xsi:type="array">
+        	<item name="config" xsi:type="array">
+            	<item name="label" xsi:type="string" translate="true">Commission</item>
+            	<item name="collapsible" xsi:type="boolean">true</item>
+            	<item name="opened" xsi:type="boolean">true</item> 
+            	<item name="canShow" xsi:type="boolean">true</item>
+            	<item name="sortOrder" xsi:type="string">1</item>
+        	</item>
+    	</argument>
+    	<container name="commission_container">
+        	<argument name="data" xsi:type="array">
+            	<item name="config" xsi:type="array">
+                	<item name="sortOrder" xsi:type="string">20</item>
+            	</item>
+        	</argument>
+            <htmlContent name="commission_html_content">
+                <settings>
+                    <additionalClasses>
+                        <class name="html-content-class">true</class>
+                    </additionalClasses>
+                </settings>
+                <block name="commission_html_content_block" class="Loom\VMS\Block\Adminhtml\Vendor\Form"
+                template="Loom_VMS::vendor/commission.phtml"/>
+            </htmlContent>        	
+    	</container>
+	</fieldset>   
+    <fieldset name="phone_field" class="Loom\VMS\Ui\Component\Form\FieldSet\Visibility">
+    	<argument name="data" xsi:type="array">
+        	<item name="config" xsi:type="array">
+            	<item name="label" xsi:type="string" translate="true">User Phone Numbers</item>
+            	<item name="collapsible" xsi:type="boolean">true</item>
+            	<item name="opened" xsi:type="boolean">true</item> 
+            	<item name="canShow" xsi:type="boolean">true</item>
+            	<item name="sortOrder" xsi:type="string">1</item>
+        	</item>
+    	</argument>
+    	<container name="phone_container">
+        	<argument name="data" xsi:type="array">
+            	<item name="config" xsi:type="array">
+                	<item name="sortOrder" xsi:type="string">25</item>
+            	</item>
+        	</argument>
+            <htmlContent name="phone_html_content">
+                <settings>
+                    <additionalClasses>
+                        <class name="html-content-class">true</class>
+                    </additionalClasses>
+                </settings>
+                <block name="phone_html_content_block" class="Loom\VMS\Block\Adminhtml\Vendor\Form"
+                template="Loom_VMS::vendor/phone_number.phtml"/>
+            </htmlContent>        	
+    	</container>
+	</fieldset>
+    <fieldset name="account_details_field" class="Loom\VMS\Ui\Component\Form\FieldSet\Visibility">
+        <settings>            
+            <label translate="true">Account Details</label>
+        </settings>
+    	 <field name="account_name">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="dataType" xsi:type="string">text</item>
+                    <item name="label" xsi:type="string" translate="true">Account Name</item>
+                    <item name="formElement" xsi:type="string">input</item>
+                    <item name="source" xsi:type="string">vendor</item>
+                    <item name="dataScope" xsi:type="string">account_name</item>
+                     <item name="validation" xsi:type="array">
+                        <item name="required-entry" xsi:type="boolean">true</item>
+                    </item>
+                </item>
+            </argument>
+        </field>
+        <field name="account_number">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="dataType" xsi:type="string">text</item>
+                    <item name="label" xsi:type="string" translate="true">Account NUmber</item>
+                    <item name="formElement" xsi:type="string">input</item>
+                    <item name="source" xsi:type="string">vendor</item>
+                    <item name="dataScope" xsi:type="string">account_number</item>
+                     <item name="validation" xsi:type="array">
+                        <item name="required-entry" xsi:type="boolean">true</item>
+                    </item>
+                </item>
+            </argument>
+        </field>
+        <field name="ifsc">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="dataType" xsi:type="string">text</item>
+                    <item name="label" xsi:type="string" translate="true">IFSC</item>
+                    <item name="formElement" xsi:type="string">input</item>
+                    <item name="source" xsi:type="string">vendor</item>
+                    <item name="dataScope" xsi:type="string">ifsc</item>
+                     <item name="validation" xsi:type="array">
+                        <item name="required-entry" xsi:type="boolean">true</item>
+                    </item>
+                </item>
+            </argument>
+        </field>
+        <container name="validate_container">
+        	<argument name="data" xsi:type="array">
+            	<item name="config" xsi:type="array">
+                	<item name="sortOrder" xsi:type="string">30</item>
+            	</item>
+        	</argument>
+            <htmlContent name="bank_html_content">
+                <settings>
+                    <additionalClasses>
+                        <class name="html-content-class">true</class>
+                    </additionalClasses>
+                </settings>
+                <block name="bank_html_content_block" class="Loom\VMS\Block\Adminhtml\Vendor\Form"
+                template="Loom_VMS::vendor/bank_details/validate_button.phtml"/>
+            </htmlContent>        	
+    	</container>
+	</fieldset>   
+    <fieldset name="schedule_realloment">
+        <settings>            
+            <label translate="true">Schedule Reallotment</label>
+        </settings>
+        <field name="reallotment_status">
+            <argument name="data" xsi:type="array">
+                <item name="options" xsi:type="object">Loom\VMS\Ui\Component\Listing\Column\Reallotment\Options</item>
+                <item name="config" xsi:type="array">
+                    <item name="additionalClasses" xsi:type="string">required</item>
+                    <item name="dataType" xsi:type="string">text</item>
+                    <item name="label" xsi:type="string" translate="true">Select Option</item>
+                    <item name="componentType" xsi:type="string">field</item>
+                    <item name="formElement" xsi:type="string">select</item>
+                    <item name="component" xsi:type="string">Magento_Ui/js/form/element/ui-select</item>
+                    <item name="elementTmpl" xsi:type="string">ui/grid/filters/elements/ui-select</item>
+                    <item name="dataScope" xsi:type="string">reallotment_status</item>
+                    <item name="filterOptions" xsi:type="boolean">true</item>
+                    <item name="showCheckbox" xsi:type="boolean">true</item>
+                    <item name="disableLabel" xsi:type="boolean">true</item>
+                    <item name="multiple" xsi:type="boolean">true</item>
+                    <item name="levelsVisibility" xsi:type="number">1</item>
+                    <item name="sortOrder" xsi:type="number">70</item>
+                    <item name="required" xsi:type="boolean">true</item>
+                    <item name="validation" xsi:type="array">
+                        <item name="required-entry" xsi:type="boolean">true</item>
+                    </item>
+                    <item name="listens" xsi:type="array">
+                        <item name="${ $.namespace }.${ $.namespace }:responseData" xsi:type="string">setParsed</item>
+                    </item>
+                </item>
+            </argument>
+        </field>
+	</fieldset>   
+</form>

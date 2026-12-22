@@ -1,0 +1,41 @@
+<div class="wk-mp-design">
+    <fieldset class="fieldset wk-mp-fieldset">
+        <div class="text-center mb-3">
+            <img
+                src="<?= /* @noEscape */ $this->getViewFileUrl('Loom_VMS::icon/logo-3PG-svg.png'); ?>"
+                alt="The Loom"
+                title="The Loom"
+                width="200"
+                class="img-fluid"
+            />
+        </div>
+        <div class="common_heading">Search Defected Items</div>
+        <form action="<?= $block->escapeUrl($block->getCurrentUrl());?>" method="post" class="form_costomise">           
+            <input type="text" id="item_id" placeholder="Type Item Id here..."/>
+            <button type="button" class="search-img"><?= /* @escapeNotVerified */$block->escapeHtml(__('Search')) ?></button>          
+        </form>        
+    </fieldset>
+</div>
+
+<div class="defected-image">
+    
+</div>
+
+<script id="img-template" type="text/x-magento-template">   
+    <div class="img">
+        <img src="<%- data.image_url %>" />
+    </div>        
+</script>
+<?php
+    $formData = [
+        'get_images' => $block->getUrl('vms/defecteditem/getimage'),
+    ];
+    $serilaizeData = json_encode($formData);
+?>
+<script type="text/x-magento-init">
+    {
+        "*": {
+            "Loom_VMS/js/defected-img" : <?= $serilaizeData ?>
+        }
+    }
+</script>

@@ -1,0 +1,96 @@
+<?php 
+    [$vendorDetails, $challanColl] = $block->getVendorChallanData();
+    $challanNumber = '';
+    $label = '';
+    foreach($challanColl as $challan){
+        if(isset($challan['re_number'])){
+            $challanNumber = $challan['re_number'];
+            $label = 'Rough Estimate ';
+        }
+        if(isset($challan['dc_number'])){
+            $challanNumber = $challan['dc_number'];
+            $label = 'Delivery Challan ';
+        }
+        break;
+ 
+ }
+ if(trim($label) == 'Rough Estimate') { ?>
+    <div class="watermark">ROUGH</div>
+<?php }
+?>
+
+
+<div class="print-main">
+    <div class="vendor-details">
+        <span><?= $vendorDetails->getBillingName() ?></span>
+        <span><?= $vendorDetails->getVendorName() ?></span>
+        <span><?= $vendorDetails->getBillingAddress() ?> , <?= $block->getStateName($vendorDetails->getState()) ?></span>
+        <span>GSTIN: <?= $vendorDetails->getGstNumber() ?></span>
+    </div>
+    <div>
+        <h3 class="heading"> <?= $label ?> </h3>
+        <div>
+            <table class="rough-estimate">
+                <tr>
+                    <td colspan="2"> 
+                        <div> <span> <?= $label ?> Barcode: 
+                        </span> <span class="barcode"><?= $challanNumber ?></span></div>                       
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span> <?= $label ?> No: <?= $challanNumber ?> </span>
+                    </td>
+                    <td> 
+                        <span> Transport Mode: </span>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span> Date: <?= date('Y-m-d'); ?></span>
+                    </td>
+                    <td>
+                        <span> Vehicle Number: </span>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span> State: DELHI</span>
+                    </td>
+                    <td>
+                        <span> Place of Supply: DELHI</span>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </div>
+    <div>
+        <table class="rough-estimate">
+            <thead>
+                <tr>
+                    <th>Bill To Party</th>
+                    <th>Ship To Party</th>
+                </tr>
+            </thead>
+            <tr>
+                <td>
+                    <span> LOOMIN TEXTILES PRIVATE LIMITED </span><br>
+                    <span> A-35 WAZIRPUR INDUSTRIAL AREA EXCEPT GROUND FLOOR DELHI110052 </span><br>
+                    <span> GSTIN:- 07AAFCL7567F1Z8 </span><br>
+                    <span> State:- DELHI </span>
+                </td>
+                <td>
+                    <span> LOOMIN TEXTILES PRIVATE LIMITED </span><br>
+                    <span> A-35 WAZIRPUR INDUSTRIAL AREA EXCEPT GROUND FLOOR DELHI110052 </span><br>
+                    <span> GSTIN:- 07AAFCL7567F1Z8 </span><br>
+                    <span> State:- DELHI </span>
+                </td>
+            </tr>
+        </table>
+    </div>  
+    <?php if(strtolower($vendorDetails['state']) == 'dl'){ ?>
+        <?= $block->getChildHtml('rought_estimate_cgst_item') ?>
+    <?php } else { ?>
+        <?= $block->getChildHtml('rought_estimate_igst_item') ?>
+    <?php } ?>       
+</div>

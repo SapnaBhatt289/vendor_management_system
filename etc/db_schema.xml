@@ -1,0 +1,614 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+
+    <table name="loom_sales_order" resource="sales" engine="innodb" comment="4 month order data">
+        <column xsi:type="int" name="id" padding="10" unsigned="true" nullable="false" identity="true" comment="entity id"/>
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP" comment="row created at"/>
+        <column xsi:type="int" name="order_id" padding="10" unsigned="true" nullable="false" identity="false" comment="entity id of sales_order"/>
+        <column xsi:type="varchar" name="increment_id" length="25" nullable="true" comment="order increment id"/>
+        <column xsi:type="varchar" name="status" nullable="true" length="25" comment="order Status"/>
+        <column xsi:type="timestamp" name="order_date" on_update="false" nullable="false" default="CURRENT_TIMESTAMP" comment="orderDate"/>
+        <column xsi:type="smallint" name="total_item_count" unsigned="true" nullable="true" identity="false" default="0" comment="Total Item Count"/>
+        <column xsi:type="varchar" name="parent_order_id" length="25" nullable="true" comment="if this is exchange order"/>
+        <column xsi:type="varchar" name="vendor_increment_id" length="25" nullable="true" comment="Vendor Increment Id"/>
+        <column xsi:type="decimal" name="discount_amount" scale="2" precision="20" unsigned="false" nullable="true" comment="Discount Amount"/>
+        <column xsi:type="decimal" name="base_discount_amount" scale="2" precision="20" unsigned="false" nullable="true" comment="Base Discount Amount"/>
+        <column xsi:type="decimal" name="grand_total" scale="2" precision="20" unsigned="false" nullable="true" comment="Grand Total"/>
+        <column xsi:type="decimal" name="base_grand_total" scale="2" precision="20" unsigned="false" nullable="true" comment="Base Grand Total"/>
+        <column xsi:type="decimal" name="subtotal" scale="2" precision="20" unsigned="false" nullable="true" comment="Subtotal"/>
+        <column xsi:type="decimal" name="base_subtotal" scale="2" precision="20" unsigned="false" nullable="true" comment="Base Subtotal"/>
+        <column xsi:type="decimal" name="reward_points_spent" scale="2" precision="20" unsigned="false" nullable="true" comment="Spent reward amount"/>
+        <column xsi:type="decimal" name="store_credit" scale="2" precision="20" unsigned="false" nullable="true" comment="store credit amount"/>
+        <column xsi:type="decimal" name="giftcard_amount" scale="2" precision="20" unsigned="false" nullable="true" comment="gift card amount used in order"/>
+        <column xsi:type="varchar" name="payment_method" nullable="true" length="255" comment="Payment Method"/>
+        <column xsi:type="varchar" name="payment_method_code" nullable="true" length="255" comment="Payment Method Code"/>
+        <column xsi:type="varchar" name="billing_name" nullable="true" length="100" comment="Billing name"/>
+        <column xsi:type="varchar" name="billing_country" nullable="true" length="20" comment="Billing country"/>
+        <column xsi:type="varchar" name="billing_state" nullable="true" length="100" comment="Billing state name"/>
+        <column xsi:type="varchar" name="billing_city" nullable="true" length="100" comment="Billing city"/>
+        <column xsi:type="varchar" name="billing_zip" nullable="true" length="20" comment="Billing zip"/>
+        <column xsi:type="varchar" name="billing_street" nullable="true" length="225" comment="Billing street" /> 
+        <column xsi:type="varchar" name="billing_phone_number" nullable="true" length="50" comment="Billing phone number"/>
+        <column xsi:type="varchar" name="shipping_name" nullable="true" length="100" comment="shipping name"/>
+        <column xsi:type="varchar" name="shipping_country" nullable="true" length="20" comment="shipping country"/>
+        <column xsi:type="varchar" name="shipping_state" nullable="true" length="100" comment="Shipping state name"/>
+        <column xsi:type="varchar" name="shipping_city" nullable="true" length="100" comment="Shipping city"/>
+        <column xsi:type="varchar" name="shipping_zip" nullable="true" length="20" comment="shipping zip"/>
+        <column xsi:type="varchar" name="shipping_street" nullable="true" length="225" comment="Shipping street" /> 
+        <column xsi:type="decimal" name="shipping_amount" scale="2" precision="20" unsigned="false" nullable="true" comment="Shipping Amount"/>
+        <column xsi:type="decimal" name="base_shipping_amount" scale="2" precision="20" unsigned="false" nullable="true" comment="Base Shipping Amount"/>
+        <column xsi:type="varchar" name="shipping_phone_number" nullable="true" length="50" comment="shipping phone number"/>
+        <column xsi:type="varchar" name="alternate_number" nullable="true" length="50" comment="alternate shipping phone number"/>
+        <column xsi:type="int" name="customer_id" unsigned="true" nullable="true" identity="false" comment="Customer ID"/>
+        <column xsi:type="varchar" name="customer_email" nullable="true" length="128" comment="Customer Email"/>
+        <column xsi:type="varchar" name="customer_lastname" nullable="true" length="128" comment="Customer Lastname"/>
+        <column xsi:type="varchar" name="ip_addess" nullable="true" length="50" comment="customer ip address" />
+        <column xsi:type="boolean" name="giftcard_used" nullable="false" comment="is gift card used in order 0=no, 1= yes"/>
+        <column xsi:type="boolean" name="check_notes" nullable="false" comment="if order has notes 0=no, 1= yes"/>
+        <column xsi:type="boolean" name="outlet" nullable="false" comment="if store order 0=no, 1= yes"/>
+        <column xsi:type="boolean" name="dollar_order" nullable="false" comment="influencer order 0=no, 1= yes"/>
+        <column xsi:type="boolean" name="repeat_customer" default="1" nullable="false" comment="0=no, 1= yes"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="true" identity="false" comment="Store ID"/>
+        <column xsi:type="varchar" name="coupon_code" nullable="true" length="20" comment="Coupon code" />
+        <column xsi:type="varchar" name="order_notes" nullable="true" length="225" comment="Order notes" /> 
+        <column xsi:type="varchar" name="order_currency_code" nullable="true" length="3" comment="Order Currency Code"/>
+        <column xsi:type="varchar" name="utm_source" nullable="true" length="250" comment="utm_source"/>
+        <column xsi:type="varchar" name="utm_medium" nullable="true" length="250" comment="utm_medium"/>
+        <column xsi:type="varchar" name="cashback_offer" nullable="true" length="20" comment="Cashback offer"/>
+        <column xsi:type="boolean" name="hold_status" default="0" nullable="false" comment="order hold status if any of one item is in hold then mark order on hold 0=no, 1= yes"/>
+        <column xsi:type="boolean" name="is_app_order" default="0" nullable="false" comment="is app order 0=no, 1= yes"/>
+        <column xsi:type="text" name="gift_box_details" nullable="true" comment="gift box details json: one entry per box [{box_item_id, sku, from, message}]"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="id"/>
+        </constraint>
+    </table>
+
+    <table name="loom_sales_order_item" resource="sales" engine="innodb" comment="4 month order item data">
+        <column xsi:type="int" name="id" padding="10" unsigned="true" nullable="false" identity="true" comment="entity id"/>
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP" comment="row created at"/>
+        <column xsi:type="int" name="parent_id" padding="10" unsigned="true" nullable="false" identity="false" comment="id of loom_sales_order"/>
+        <column xsi:type="int" name="item_id" padding="10" unsigned="true" nullable="false" identity="false" comment="order item id"/>
+        <column xsi:type="varchar" name="item_last_status" nullable="true" length="25" comment="item Status"/>
+        <column xsi:type="boolean" name="is_shipped" nullable="false" comment="item has shipped 0=no, 1= yes"/>
+        <column xsi:type="varchar" name="item_name" nullable="true" length="255" comment="Name"/>
+        <column xsi:type="varchar" name="sku" nullable="true" length="255" comment="Sku"/>
+        <column xsi:type="varchar" name="parent_sku" nullable="true" length="255" comment="parent product Sku"/>
+        <column xsi:type="varchar" name="product_short_name" nullable="true" length="255" comment="Sku"/>
+        <column xsi:type="longtext" name="product_options" nullable="true" comment="Product Options"/>
+        <column xsi:type="int" name="product_id" unsigned="false" nullable="true" identity="false" comment="Product ID"/>
+        <column xsi:type="decimal" name="qty_ordered" scale="2" precision="12" unsigned="false" nullable="false" comment="Qty Ordered"/>
+        <column xsi:type="decimal" name="price" scale="2" precision="12" unsigned="false" nullable="true" default="0" comment="Price"/>
+        <column xsi:type="decimal" name="original_price" scale="2" precision="12" unsigned="false" nullable="true" comment="Original Price"/>
+        <column xsi:type="decimal" name="base_discount_amount" scale="2" precision="20" unsigned="false" nullable="true" default="0" comment="Base Discount Amount"/>
+        <column xsi:type="decimal" name="domestic_price" scale="2" precision="12" unsigned="false" nullable="false" default="0" comment="product domestic Price"/>
+        <column xsi:type="decimal" name="domestic_special_price" scale="2" precision="12" unsigned="false" nullable="false" default="0" comment="product domestic special Price"/>
+        <column xsi:type="decimal" name="row_total" scale="2" precision="20" unsigned="false" nullable="false" default="0" comment="Row Total"/>
+        <column xsi:type="decimal" name="base_row_total" scale="2" precision="20" unsigned="false" nullable="false" default="0" comment="Base Row Total"/>
+        <column xsi:type="decimal" name="vendor_tp" scale="2" precision="12" unsigned="false" nullable="false" default="0" comment="vendor transfer price"/>
+        <column xsi:type="tinyint" name="return_status" unsigned="true" nullable="true" identity="false" comment="Radio button selection value"/>
+        <column xsi:type="timestamp" name="return_date" on_update="false" nullable="false" comment="Radio button selection date"/>
+        <column xsi:type="boolean" name="hold_status" nullable="false" comment="in hold or not 0=no, 1= yes"/>
+        <column xsi:type="timestamp" name="hold_date" on_update="false" nullable="false" comment="Hold button selection date"/>
+        <column xsi:type="boolean" name="dto_received" nullable="false" comment="is dto received 0=no, 1= yes"/>
+        <column xsi:type="timestamp" name="dto_received_date" on_update="false" nullable="false" comment="DTO received date"/>
+        <column xsi:type="timestamp" name="refunded_date" on_update="false" nullable="false" comment="Credit memo created date"/>
+        <column xsi:type="varchar" name="cod_available" nullable="true" length="10" comment="is COD available" />
+        <column xsi:type="varchar" name="category_name" nullable="true" length="30" comment="Product filter section category name" />
+        <column xsi:type="varchar" name="product_return_option" nullable="true" length="30" comment="Product is available to return or exchange" />
+        <column xsi:type="tinyint" name="dispatch_info" unsigned="true" nullable="true" identity="false" comment="item dispatch days"/>
+        <column xsi:type="varchar" name="custom_label_one" nullable="true" length="20" comment="custom label1"/>
+        <column xsi:type="varchar" name="custom_label_three" nullable="true" length="100" comment="custom label3"/>
+        <column xsi:type="varchar" name="hsn_code" nullable="true" length="30" comment="Hsn Code"/>
+        <column xsi:type="varchar" name="loom_sku" nullable="true" length="255" comment="loom Sku"/>
+        <column xsi:type="varchar" name="comment" nullable="true" length="225" comment="item comment" /> 
+        <column xsi:type="timestamp" name="atc_created_at" on_update="false" nullable="false" comment="atc created at"/> 
+        <column xsi:type="boolean" name="express_shipping" nullable="false" comment="is 24 hour dispatch 0=no, 1= yes"/>
+        <column xsi:type="int" name="vendor_id" unsigned="false" nullable="true" identity="false" comment="id of registered vendor"/>
+        <column xsi:type="varchar" name="vendor_name" nullable="true" length="30" comment="Manufacturer name"/>
+        <column xsi:type="varchar" name="category_ids" nullable="true" length="255" comment="Category Ids"/>
+        <column xsi:type="timestamp" name="dispatched_date" on_update="false" nullable="false" comment="dispatched date"/>
+        <column xsi:type="decimal" name="cost_to_loom" scale="2" precision="12" unsigned="false" nullable="true" comment="Original Price"/>
+        <column xsi:type="boolean" name="move_to_bag" default="0" nullable="false" comment="is item moved to bag by vendor"/>
+        <column xsi:type="decimal" name="tax_rate" scale="2" precision="12" unsigned="false" nullable="true" comment="vendor tax rate"/>
+        <column xsi:type="boolean" name="dc_created" default="0" nullable="false" comment="is delivery challan create 0 = no, 1 = yes"/>
+        <!-- 0,1=allot btn not visible to cs, 0= vendor can add to cart, 1= delivery challan created, 2= delivery challna received by loom and allot btn visible to cs team, 3= item is refunded or shipped (permament unallotable do not change status if status is marked as 3), 4= allot btn clicked, 5 = the item is realloted -->
+        <column xsi:type="tinyint" name="allot_status" default="0" unsigned="true" nullable="true" identity="false" comment="0=not visible, 1=dc created, 2=dc received, 3=refunded/shipped, 4=alloted, 5= realloted (note: check db_schema file of vms for more info)"/>
+        <column xsi:type="boolean" name="ontime_status" default="1" nullable="false" comment="0 = delayed, 1 = ontime"/>
+        <column xsi:type="decimal" name="store_credit" scale="2" precision="20" unsigned="false" nullable="true" comment="item wise store credit amount"/>
+        <column xsi:type="decimal" name="giftcard_amount" scale="2" precision="20" unsigned="false" nullable="true" comment="item wise gift card amount"/>
+        <column xsi:type="tinyint" name="shipment_count" unsigned="true" nullable="true" identity="false" comment="item shipment count"/>
+        <!--  add gift_msg and gift_from column -->
+        <column xsi:type="text" name="gift_msg" nullable="true" comment="gift message"/>
+        <column xsi:type="varchar" name="gift_from" nullable="true" length="255" comment="gift from"/>
+        <!-- buyXgetY -->
+        <column xsi:type="smallint" name="is_buyxgety_free" nullable="false" default="0" comment="Is BuyXGetY Free Item"/>
+        <column xsi:type="varchar" name="buyxgety_scheme" nullable="true" length="50" comment="BuyXGetY Scheme"/>
+        <column xsi:type="smallint" name="show_scheme_name" nullable="false" default="0" comment="show BuyXGetY name in export script (if scheme applied then show name in all items)"/>
+        <column xsi:type="smallint" name="is_in_gift_box" unsigned="true" nullable="false" default="0" comment="1 = item is wrapped inside a gift box"/>
+        <column xsi:type="int" name="gift_box_item_id" unsigned="true" nullable="true" comment="item_id of the gift box line this item is packed in"/>
+        <column xsi:type="boolean" name="replacement_item" nullable="false" comment="if item is replacement item 0=no, 1= yes"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="LOOM_SALES_ORDER_ITEM_PARENT_ID_LOOM_SALES_ORDER_ID"
+                    table="loom_sales_order_item" column="parent_id" referenceTable="loom_sales_order"
+                    referenceColumn="id" onDelete="CASCADE"/>
+        <index referenceId="LOOM_SALES_ORDER_ITEM_ITEM_PARENT_ID" indexType="btree">
+            <column name="parent_id"/>
+        </index>
+    </table>
+
+    <!-- manage order hold status from shipment and creditmemo script -->
+    <table name="loom_vms_order_hold_status" resource="sales" engine="innodb" comment="manage order hold status, a cron will run for this table">
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP" comment="created_at"/>
+        <column xsi:type="int" name="id" padding="10" unsigned="true" nullable="false" identity="true" comment="Id"/>
+        <column xsi:type="int" name="order_id" padding="10" unsigned="true" nullable="false" identity="false" comment="id of order"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="LOOM_VMS_ORDER_HOLD_STATUS_ORDER_ID_UNIQUE">
+            <column name="order_id"/>
+        </constraint>
+    </table>
+
+    <!-- vendor manager (admin) details -->
+    <table name="loom_vms_vendor_manager" resource="sales" engine="innodb" comment="vendor manager details">
+        <column xsi:type="int" name="id" padding="10" unsigned="true" nullable="false" identity="true" comment="Id"/>
+        <column xsi:type="varchar" name="user_name" nullable="true" length="25" comment="vendor manager name"/>
+        <column xsi:type="varchar" name="user_email" nullable="true" length="225" comment="vendor manager email"/>
+        <column xsi:type="varchar" name="phone_number" nullable="true" length="15" comment="vendor manager contact"/>
+        <column xsi:type="varchar" name="otp" nullable="true" length="225" comment="hashed otp"/>
+        <column xsi:type="varchar" name="salt" nullable="true" length="225" comment="salt"/>
+        <column xsi:type="datetime" name="otp_expires_at" nullable="true" comment="otp expiry time"/>
+        <column xsi:type="tinyint" name="failure_num" unsigned="true" default='0' nullable="false" identity="false" comment="otp attempt number"/>
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP" comment="created_at"/>
+        <column xsi:type="timestamp" name="updated_at" on_update="true" default="CURRENT_TIMESTAMP" nullable="false" comment="upadated_at"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="id"/>
+        </constraint>
+    </table>
+
+    <!-- vms script permissions per admin user, managed from scripts/vms/user_permissions.php -->
+    <table name="loom_vms_admin_permission" resource="default" engine="innodb" comment="vms admin user permissions">
+        <column xsi:type="int" name="id" padding="10" unsigned="true" nullable="false" identity="true" comment="Id"/>
+        <column xsi:type="int" name="admin_user_id" padding="10" unsigned="true" nullable="false" identity="false" comment="admin_user.user_id"/>
+        <column xsi:type="varchar" name="permission_code" nullable="false" length="50" comment="permission code, see scripts/vms/classes/VmsPermission.php"/>
+        <column xsi:type="int" name="updated_by" padding="10" unsigned="true" nullable="true" identity="false" comment="admin_user.user_id who granted the permission"/>
+        <column xsi:type="timestamp" name="updated_at" on_update="true" default="CURRENT_TIMESTAMP" nullable="false" comment="updated_at"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="LOOM_VMS_ADMIN_PERMISSION_USER_CODE">
+            <column name="admin_user_id"/>
+            <column name="permission_code"/>
+        </constraint>
+    </table>
+
+     <!-- vendor details -->
+    <table name="loom_vms_vendor" resource="sales" engine="innodb" comment="vendor details">
+        <column xsi:type="int" name="id" padding="10" unsigned="true" nullable="false" identity="true" comment="Id"/>
+        <column xsi:type="varchar" name="vendor_name" nullable="true" length="25" comment="vendor name"/>
+        <column xsi:type="int" name="vendor_option_id" padding="10" unsigned="true" nullable="false" identity="false" comment="option id of manufacturer"/>
+        <column xsi:type="varchar" name="gst_status" nullable="true" length="25" comment="vendor gst status"/>
+        <column xsi:type="varchar" name="gst_number" nullable="true" length="50" comment="GST number"/>
+        <column xsi:type="decimal" name="commission" nullable="false" scale="2" precision="10" comment="commission percent"/> 
+        <column xsi:type="varchar" name="email" nullable="true" length="225" comment="vendor email"/>
+        <column xsi:type="varchar" name="phone_number" nullable="true" length="15" comment="vendor contact"/>
+        <column xsi:type="varchar" name="account_name" nullable="true" length="50" comment="vendor account name"/>
+        <column xsi:type="varchar" name="account_number" nullable="true" length="20" comment="vendor account number"/>
+        <column xsi:type="varchar" name="ifsc" nullable="true" length="15" comment="IFSC code"/>
+        <column xsi:type="varchar" name="fund_acc_id" nullable="true" length="50" comment="IFSC code"/>
+        <column xsi:type="varchar" name="billing_address" nullable="true" length="220" comment="Billing address"/>
+        <column xsi:type="varchar" name="billing_name" nullable="true" length="50" comment="vendor billing name"/>
+        <column xsi:type="varchar" name="state" nullable="true" length="15" comment="vendor state"/>
+        <column xsi:type="varchar" name="shipping_address" nullable="true" length="220" comment="Shipping address"/>
+        <column xsi:type="varchar" name="reallotment_status" nullable="true" length="100" comment="Whether vendor allows realloment for the item"/>
+        <column xsi:type="timestamp" name="ontime_updated_at" on_update="false" nullable="true" comment="on time updated date"/>
+        <column xsi:type="varchar" name="pincode" nullable="true" length="10" comment="pincode"/>
+        <column xsi:type="varchar" name="shipping_name" nullable="true" length="100" comment="shipping name"/>
+        <column xsi:type="varchar" name="shipping_phone" nullable="true" length="20" comment="shipping  phone"/>
+        <column xsi:type="varchar" name="alternate_shipping_phone" nullable="true" length="20" comment="alternatenumber"/>
+        <column xsi:type="decimal" name="payout_max_limit" default="100000.00" nullable="false" scale="2" precision="10" comment="max limit of amount that can be paid to vendor at a one time"/>
+        <column xsi:type="boolean" name="is_blocked" default="0" nullable="false" comment="vendor blocked 0=no, 1=yes"/>
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP" comment="created_at"/>
+        <column xsi:type="timestamp" name="updated_at" on_update="true" default="CURRENT_TIMESTAMP" nullable="false" comment="upadated_at"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="id"/>
+        </constraint>
+    </table>
+
+    <!-- vendor sales statement details -->
+    <table name="loom_vms_vendor_sales_statement" resource="sales" engine="innodb" comment="vendor sales statement details">
+        <column xsi:type="int" name="id" padding="10" unsigned="true" nullable="false" identity="true" comment="Id"/>
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP" comment="created_at"/>
+        <column xsi:type="int" name="parent_id" padding="10" unsigned="true" nullable="false" identity="false" comment="id of loom_vms_vendor"/>
+        <column xsi:type="varchar" name="ss_month" nullable="true" length="25" comment="sales statement month"/>
+        <column xsi:type="int" name="ss_year" padding="10" unsigned="true" nullable="false" identity="false" comment="sales staement year"/>
+        <column xsi:type="timestamp" name="ss_send_date" on_update="false" nullable="true" comment="sales staement send date"/>
+        <column xsi:type="decimal" name="payable_amt" nullable="false" scale="2" precision="10" comment="payable amount"/> 
+        <column xsi:type="decimal" name="carry_forward_amt" nullable="false" scale="2" precision="10" comment="carry forward amount"/> 
+        <column xsi:type="timestamp" name="payment_date" on_update="false" nullable="false" comment="payment date"/>
+        <column xsi:type="decimal" name="payment_amt" nullable="false" scale="2" precision="10" comment="payment amount"/> 
+        <column xsi:type="decimal" name="penality_amt" nullable="false" scale="2" precision="10" comment="penality amount"/> 
+        <column xsi:type="decimal" name="indent" nullable="false" scale="2" precision="10" comment="indent amount"/> 
+        <column xsi:type="varchar" name="remark" nullable="true" length="255" comment="remark"/>
+        <column xsi:type="boolean" name="cf_status"  default="0" nullable="false" comment="0=pending, 1=approved"/> 
+        <column xsi:type="decimal" name="net_payable_amt" nullable="false" scale="2" precision="10" comment="net payable amount"/>  
+        <column xsi:type="varchar" name="status" nullable="true" length="25" comment="payout final status"/>       
+        <column xsi:type="timestamp" name="updated_at" on_update="true" default="CURRENT_TIMESTAMP" nullable="false" comment="upadated_at"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="REFUNDS_VENDOR_DETSILS_ID_SALES_STATEMENT_PARENT_ID"
+            table="loom_vms_vendor_sales_statement" column="parent_id" referenceTable="loom_vms_vendor"
+        referenceColumn="id" onDelete="CASCADE"/>
+    </table>
+
+    <!-- vendor payout details -->
+    <table name="loom_vms_vendor_payout" resource="sales" engine="innodb" comment="vendor sales statement details">
+        <column xsi:type="int" name="id" padding="10" unsigned="true" nullable="false" identity="true" comment="Id"/>
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP" comment="created_at"/>
+        <column xsi:type="int" name="parent_id" padding="10" unsigned="true" nullable="false" identity="false" comment="id of loom_vms_vendor_sales_statement"/>
+        <column xsi:type="varchar" name="month" nullable="true" length="25" comment="sales statement month"/>
+        <column xsi:type="int" name="year" padding="10" unsigned="true" nullable="false" identity="false" comment="sales staement year"/>
+        <column xsi:type="decimal" name="payment_amt" nullable="false" scale="2" precision="10" comment="payment amount"/>   
+        <column xsi:type="varchar" name="payout_id" nullable="true" length="25" comment="payout id"/>      
+         <column xsi:type="varchar" name="payout_status" nullable="true" length="25" comment="payout status"/>
+        <column xsi:type="varchar" name="status_details" nullable="true" length="225" comment="payout status details"/>
+        <column xsi:type="boolean" name="is_bounce"  default="0" nullable="false" comment="0=no, 1=yes"/> 
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="REFUNDS_VENDOR_SALES_STATEMENT_ID_VENDOR_PAYOUT_PARENT_ID"
+            table="loom_vms_vendor_payout" column="parent_id" referenceTable="loom_vms_vendor_sales_statement"
+        referenceColumn="id" onDelete="CASCADE"/>
+    </table>
+
+    <!-- payout temp table -->
+    <table name="loom_vms_vendor_payout_temp" resource="sales" engine="innodb" comment="vendor sales statement details">
+        <column xsi:type="int" name="id" padding="10" unsigned="true" nullable="false" identity="true" comment="Id"/>
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP" comment="created_at"/>
+        <column xsi:type="int" name="parent_id" padding="10" unsigned="true" nullable="false" identity="false" comment="id of loom_vms_vendor_sales_statement"/>
+        <column xsi:type="int" name="vendor_id" padding="10" unsigned="true" nullable="false" identity="false" comment="id of vendor"/>
+        <column xsi:type="varchar" name="vendor_name" nullable="true" length="25" comment="vendor name"/>
+        <column xsi:type="varchar" name="fund_acc_id" nullable="true" length="25" comment="fund_acc_id"/>
+        <column xsi:type="varchar" name="month" nullable="true" length="25" comment="sales statement month"/>
+        <column xsi:type="int" name="year" padding="10" unsigned="true" nullable="false" identity="false" comment="sales staement year"/>
+        <column xsi:type="decimal" name="payment_amt" nullable="false" scale="2" precision="10" comment="payment amount"/>
+        <column xsi:type="int" name="user_id" padding="10" unsigned="true" nullable="false" identity="false" comment="id of user"/>
+        <column xsi:type="boolean" name="payout_status"  default="0" nullable="false" comment="0=no, 1=yes"/> 
+        <column xsi:type="varchar" name="error_code" nullable="true" length="50" comment="payout status details"/>
+        <column xsi:type="varchar" name="error_msg" nullable="true" length="225" comment="payout status details"/>
+        <column xsi:type="decimal" name="net_payable_amt" nullable="false" scale="2" precision="10" comment="net payable amount"/>    
+        <column xsi:type="decimal" name="total_payout_amt" nullable="false" scale="2" precision="10" comment="total payout amount"/>    
+        <column xsi:type="decimal" name="cf_amt" nullable="false" scale="2" precision="10" comment="carry forward amount"/>    
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="id"/>
+        </constraint>
+    </table>
+
+    <!-- sales statement temp table -->
+    <table name="loom_vms_vendor_sales_temp" resource="sales" engine="innodb" comment="vendor details">
+        <column xsi:type="int" name="id" padding="10" unsigned="true" nullable="false" identity="true" comment="Id"/>
+         <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP" comment="created_at"/>
+        <column xsi:type="varchar" name="error_code" nullable="true" length="255" comment="error_code"/>
+        <column xsi:type="varchar" name="msg" nullable="true" length="255" comment="error_msg"/>
+        <column xsi:type="int" name="vendor_id" padding="10" unsigned="true" nullable="false" identity="false" comment="id of loom_vms_vendor"/>
+         <column xsi:type="varchar" name="vendor_name" nullable="true" length="255" comment="vendor_name"/>
+        <column xsi:type="varchar" name="ss_month" nullable="true" length="25" comment="sales statement month"/>
+        <column xsi:type="int" name="ss_year" padding="10" unsigned="true" nullable="false" identity="false" comment="sales staement year"/>
+        <column xsi:type="timestamp" name="ss_send_date" on_update="false" nullable="false" comment="sales staement send date"/>
+        <column xsi:type="decimal" name="payable_amt" nullable="false" scale="2" precision="10" comment="payable amount"/> 
+        <column xsi:type="decimal" name="penalty_amt" nullable="false" scale="2" precision="10" comment="penalty amount"/> 
+        <column xsi:type="int" name="user_id" padding="10" unsigned="true" nullable="false" identity="false" comment="uploaded by which user"/>
+        <column xsi:type="boolean" name="ignore_error"  default="0" nullable="false" comment="0=no, 1=yes"/> 
+        <column xsi:type="boolean" name="do_cf"  default="0" nullable="false" comment="carry forward the amount 0=no, 1=yes"/>        
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="id"/>
+        </constraint>
+    </table>
+
+    <!-- date range for share sales statement -->
+    <table name="loom_vms_ss_date_range" resource="sales" engine="innodb" comment="sales statement date range">
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP" comment="created_at"/>
+        <column xsi:type="int" name="id" padding="10" unsigned="true" nullable="false" identity="true" comment="Id"/>
+        <column xsi:type="timestamp" name="ss_from_date" on_update="false" nullable="true" comment="sales staement from date"/>
+        <column xsi:type="timestamp" name="ss_to_date" on_update="false" nullable="true" comment="sales staement to date"/>
+        <column xsi:type="timestamp" name="updated_at" on_update="true" default="CURRENT_TIMESTAMP" nullable="false" comment="upadated_at"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="id"/>
+        </constraint>
+    </table>
+
+    <!-- vendor phone number for login  -->
+    <table name="loom_vms_user" resource="sales" engine="innodb" comment="vendor login">
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP" comment="created_at"/>
+        <column xsi:type="int" name="id" padding="10" unsigned="true" nullable="false" identity="true" comment="Id"/>
+        <column xsi:type="int" name="parent_id" padding="10" unsigned="true" nullable="false" identity="false" comment="id of loom_vms_vendor"/>
+        <column xsi:type="varchar" name="phone_number" nullable="true" length="15" comment="vendor contact"/>
+        <column xsi:type="boolean" name="can_edit"  default="1" nullable="false" comment="0=only read (can not edit), 1= read/ write(can edit)"/> 
+        <column xsi:type="varchar" name="otp" nullable="true" length="225" comment="hashed otp"/>
+        <column xsi:type="varchar" name="salt" nullable="true" length="225" comment="salt"/>
+        <column xsi:type="datetime" name="otp_expires_at" nullable="true" comment="otp expiry time"/>
+        <column xsi:type="tinyint" name="failure_num" unsigned="true" default='0' nullable="false" identity="false" comment="otp attempt number"/>
+        <column xsi:type="timestamp" name="updated_at" on_update="true" default="CURRENT_TIMESTAMP" nullable="false" comment="upadated_at"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="VMS_LOGIN_ID_VMS_VENDOR_PARENT_ID"
+            table="loom_vms_user" column="parent_id" referenceTable="loom_vms_vendor"
+        referenceColumn="id" onDelete="CASCADE"/>
+    </table>
+
+    <!-- vendor commission %  -->
+    <table name="loom_vms_commission" resource="sales" engine="innodb" comment="vendor commission">
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP" comment="created_at"/>
+        <column xsi:type="int" name="id" padding="10" unsigned="true" nullable="false" identity="true" comment="Id"/>
+        <column xsi:type="int" name="parent_id" padding="10" unsigned="true" nullable="false" identity="false" comment="id of loom_vms_vendor"/>
+        <column xsi:type="date" name="from_date" nullable="true" comment="commission start date"/>
+        <column xsi:type="date" name="to_date" nullable="true" comment="commission end date"/>
+        <column xsi:type="decimal" name="commission" nullable="false" scale="2" precision="10" comment="commission percent"/> 
+        <column xsi:type="timestamp" name="updated_at" on_update="true" default="CURRENT_TIMESTAMP" nullable="false" comment="upadated_at"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="VMS_VENDOR_ID_VMS_COMMISSION_PARENT_ID"
+            table="loom_vms_commission" column="parent_id" referenceTable="loom_vms_vendor"
+        referenceColumn="id" onDelete="CASCADE"/>
+    </table>
+
+    <!-- vendor cart table -->
+    <table name="loom_vms_vendor_cart" resource="sales" engine="innodb" comment="vendor cart items">
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP" comment="created_at"/>
+        <column xsi:type="int" name="id" padding="10" unsigned="true" nullable="false" identity="true" comment="Id"/>
+        <column xsi:type="int" name="parent_id" padding="10" unsigned="true" nullable="false" identity="false" comment="id of loom_sales_order_item"/>
+        <column xsi:type="int" name="vendor_id" padding="10" unsigned="true" nullable="false" identity="false" comment="id of loom_vms_vendor"/>
+        <column xsi:type="int" name="user_id" padding="10" unsigned="true" nullable="false" identity="false" comment="id of loggin user"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="VMS_SALES_ITEM_ID_VMS_CART_PARENT_ID"
+            table="loom_vms_vendor_cart" column="parent_id" referenceTable="loom_sales_order_item"
+        referenceColumn="id" onDelete="CASCADE"/>
+    </table>
+
+    <!-- vendor rough estimate -->
+    <table name="loom_vms_rough_estimate" resource="sales" engine="innodb" comment="vendor rough estimate calculation">
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP" comment="created_at"/>
+        <column xsi:type="int" name="id" padding="10" unsigned="true" nullable="false" identity="true" comment="Id"/>
+        <column xsi:type="int" name="vendor_id" padding="10" unsigned="true" nullable="false" identity="false" comment="id of loom_vms_vendor"/>
+        <column xsi:type="int" name="user_id" padding="10" unsigned="true" nullable="false" identity="false" comment="vendor user id"/>
+        <column xsi:type="boolean" name="status"  default="0" nullable="false" comment="0=print rough estimate, 1= submit rough eatimate"/> 
+        <column xsi:type="varchar" name="re_number" nullable="true" length="50" comment="rough estimate number"/>
+        <column xsi:type="decimal" name="total_taxable_amt" nullable="false" scale="2" precision="10" comment="total taxable amt calculated in roough estimate"/> 
+        <column xsi:type="decimal" name="total_gst_amt" nullable="false" scale="2" precision="10" comment="total gst amt calculated in roough estimate"/> 
+        <column xsi:type="decimal" name="total_invoice_amt" nullable="false" scale="2" precision="10" comment="total invoice amt calculated in roough estimate"/> 
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="id"/>
+        </constraint>
+    </table>
+
+ <!-- vendor rough estimate items -->
+    <table name="loom_vms_rough_estimate_item" resource="sales" engine="innodb" comment="save final delivery challan items">
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP" comment="created_at"/>
+        <column xsi:type="int" name="id" padding="10" unsigned="true" nullable="false" identity="true" comment="Id"/>
+         <column xsi:type="int" name="re_id" padding="10" unsigned="true" nullable="false" identity="false" comment="id of loom_vms_rough_estimate"/>
+        <column xsi:type="int" name="item_id" padding="10" unsigned="true" nullable="false" identity="false" comment="item id"/>
+        <column xsi:type="varchar" name="item_name" nullable="true" length="50" comment="product Description"/>
+        <column xsi:type="varchar" name="sku" nullable="true" length="255" comment="Sku"/>
+        <column xsi:type="varchar" name="size" nullable="true" length="10" comment="item size"/>
+        <column xsi:type="varchar" name="hsn_code" nullable="true" length="30" comment="Hsn Code"/>
+        <column xsi:type="decimal" name="qty_ordered" scale="2" precision="12" unsigned="false" nullable="false" comment="Qty"/>
+        <column xsi:type="decimal" name="cost_to_loom" scale="2" precision="12" unsigned="false" nullable="true" comment="rate/amount"/>
+        <column xsi:type="decimal" name="taxable_amt" scale="2" precision="12" unsigned="false" nullable="true" comment="taxable amount"/>
+        <column xsi:type="decimal" name="cgst_rate" scale="2" precision="12" unsigned="false" nullable="true" comment="taxable amount"/>
+        <column xsi:type="decimal" name="cgst_amt" scale="2" precision="12" unsigned="false" nullable="true" comment="taxable amount"/>
+        <column xsi:type="decimal" name="sgst_rate" scale="2" precision="12" unsigned="false" nullable="true" comment="taxable amount"/>
+        <column xsi:type="decimal" name="sgst_amt" scale="2" precision="12" unsigned="false" nullable="true" comment="taxable amount"/>
+        <column xsi:type="decimal" name="igst_rate" scale="2" precision="12" unsigned="false" nullable="true" comment="taxable amount"/>
+        <column xsi:type="decimal" name="igst_amt" scale="2" precision="12" unsigned="false" nullable="true" comment="taxable amount"/>
+        <column xsi:type="decimal" name="invoice_amt" scale="2" precision="12" unsigned="false" nullable="true" comment="total amount (taxable + gst amt)"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="LOOM_ROUGH_ESTIMATE_ITEM_RC_ID_LOOM_ROUGH_ESTIMATE_ID"
+                    table="loom_vms_rough_estimate_item" column="re_id" referenceTable="loom_vms_rough_estimate"
+                    referenceColumn="id" onDelete="CASCADE"/>
+        <index referenceId="LOOM_ROUGH_ESTIMATE_ITEM_RC_ID" indexType="btree">
+            <column name="re_id"/>
+        </index>
+    </table>
+
+    <!-- vendor rough estimate history-->
+    <table name="loom_vms_rough_estimate_history" resource="sales" engine="innodb" comment="vendor rough estimate history">
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP" comment="created_at"/>
+        <column xsi:type="int" name="id" padding="10" unsigned="true" nullable="false" identity="true" comment="Id"/>
+        <column xsi:type="int" name="vendor_id" padding="10" unsigned="true" nullable="false" identity="false" comment="id of loom_vms_vendor"/>
+        <column xsi:type="varchar" name="re_number" nullable="true" length="50" comment="rough estimate number"/>
+        <column xsi:type="varchar" name="item_id" nullable="true" length="225" comment="serilaize format"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="id"/>
+        </constraint>
+    </table>
+
+    <!-- save final deliver challan -->
+    <table name="loom_vms_delivery_challan" resource="sales" engine="innodb" comment="save final delivery challan">
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP" comment="created_at"/>
+        <column xsi:type="int" name="id" padding="10" unsigned="true" nullable="false" identity="true" comment="Id"/>
+        <column xsi:type="int" name="vendor_id" padding="10" unsigned="true" nullable="false" identity="false" comment="id of loom_vms_vendor"/>
+        <column xsi:type="varchar" name="dc_number" nullable="true" length="50" comment="delivery challlan number"/>
+        <column xsi:type="varchar" name="invoice_number" nullable="true" length="50" comment="vendor invoice number"/>
+        <column xsi:type="decimal" name="total_taxable_amt" nullable="false" scale="2" precision="10" comment="total taxable amt calculated"/> 
+        <column xsi:type="decimal" name="total_gst_amt" nullable="false" scale="2" precision="10" comment="total gst amt calculated in"/> 
+        <column xsi:type="decimal" name="total_invoice_amt" nullable="false" scale="2" precision="10" comment="total invoice amt calculated"/>
+        <column xsi:type="int" name="item_count" padding="10" unsigned="true" nullable="false" identity="false" comment="Item count in delivery challan"/>
+        <column xsi:type="text" name="invoice_image" nullable="false" comment="invoice last page Image" /> 
+        <column xsi:type="tinyint" name="is_received" unsigned="true" default='0' nullable="false" identity="false" comment="0= not received, 1 = received, 2 = cancel by vendor, 3 = cancel by admin "/>
+        <column xsi:type="timestamp" name="received_date" on_update="false" nullable="true" comment="dc received date"/>
+        <column xsi:type="timestamp" name="dispatch_date" on_update="false" nullable="true" comment="awb added date"/>
+        <column xsi:type="varchar" name="awb" nullable="true" length="50" comment="awb number"/>
+        <column xsi:type="varchar" name="courier_partner" nullable="true" length="100" comment="Courier Partner"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="id"/>
+        </constraint>
+    </table>
+
+    <!-- deliver challan items -->
+    <table name="loom_vms_delivery_challan_item" resource="sales" engine="innodb" comment="save final delivery challan items">
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP" comment="created_at"/>
+        <column xsi:type="int" name="id" padding="10" unsigned="true" nullable="false" identity="true" comment="Id"/>
+         <column xsi:type="int" name="dc_id" padding="10" unsigned="true" nullable="false" identity="false" comment="id of loom_vms_delivery_challan"/>
+        <column xsi:type="int" name="item_id" padding="10" unsigned="true" nullable="false" identity="false" comment="item id"/>
+        <column xsi:type="varchar" name="item_name" nullable="true" length="50" comment="product Description"/>
+        <column xsi:type="varchar" name="sku" nullable="true" length="255" comment="Sku"/>
+        <column xsi:type="varchar" name="size" nullable="true" length="10" comment="item size"/>
+        <column xsi:type="varchar" name="hsn_code" nullable="true" length="30" comment="Hsn Code"/>
+        <column xsi:type="decimal" name="qty_ordered" scale="2" precision="12" unsigned="false" nullable="false" comment="Qty"/>
+        <column xsi:type="decimal" name="cost_to_loom" scale="2" precision="12" unsigned="false" nullable="true" comment="rate/amount"/>
+        <column xsi:type="decimal" name="taxable_amt" scale="2" precision="12" unsigned="false" nullable="true" comment="taxable amount"/>
+        <column xsi:type="decimal" name="cgst_rate" scale="2" precision="12" unsigned="false" nullable="true" comment="taxable amount"/>
+        <column xsi:type="decimal" name="cgst_amt" scale="2" precision="12" unsigned="false" nullable="true" comment="taxable amount"/>
+        <column xsi:type="decimal" name="sgst_rate" scale="2" precision="12" unsigned="false" nullable="true" comment="taxable amount"/>
+        <column xsi:type="decimal" name="sgst_amt" scale="2" precision="12" unsigned="false" nullable="true" comment="taxable amount"/>
+        <column xsi:type="decimal" name="igst_rate" scale="2" precision="12" unsigned="false" nullable="true" comment="taxable amount"/>
+        <column xsi:type="decimal" name="igst_amt" scale="2" precision="12" unsigned="false" nullable="true" comment="taxable amount"/>
+        <column xsi:type="decimal" name="invoice_amt" scale="2" precision="12" unsigned="false" nullable="true" comment="total amount (taxable + gst amt)"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="LOOM_DELIVERY_CHALLAN_ITEM_DC_ID_LOOM_DELIVERY_CHALLAN_ID"
+                    table="loom_vms_delivery_challan_item" column="dc_id" referenceTable="loom_vms_delivery_challan"
+                    referenceColumn="id" onDelete="CASCADE"/>
+        <index referenceId="LOOM_DELIVERY_CHALLAN_ITEM_DC_ID" indexType="btree">
+            <column name="dc_id"/>
+        </index>
+    </table>
+
+    <!-- admin action against item -->
+    <table name="loom_vms_item_action" resource="sales" engine="innodb" comment="action on item">
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP" comment="created_at"/>
+        <column xsi:type="int" name="id" padding="10" unsigned="true" nullable="false" identity="true" comment="Id"/>
+        <column xsi:type="int" name="order_id" padding="10" unsigned="true" nullable="false" identity="false" comment="id of order"/>
+        <column xsi:type="int" name="item_id" padding="10" unsigned="true" nullable="false" identity="false" comment="id of item"/>
+        <column xsi:type="boolean" name="allot" default="0" nullable="false" comment="0=unallot, 1= allot"/> 
+        <column xsi:type="datetime" name="allot_time" nullable="true" comment="allot button click time"/>
+        <column xsi:type="boolean" name="urgent" default="0" nullable="false" comment="0=not urgent, 1= urgent"/> 
+        <column xsi:type="datetime" name="urgent_time" nullable="true" comment="urgent button click time"/>
+        <column xsi:type="varchar" name="remarks" nullable="true" length="220" comment="remaks"/>
+        <column xsi:type="varchar" name="auto_remarks" nullable="true" length="220" comment="remaks"/>
+        <column xsi:type="varchar" name="remarks_added_by" nullable="true" length="220" comment="user name"/>
+        <column xsi:type="tinyint" name="item_state" unsigned="true" nullable="true" identity="false" comment="1=defected, 2= wrong product, 3=rac, 4=item-not-rec 5=duplicate-item-rec"/>
+        <column xsi:type="datetime" name="item_state_time" nullable="true" comment="drop down button action time"/>     
+        <column xsi:type="text" name="click_history" nullable="false" comment="all button click history" /> 
+        <column xsi:type="boolean" name="order_view" default="0" nullable="false" comment="0=no, 1= yes (order viewed by admin)"/> 
+        <column xsi:type="text" name="defected_images" nullable="false" comment="image of defected item" /> 
+        <column xsi:type="timestamp" name="image_updated_at" on_update="false" nullable="false" comment="latest img added for item"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="id"/>
+        </constraint>
+    </table>
+
+    <!-- vendor stock sheet -->
+    <table name="loom_vms_stock_sheet" resource="sales" engine="innodb" comment="vendor stock sheet">
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP" comment="created_at"/>
+        <column xsi:type="int" name="id" padding="10" unsigned="true" nullable="false" identity="true" comment="Id"/>
+        <column xsi:type="int" name="vendor_id" padding="10" unsigned="true" nullable="false" identity="false" comment="id of loom_vms_vendor"/>
+        <column xsi:type="int" name="order_id" padding="10" unsigned="true" nullable="false" identity="false" comment="id of order"/>
+        <column xsi:type="int" name="item_id" padding="10" unsigned="true" nullable="false" identity="false" comment="id of item"/>
+        <column xsi:type="varchar" name="product_name" nullable="true" length="255" comment="product name"/>
+        <column xsi:type="varchar" name="size" nullable="true" length="10" comment="product size"/>
+        <column xsi:type="varchar" name="sku" nullable="true" length="255" comment="product Sku"/>
+        <column xsi:type="varchar" name="dc_number" nullable="true" length="50" comment="delivery challlan number"/>
+        <column xsi:type="varchar" name="invoice_number" nullable="true" length="50" comment="vendor invoice number"/>
+        <column xsi:type="boolean" name="allotable" default="1" nullable="false" comment="0=no, 1= yes (is item allotable)"/> 
+        <column xsi:type="boolean" name="is_reallotted" default="0" nullable="false" comment="0=no, 1= yes (is product realloted)"/> 
+        <column xsi:type="int" name="reallotated_item_id" padding="10" unsigned="true" nullable="true" identity="false" comment="ID of the reallotted item (if any)"/>
+        <column xsi:type="datetime" name="reallotment_time" nullable="true" comment="relallotment time"/>
+        <column xsi:type="boolean" name="is_shipped" default="0" nullable="false" comment="0=no, 1= yes (is product shipped to vendor)"/>
+        <column xsi:type="datetime" name="shipped_at" nullable="true" comment="return shipment time"/> 
+        <column xsi:type="boolean" name="hide" default="0" nullable="false" comment="0=no, 1= yes (hide the item form the stock sheet grid)"/> 
+        <column xsi:type="varchar" name="remarks" nullable="true" length="220" comment="remaks"/>
+        <column xsi:type="varchar" name="ra_number" nullable="true" length="50" comment="reallotment number"/>
+        <column xsi:type="text" name="click_history" nullable="false" comment="reallot btn click history" /> 
+        <column xsi:type="datetime" name="scanned_at" nullable="true" comment="scanned time for return"/>
+        <column xsi:type="timestamp" name="updated_at" on_update="true" default="CURRENT_TIMESTAMP" nullable="false" comment="upadated_at"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="id"/>
+        </constraint>
+    </table>
+
+    <!-- save return challan (shipped packet from loom to vendor) -->
+    <table name="loom_vms_return_challan" resource="sales" engine="innodb" comment="save final delivery challan">
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP" comment="created_at"/>
+        <column xsi:type="int" name="id" padding="10" unsigned="true" nullable="false" identity="true" comment="Id"/>
+        <column xsi:type="int" name="vendor_id" padding="10" unsigned="true" nullable="false" identity="false" comment="id of loom_vms_vendor"/>
+        <column xsi:type="varchar" name="rc_number" nullable="true" length="50" comment="return challlan number"/>
+        <column xsi:type="varchar" name="awb" nullable="true" length="50" comment="awb number"/>
+         <column xsi:type="varchar" name="courier_partner" nullable="true" length="100" comment="Courier Partner"/>
+        <column xsi:type="decimal" name="total_taxable_amt" nullable="false" scale="2" precision="10" comment="total taxable amt calculated"/> 
+        <column xsi:type="decimal" name="total_gst_amt" nullable="false" scale="2" precision="10" comment="total gst amt calculated in"/> 
+        <column xsi:type="decimal" name="total_invoice_amt" nullable="false" scale="2" precision="10" comment="total invoice amt calculated"/>
+        <column xsi:type="int" name="item_count" padding="10" unsigned="true" nullable="false" identity="false" comment="Item count in delivery challan"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="id"/>
+        </constraint>
+    </table>
+
+    <!-- return challan items -->
+    <table name="loom_vms_return_challan_item" resource="sales" engine="innodb" comment="save final delivery challan items">
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP" comment="created_at"/>
+        <column xsi:type="int" name="id" padding="10" unsigned="true" nullable="false" identity="true" comment="Id"/>
+        <column xsi:type="int" name="stock_id" padding="10" unsigned="true" nullable="false" identity="false" comment="id of loom_vms_stock_sheet"/>
+        <column xsi:type="int" name="rc_id" padding="10" unsigned="true" nullable="false" identity="false" comment="id of loom_vms_delivery_challan"/>
+        <column xsi:type="int" name="item_id" padding="10" unsigned="true" nullable="false" identity="false" comment="item id"/>
+        <column xsi:type="varchar" name="item_name" nullable="true" length="50" comment="product Description"/>
+        <column xsi:type="varchar" name="sku" nullable="true" length="255" comment="Sku"/>
+        <column xsi:type="varchar" name="size" nullable="true" length="10" comment="item size"/>
+        <column xsi:type="varchar" name="hsn_code" nullable="true" length="30" comment="Hsn Code"/>
+        <column xsi:type="decimal" name="qty_ordered" scale="2" precision="12" unsigned="false" nullable="false" comment="Qty"/>
+        <column xsi:type="decimal" name="cost_to_loom" scale="2" precision="12" unsigned="false" nullable="true" comment="rate/amount"/>
+        <column xsi:type="decimal" name="taxable_amt" scale="2" precision="12" unsigned="false" nullable="true" comment="taxable amount"/>
+        <column xsi:type="decimal" name="cgst_rate" scale="2" precision="12" unsigned="false" nullable="true" comment="taxable amount"/>
+        <column xsi:type="decimal" name="cgst_amt" scale="2" precision="12" unsigned="false" nullable="true" comment="taxable amount"/>
+        <column xsi:type="decimal" name="sgst_rate" scale="2" precision="12" unsigned="false" nullable="true" comment="taxable amount"/>
+        <column xsi:type="decimal" name="sgst_amt" scale="2" precision="12" unsigned="false" nullable="true" comment="taxable amount"/>
+        <column xsi:type="decimal" name="igst_rate" scale="2" precision="12" unsigned="false" nullable="true" comment="taxable amount"/>
+        <column xsi:type="decimal" name="igst_amt" scale="2" precision="12" unsigned="false" nullable="true" comment="taxable amount"/>
+        <column xsi:type="decimal" name="invoice_amt" scale="2" precision="12" unsigned="false" nullable="true" comment="total amount (taxable + gst amt)"/>
+        <column xsi:type="varchar" name="dc_number" nullable="true" length="50" comment="delivery challlan number"/>
+        <column xsi:type="varchar" name="invoice_number" nullable="true" length="50" comment="vendor invoice number"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="LOOM_RETURN_CHALLAN_ITEM_RC_ID_LOOM_RETURN_CHALLAN_ID"
+            table="loom_vms_return_challan_item" column="rc_id" referenceTable="loom_vms_return_challan" referenceColumn="id" onDelete="CASCADE"/>
+        <index referenceId="LOOM_RETURN_CHALLAN_ITEM_RC_ID" indexType="btree">
+            <column name="rc_id"/>
+        </index>
+    </table>
+
+    <!-- reallotment priority -->
+    <table name="loom_vms_reallotment_priority" resource="sales" engine="innodb" comment="item reallotment priority">
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP" comment="created_at"/>
+        <column xsi:type="int" name="id" padding="10" unsigned="true" nullable="false" identity="true" comment="Id"/>
+        <column xsi:type="boolean" name="status" default="1" nullable="false" comment="0=disable, 1= enable"/> 
+        <column xsi:type="varchar" name="priority_one" nullable="true" length="10" comment="priority level 1"/>   
+        <column xsi:type="varchar" name="priority_two" nullable="true" length="10" comment="priority level 2"/>        
+        <column xsi:type="varchar" name="priority_three" nullable="true" length="10" comment="priority level 3"/>   
+        <column xsi:type="varchar" name="priority_four" nullable="true" length="10" comment="priority level 4"/>   
+        <column xsi:type="varchar" name="priority_five" nullable="true" length="10" comment="priority level 5"/>   
+        <column xsi:type="varchar" name="priority_six" nullable="true" length="10" comment="priority level 6"/>   
+        <column xsi:type="varchar" name="priority_seven" nullable="true" length="10" comment="priority level 7"/>   
+        <column xsi:type="varchar" name="priority_eight" nullable="true" length="10" comment="priority level 8"/>   
+        <column xsi:type="varchar" name="priority_nine" nullable="true" length="10" comment="priority level 9"/>   
+        <column xsi:type="varchar" name="priority_ten" nullable="true" length="10" comment="priority level 10"/>   
+        <column xsi:type="timestamp" name="schedule_date" on_update="false" nullable="true" comment="start date"/>
+        <column xsi:type="timestamp" name="expiry_date" on_update="false" nullable="true" comment="end date"/>
+        <column xsi:type="timestamp" name="updated_at" on_update="true" default="CURRENT_TIMESTAMP" nullable="false" comment="upadated_at"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="id"/>
+        </constraint>
+    </table>
+    
+</schema>

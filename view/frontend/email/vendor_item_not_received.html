@@ -1,0 +1,48 @@
+<!--@subject {{trans "%email_subject" email_subject=$email_subject}} @-->
+{{customVar code=theloom-email-header}}
+<tbody>
+    <tr>
+        <td>
+            <table style="width:100%; max-width:700px; border:0; border-collapse:collapse;" cellpadding="0" cellspacing="0">
+                <tr>
+                    <td style="text-align:left; padding: 0 10px 5px 10px;">
+                        <h2 style="font-size: 14px;margin: 1em 0;line-height: 1.5;text-transform: none;vertical-align: top;font-weight: 400;">
+                            <b>Dear {{trans "%name" name=$vendor_name}} team,</b><br>
+                            {{trans "%content" content=$content}}
+                        </h2>
+                        <table style="width:100%; border:1px solid #ddd; border-collapse:collapse; margin-top:10px;  margin-bottom:10px;" cellpadding="8" cellspacing="0">
+                            <thead>
+                                <tr>
+                                    <th style="border:1px solid #ddd; background-color:#f5f5f5;">Item Id</th>
+                                    <th style="border:1px solid #ddd; background-color:#f5f5f5;">Item Name</th>
+                                    <th style="border:1px solid #ddd; background-color:#f5f5f5;">Sku</th>
+                                    <th style="border:1px solid #ddd; background-color:#f5f5f5;">Size</th>
+                                    <th style="border:1px solid #ddd; background-color:#f5f5f5;">DC Number</th>
+                                    <th style="border:1px solid #ddd; background-color:#f5f5f5;">Invoice Number</th>
+                                    <th style="border:1px solid #ddd; background-color:#f5f5f5;">DC Date</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td style="border:1px solid #ddd;"> {{trans "%item_id" item_id=$item_id}} </td>
+                                    <td style="border:1px solid #ddd;"> {{trans "%product_name" product_name=$product_name}} </td>
+                                    <td style="border:1px solid #ddd;"> {{trans "%sku" sku=$sku}} </td>
+                                    <td style="border:1px solid #ddd;"> {{trans "%size" size=$size}} </td>
+                                    <td style="border:1px solid #ddd;"> {{trans "%dc_number" dc_number=$dc_number}} </td>
+                                    <td style="border:1px solid #ddd;"> {{trans "%invoice_number" invoice_number=$invoice_number}} </td>
+                                    <td style="border:1px solid #ddd;"> {{trans "%dc_created_at" dc_created_at=$dc_created_at}} </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <span>
+                            {{depend defected_item_url}}
+                                <b>Here is the link to check the item images:</b> <a href="{{var defected_item_url}}" target="_blank">Click Here</a>
+                            {{/depend}}
+                        </span>
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+</tbody>
+{{customVar code=theloom-email-footer}}

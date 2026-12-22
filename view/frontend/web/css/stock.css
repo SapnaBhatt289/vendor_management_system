@@ -1,0 +1,233 @@
+
+
+.listed-vendor ul {
+    position: absolute;
+    background: #fff;
+    display: block;
+    width: 100%;
+    max-height: 289px;
+    overflow: auto;
+    border-radius: 5px;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, .15), -3px 5px 10px rgba(0, 0, 0, .15);
+    margin-left: 0;
+    padding: 0;
+    z-index: 2;
+    }
+    
+    ul.suggestions li {
+    font-family: "Open Sans", sans-serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: #373737;
+    margin: 0;
+    padding: 10px 10px;
+    border-bottom: 1px solid #ccc;
+    cursor: pointer;
+    transition: all 0.5s ease-in-out;
+    }
+    
+    ul.suggestions li:hover {
+    background-color: #ebeaea;
+    }
+    
+    .check-mark {
+        display: inline-block;
+        width: 20px;
+        height: 20px;
+        background: url("../icon/check-mark.png") scroll 0 0 rgba(0, 0, 0, 0);
+        background-repeat: no-repeat;
+        background-size: 100%;
+    }
+    
+    .cross-mark {
+        display: inline-block;
+        width: 15px;
+        height: 15px;
+        background: url("../icon/deleteIcon.png") scroll 0 0 rgba(0, 0, 0, 0);
+        background-repeat: no-repeat;
+        background-size: 100%;
+    }
+    .error {
+        color: red;
+        font-weight: 600;
+    }
+    
+    .success {
+        color: green;
+        font-weight: 600;
+    }
+    .sku-error{
+        margin-top: 7px;
+    }
+    /* --- Global Styles & Body Background --- */
+.manualStockEntry {
+    /* font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; */
+    background-color: #f4f5f7;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* --- Form Container & Card --- */
+.form-container {
+    width: 100%;
+    max-width: 1000px;
+}
+
+.form-card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    padding: 30px 40px;
+    border: 1px solid #ccc;
+}
+
+/* --- Form Header --- */
+.form-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e1e4e8;
+}
+
+.form-header .fa-boxes-stacked {
+    color: #eb5202;
+    font-size: 24px;
+}
+
+.form-header h2 {
+    margin: 0;
+    font-size: 22px;
+    color: #24292e;
+    font-weight: 600;
+}
+
+/* --- Form Grid Layout --- */
+.form-grid {
+    display: grid;
+    /* Creates a responsive 2-column grid */
+    /* grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); */
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* --- Form Elements Styling (Labels, Inputs) --- */
+.form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #586069;
+    margin-bottom: 8px;
+}
+
+.form-group input[type="text"],
+.form-group input[type="number"],
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 8px 15px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background-color: #f8f8f8;
+    transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    box-sizing: border-box;
+    height: auto;
+    /* Important for correct sizing */
+}
+
+/* Focus state for inputs */
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #eb5202;
+    background-color: #ffffff;
+    /* box-shadow: none; */
+    box-shadow: 0 0 0 3px rgba(235, 82, 2, 0.25);
+}
+
+/* Placeholder styling */
+::placeholder {
+    color: #a3aab3;
+    opacity: 1;
+    /* Firefox */
+}
+
+/* --- Form Actions & Submit Button --- */
+.form-actions {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #e1e4e8;
+    display: flex;
+    justify-content: flex-end;
+    /* Aligns button to the right */
+}
+
+.submit-btn {
+    background: #eb5202;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 12px 25px;
+    border: 1px solid rgba(27, 31, 35, 0.15);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s ease-in-out, box-shadow 0.2s;
+    box-shadow: 0 1px 0 rgba(27, 31, 35, 0.1);
+}
+
+.submit-btn:hover {
+    background: #d44a02;
+    border-color: rgba(27, 31, 35, 0.15);
+    color: white;
+
+}
+
+/* Add this to your existing style.css file */
+
+.reset-btn {
+    background-color: #6c757d;
+    /* A neutral gray for the reset button */
+    color: white;
+}
+
+.reset-btn:hover {
+    background-color: #5a6268;
+}
+
+/* This targets both of your buttons to ensure they look good together */
+.form-actions .button {
+    font-size: 16px;
+    font-weight: 600;
+    padding: 12px 25px;
+    border: 1px solid rgba(27, 31, 35, 0.1);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s ease-in-out, box-shadow 0.2s;
+    box-shadow: 0 1px 0 rgba(27, 31, 35, 0.08);
+}
+.listed-vendor ul{
+    position: relative;
+}
+/* --- Responsive Design for smaller screens --- */
+@media (max-width: 600px) {
+    .form-card {
+        padding: 20px;
+    }
+
+    .form-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+}

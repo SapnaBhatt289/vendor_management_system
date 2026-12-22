@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @category    TheLoom
+ * @package     Loom_VMS
+ * @author      sapana bhatt
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Module/etc/module.xsd">
+    <module name="Loom_VMS">
+        <sequence>
+            <module name="Loom_GiftBox"/>
+        </sequence>
+    </module>
+</config>

@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" layout="1column" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <css src="Loom_VMS::css/login.css"/>
+    </head>
+    <body>
+        <referenceContainer name="header.container" remove="true" />
+        <referenceContainer name="footer" remove="true" />
+        <referenceBlock name="page.top" remove="true"/>
+        <referenceContainer name="content">
+            <container name="customer.login.container" label="Vendor Login Container" htmlTag="div" htmlClass="login-container">
+                <block class="Magento\Customer\Block\Form\Login" name="seller_form_login" template="Loom_VMS::account/login.phtml">
+                </block>
+            </container>
+            <block class="Magento\Cookie\Block\RequireCookie" name="seller-require-cookie" template="Magento_Cookie::require_cookie.phtml">
+                <arguments>
+                    <argument name="triggers" xsi:type="array">
+                        <item name="loginButton" xsi:type="string">.action.login</item>
+                    </argument>
+                </arguments>
+            </block>
+            <block class="Magento\PageCache\Block\Javascript" template="Magento_PageCache::javascript.phtml" name="seller.pageCache" as="seller.pageCache"/>
+        </referenceContainer>
+    </body>
+</page>

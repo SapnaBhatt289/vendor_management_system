@@ -1,0 +1,72 @@
+<?php
+    [$firstRow, $restData] = $block->getVendorPhoneNumber();
+    $canEdit = '';
+?>
+
+<div class="admin__fieldset-wrapper-content _hide">
+    <fieldset class="admin__fieldset">
+            <div class="admin__field _required" id="phone-container">
+                <div class="admin__field-label">
+                    <label>
+                        <span>Phone Number (10 Digit):</span>
+                    </label>
+                </div>
+                <div class="admin__field-control">
+                    <input type="text" data-form-part="vendor_form" value="<?= isset($firstRow['phone_number']) ? $firstRow['phone_number'] : '' ?>" class="admin__control-text phone-number required-entry" id="phone_number_0" name="phones[0][number]" placeholder="Enter phoneNumber">
+                </div>
+                <?php               
+                if(isset($firstRow['can_edit'])):
+                    $canEdit = 'checked';
+                    if($firstRow['can_edit']){
+                        $canEdit = '';
+                    }                   
+                endif; ?>
+                <div class="admin__field-label">
+                    <label><input type="checkbox" <?= $canEdit ?> data-form-part="vendor_form" name="phones[0][permission]" value="read"> Read Only</label>
+                    <button type="button" id="add-phone">+</button>
+                </div>           
+            </div>
+        <?php 
+        if($restData): 
+            $i = 1;
+            foreach($restData as $data): ?>
+                <div class="admin__field _required new-phone-number">
+                    <div class="admin__field-label">
+                        <label>
+                            <span>Phone Number (10 Digit):</span>
+                        </label>
+                    </div>
+                    <div class="admin__field-control">
+                        <input type="text" data-form-part="vendor_form" value="<?= $data['phone_number'] ?>" class="admin__control-text phone-number required-entry" id="phone_number_template" name="phones[<?= $i ?>][number]" placeholder="Enter phoneNumber">                        
+                    </div>
+                    <?php
+                        $canEdit = 'checked'; 
+                        if($data['can_edit']):
+                            $canEdit = '';
+                        endif; ?>
+                    <div class="admin__field-label">
+                        <label><input type="checkbox" <?= $canEdit ?> data-form-part="vendor_form" name="phones[<?= $i ?>][permission]" value="read"> Read Only</label>
+                        <button type="button" id="remove-phone">-</button>
+                    </div>
+                </div>
+        <?php $i++; endforeach; endif; ?>
+
+    </div>
+</div>
+
+<!-- add phone number -->
+<div class="admin__field _required new-phone-number display-none">
+    <div class="admin__field-label">
+        <label>
+            <span>Phone Number (10 Digit):</span>
+        </label>
+    </div>
+    <div class="admin__field-control">
+        <input type="text" data-form-part="vendor_form" class="admin__control-text phone-number" id="phone_number_template" name="" placeholder="Enter phoneNumber">
+        
+    </div>
+    <div class="admin__field-label">
+        <label><input type="checkbox" data-form-part="vendor_form" name="" value="read"> Read Only</label>
+        <button type="button" id="remove-phone">-</button>
+    </div>
+</div>

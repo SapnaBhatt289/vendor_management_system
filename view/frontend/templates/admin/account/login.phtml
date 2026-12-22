@@ -1,0 +1,61 @@
+<?php 
+$formData = [
+    'get_otp' => $block->getUrl('vms/admin_account/sendotp'),
+    'validate_admin_otp' => $block->getUrl('vms/admin_account/validateotp'),
+    'admin_dashboad_url' => $block->getUrl('vms/admin_account/dashboard')
+];
+$serilaizeData = json_encode($formData);
+?>
+<div class="form_costomise">
+    <div class="text-center mb-3">
+        <img
+            src="<?= /* @noEscape */ $this->getViewFileUrl('Loom_VMS::icon/logo-3PG-svg.png'); ?>"
+            alt="The Loom"
+            title="The Loom"
+            width="200"
+            class="img-fluid"
+        />
+    </div>
+    <div class="container"> 
+        <form class="form form-login"
+            action="#"
+            method="post"
+            id="login-form"
+            data-mage-init='{"validation":{}}'>
+            <?= $block->getBlockHtml('formkey') ?>
+            <fieldset class="fieldset login" data-hasrequired="<?= $block->escapeHtml(__('* Required Fields')) ?>">
+                <div class="field note"><?= $block->escapeHtml(__('If you have an account, sign in with your registered Phone number.')) ?></div>
+                <div class="field email required">
+                    <label class="label" for="admin-phone-number"><span><?= $block->escapeHtml(__('Mobile Number')) ?></span></label>
+                    <div class="control">
+                        <input name="login[username]" value="<?= $block->escapeHtml($block->getUsername()) ?>" <?php if ($block->isAutocompleteDisabled()): ?> autocomplete="off"<?php endif; ?> id="admin-phone-number" type="text" placeholder="10 digit indian mobile number" class="input-text" title="<?= $block->escapeHtml(__('Phone number')) ?>" data-validate="{required:true, 'validate-number':true}">
+                    </div>
+                </div>
+                <div class="field password required admin-opt-div display-none">
+                    <label for="pass" class="label"><span><?= $block->escapeHtml(__('Enter OTP')) ?></span></label>
+                    <div class="control">
+                        <input name="login[password]" type="text" placeholder="Enter OTP" <?php if ($block->isAutocompleteDisabled()): ?> autocomplete="off"<?php endif; ?> class="input-text" id="admin-opt-txt" title="<?= $block->escapeHtml(__('OTP')) ?>" data-validate="{required:true}">
+                    </div>
+                </div>
+                <?= $block->getChildHtml('form_additional_info') ?>
+                <div class="form-actions">
+                    <div class="actions">
+                        <button type="button" class="action-login action-primary get-admin-otp">
+                            <span><?= /* @escapeNotVerified */$block->escapeHtml(__('Get OTP')) ?></span>
+                        </button>
+                        <button type="button" class="action-login action-primary admin-sign-in display-none">
+                            <span><?= /* @escapeNotVerified */$block->escapeHtml(__('Sign in')) ?></span>
+                        </button>
+                    </div>
+                </div>
+            </fieldset>
+        </form>
+    </div>
+</div>
+<script type="text/x-magento-init">
+    {
+        "*": {
+            "Loom_VMS/js/vendor-login" : <?= $serilaizeData ?>
+        }
+    }
+</script>

@@ -1,0 +1,22 @@
+<?php
+
+$formData = [
+    'validate_vendor' => $escaper->escapeUrl($block->getUrl('vms/vendor/ValidateVendor')),
+    'valiadte_bank_details' => $escaper->escapeUrl($block->getUrl('vms/vendor/ValidateBankDetails')),
+    'vendor_id' => $block->getId()
+];
+$serializedFormData = $block->getJsonHelper()->jsonEncode($formData);
+?>
+<script>
+    window.storeData = <?= /* @noEscape */ $serializedFormData; ?>;
+</script>
+
+<script type="text/x-magento-init">
+        {
+            "*": {
+                "Loom_VMS/js/vendor/validate-data": {}
+            }
+        }
+    </script>
+</fieldset>
+<?= /* @noEscape */ $secureRenderer->renderTag('script', [], "jQuery('body').trigger('contentUpdated');", false) ?>

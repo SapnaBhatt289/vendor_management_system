@@ -1,0 +1,27 @@
+<?xml version="1.0" ?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Cron:etc/crontab.xsd">
+    <group id="default">
+
+        <!-- reallot item -->
+        <job instance="Loom\VMS\Cron\ReallotItem" method="execute" name="reallot_item">
+            <schedule>0 2 * * *</schedule>
+        </job>
+
+        <!-- procurement module: nightly pending followup report to admin, once a day at 11:30 PM IST.
+             Schedules are read in the store timezone (live: UTC): 18:00 UTC = 11:30 PM IST. -->
+        <job instance="Loom\VMS\Cron\PendingFollowupReport" method="execute" name="procurement_pending_followup_report">
+            <schedule>30 23 * * *</schedule>
+        </job>
+
+        <!-- procurement module: admin remark reminder emails, once a day at 4:30 AM IST on the reminder
+             date. Store timezone (live: UTC): 23:00 UTC = 4:30 AM IST the next day. -->
+        <job instance="Loom\VMS\Cron\AdminRemarkReminderMail" method="execute" name="procurement_admin_remark_reminder_mail">
+            <schedule>30 4 * * *</schedule>
+        </job>
+
+        <!-- update item ontime status -->
+        <!-- <job instance="Loom\VMS\Cron\UpdateOntimeStatus" method="execute" name="update_item_ontime">
+            <schedule>0 2 * * *</schedule>
+        </job> -->
+    </group>
+</config>

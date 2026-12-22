@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" layout="1column" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <css src="Loom_VMS::css/print.css"/>
+        <css src="https://fonts.googleapis.com/css?family=Libre+Barcode+128&amp;display=swap" src_type="url"/>
+    </head>
+    <body>
+        <referenceContainer name="header.container" remove="true" />
+        <referenceContainer name="footer" remove="true" />
+        <referenceBlock name="page.top" remove="true"/>
+        <referenceContainer name="content">
+            <block class="Loom\VMS\Block\Admin\Challan\PrintItem" name="vms_retrun_challan_hearder" template="Loom_VMS::admin/return_challan/header.phtml" cacheable="false">
+                <block class="Loom\VMS\Block\Admin\Challan\PrintItem" name="retrun_challan_igst_item" template="Loom_VMS::admin/return_challan/igst_item.phtml" />
+                <block class="Loom\VMS\Block\Admin\Challan\PrintItem" name="retrun_challan_cgst_item" template="Loom_VMS::admin/return_challan/cgst_sgst_item.phtml" />
+            </block>
+        </referenceContainer>
+    </body>
+</page>

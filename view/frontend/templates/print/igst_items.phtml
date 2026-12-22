@@ -1,0 +1,155 @@
+<?php
+[$vendor, $challanColl] = $block->getVendorChallanData();
+?>
+<div>
+    <table class="rough-estimate">
+        <thead>
+        <tr>
+                <th rowspan="2"><?= __("S No.") ?></th>
+                <th rowspan="2"><?= __("LoomIn Item Id") ?></th>
+                <th rowspan="2"><?= __("Product Description") ?></th>
+                <th rowspan="2"><?= __("HSN Code") ?></th>
+                <th rowspan="2"><?= __("Qty") ?></th>
+                <th rowspan="2"><?= __("Unit") ?></th>
+                <th rowspan="2"><?= __("Rate") ?></th>
+                <th rowspan="2"><?= __("Amount") ?></th>
+                <th rowspan="2"><?= __("Taxable Value") ?></th>
+                <th colspan="2"><?= __("IGST") ?></th>
+                <th rowspan="2"><?= __("Total Amount") ?></th>
+            </tr>
+            <tr>
+                <th><?= __("Rate") ?></th>
+                <th><?= __("Amount") ?></th>
+            </tr>
+        </thead>
+        <?php if($challanColl && count($challanColl) > 0){ ?>
+        <tbody>
+            <?php
+                $totalTaxableValue = 0;
+                $totalTaxAmount = 0;
+                $totalFinalAmount = 0;
+                $totalTaxable = 0;
+                $totalTax = 0;
+                $totalIgst = 0;
+                $summary = [];
+                $i=1;
+                foreach($challanColl as $item) {
+                    $loomCost = $item['cost_to_loom'];
+                    $taxRatePercent = $item['igst_rate'];
+                    $totalTaxableValue += $item['taxable_amt'];
+                    $totalTaxAmount += $item['igst_amt'];
+                    $finalAmount = $item['igst_amt'] + $item['taxable_amt'];
+                    $totalFinalAmount += $finalAmount;
+                    $inWords = $block->NumberintoWords($totalFinalAmount);
+
+                    // summary
+                    $key = $item['hsn_code'] . '_' . $taxRatePercent;
+                    if (!isset($summary[$key])) {
+                        $summary[$key] = [
+                            'hsn_code' => $item['hsn_code'],
+                            'tax_rate_percent' => $taxRatePercent,
+                            'taxable_value' => 0,
+                            'igst_amount' => 0,
+                            'total_tax_amount' => 0,
+                            'final_amount' => 0,
+                        ];
+                    }
+                    $summary[$key]['taxable_value'] += $item['taxable_amt'];
+                    $summary[$key]['igst_amount'] += $item['igst_amt'];
+                    $summary[$key]['total_tax_amount'] += $item['igst_amt'] + $item['taxable_amt'];
+            ?>
+            <tr>
+            <td><span><?= $i; ?></span></td>
+                <td><span><?= $item['item_id'] ?></span></td>
+                <td><span><?= $item['item_name'] ?></span></td>
+                <td><span><?= $item['hsn_code'] ?></span></td>
+                <td><span><?= $item['qty_ordered'] ?></span></td>
+                <td><span><?= __('PC') ?></span></td>
+                <td><span><?= $loomCost ?></span></td>
+                <td><span><?= $loomCost ?></span></td>
+                <td><span><?= $item['taxable_amt'] ?></span></td>
+                <td><span><?= $taxRatePercent ?>%</span></td>
+                <td><span><?= $item['igst_amt'] ?></span></td>
+                <td><span><?= $finalAmount ?></span></td>
+            </tr>
+            <?php $i++; } ?>
+
+            <tr style="font-weight: bold;">
+                <td colspan="8" style="text-align:right;"></td>
+                <td><span><?= number_format($totalTaxableValue, 2) ?></span></td>
+                <td></td> 
+                <td><span><?= number_format($totalTaxAmount, 2) ?></span></td>
+                <td><span><?= number_format($totalFinalAmount, 2) ?></span></td>
+            </tr>
+
+            <!-- Summary rows -->
+            <tr>
+                <td colspan="9"><span><?= __("Amount in words") ?></span></td>
+                <td colspan="2"><span><?= __("Taxable") ?></span></td>
+                <td><span><?= number_format($totalTaxableValue, 2) ?></span></span></td>
+            </tr>
+            <tr>
+                <td colspan="9"><span class="amount-in-words"><strong><?= $inWords ?></strong></span></td>
+                <td colspan="2"><span><?= __("Add: IGST") ?></span></td>
+                <td><span><?= number_format($totalTaxAmount, 2) ?></span></span></td>
+            </tr>
+            <tr>
+                <td rowspan="2" colspan="2"><?= __("HSN Code") ?></td>
+                <td rowspan="2"><?= __("Tax%") ?></td>
+                <td rowspan="2" colspan="2"><?= __("Taxable Value") ?></td>                
+                <td colspan="2"><?= __("IGST") ?></td>
+                <td rowspan="2" colspan="2"><?= __("Total Tax Amount") ?></td>
+                <td rowspan="2" colspan="2"><?= __("Grand Total") ?></td>
+                <td rowspan="2"><span class="grand-total"><?= $totalFinalAmount ?></span></td>
+            </tr>
+            <tr>
+                <td><?= __("Rate") ?></td>
+                <td><?= __("Amount") ?></td>
+            </tr>
+
+            <!-- HSN summary rows -->
+            <?php
+                $hsnSummaryRowCount = count($summary) + 1;
+                $j = 0;
+                foreach ($summary as $row):
+                    $totalTaxable += $row['taxable_value'];
+                    $totalIgst += $row['igst_amount'];
+                    $totalTax += $row['total_tax_amount'];
+            ?>
+             <tr>
+                <td colspan="2"><?= $row['hsn_code'] ?></td>
+                <td><?= number_format($row['tax_rate_percent'], 2) ?>%</td>
+                <td colspan="2"><?= number_format($row['taxable_value'], 2) ?></td>
+                <td><?= number_format($row['tax_rate_percent'], 2) ?>%</td> 
+                <td><?= number_format($row['igst_amount'], 2) ?></td>
+                <td colspan="2"><?= number_format($row['total_tax_amount'], 2) ?></td>
+                
+                <?php if ($j == 0): // Only in the first row ?>
+                    <td class="heading" rowspan="<?= $hsnSummaryRowCount ?>" colspan="5"></td>
+                <?php endif; ?>
+            </tr>
+            <?php 
+                $j++; 
+            endforeach ?>
+            <tr style="font-weight:bold;">
+                <td colspan="3"><?= __("Total") ?></td>
+                <td colspan="2"><?= number_format($totalTaxable, 2) ?></td>
+                <td></td>
+                <td><?= number_format($totalIgst, 2) ?></td>
+                <td colspan="2"><?= number_format($totalTax, 2) ?></td>
+            </tr>
+            <tr>
+                <td colspan="9">
+                    <span><?= __('We declare that this Challan shows the actual price of the goods described and that all particulars are true and correct.') ?></span>
+                </td>
+                <td class="heading" colspan="5"><?= __('Authorised Signatory') ?></td>
+            </tr>
+        </tbody>
+        <?php } ?>
+    </table>
+</div>
+<script type="text/javascript">
+    window.onload = function() {
+        window.print();
+    };
+</script>

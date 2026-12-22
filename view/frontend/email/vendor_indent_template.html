@@ -1,0 +1,52 @@
+<!--@subject {{trans "Indent edited to greater than 0"}} @-->
+{{customVar code=theloom-email-header }}
+<tbody>
+    <tr>
+        <td>
+            <table style="width:100%; max-width:700px; border:0; border-collapse:collapse;" cellpadding="0" cellspacing="0">
+                <tr>
+                    <td style="text-align:left; padding: 0 10px 5px 10px;">
+                        <p class="greeting" style="font-size: 1.5rem; font-family:'Lato', sans-serif; font-weight: 600; text-align: center;">
+                            {{trans "Indent has been updated for %vendor_name." vendor_name=$vendor_name}}
+                        </p>
+                        <table style="width:100%; border:1px solid #ddd; border-collapse:collapse; margin-top:10px;  margin-bottom:10px;" cellpadding="8" cellspacing="0">
+                            <thead>
+                                <tr>
+                                    <th style="border:1px solid #ddd; background-color:#f5f5f5;">Vendor ID</th>
+                                    <th style="border:1px solid #ddd; background-color:#f5f5f5;">Vendor Name</th>
+                                    <th style="border:1px solid #ddd; background-color:#f5f5f5;">SS Send Date</th>
+                                    <th style="border:1px solid #ddd; background-color:#f5f5f5;">Penalty Amount</th>
+                                    <th style="border:1px solid #ddd; background-color:#f5f5f5;">Indent</th>
+                                    <th style="border:1px solid #ddd; background-color:#f5f5f5;">Payable Amount</th>
+                                    <th style="border:1px solid #ddd; background-color:#f5f5f5;">Net Payable Amount</th>
+                                    <th style="border:1px solid #ddd; background-color:#f5f5f5;">Payment Date</th>
+                                    <th style="border:1px solid #ddd; background-color:#f5f5f5;">Payment Amount</th>
+                                    <th style="border:1px solid #ddd; background-color:#f5f5f5;">Remarks</th>
+                                    <th style="border:1px solid #ddd; background-color:#f5f5f5;">SS Month</th>
+                                    <th style="border:1px solid #ddd; background-color:#f5f5f5;">SS Year</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td style="border:1px solid #ddd;">{{trans "%vendor_id" vendor_id=$vendor_id}}</td>
+                                    <td style="border:1px solid #ddd;">{{trans "%vendor_name" vendor_name=$vendor_name}}</td>
+                                    <td style="border:1px solid #ddd;">{{trans "%ss_send_date" ss_send_date=$ss_send_date}}</td>
+                                    <td style="border:1px solid #ddd;">{{trans "%penality_amt" penality_amt=$penality_amt}}</td>
+                                    <td style="border:1px solid #ddd;">{{trans "%indent" indent=$indent}}</td>
+                                    <td style="border:1px solid #ddd;">{{trans "%payable_amt" payable_amt=$payable_amt}}</td>
+                                    <td style="border:1px solid #ddd;">{{trans "%net_payable_amt" net_payable_amt=$net_payable_amt}}</td>
+                                    <td style="border:1px solid #ddd;">{{trans "%payment_date" payment_date=$payment_date}}</td>
+                                    <td style="border:1px solid #ddd;">{{trans "%payment_amt" payment_amt=$payment_amt}}</td>
+                                    <td style="border:1px solid #ddd;">{{trans "%remarks" remarks=$remarks}}</td>
+                                    <td style="border:1px solid #ddd;">{{trans "%ss_month" ss_month=$ss_month}}</td>
+                                    <td style="border:1px solid #ddd;">{{trans "%ss_year" ss_year=$ss_year}}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+</tbody>
+{{customVar code=theloom-email-footer}}

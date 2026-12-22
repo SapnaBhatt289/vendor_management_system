@@ -1,0 +1,30 @@
+<!--@subject {{var subject}} @-->
+
+<table cellpadding="0" cellspacing="0" border="0" width="100%" style="font-family: Arial, Helvetica, sans-serif; font-size: 14px; color: #222;">
+    <tr>
+        <td style="padding: 0 0 12px 0;">
+            Dear {{var recipient_name}},
+        </td>
+    </tr>
+    <tr>
+        <td style="padding: 0 0 12px 0;">
+            {{var intro_text}}
+        </td>
+    </tr>
+    <tr>
+        <td style="padding: 0 0 16px 0;">
+            {{var tables_html|raw}}
+        </td>
+    </tr>
+    <tr>
+        <td style="padding: 0 0 10px 0;">
+            Generated at: {{var generated_at}}
+        </td>
+    </tr>
+    <tr>
+        <td>
+            Regards,<br/>
+            VMS Procurement Team
+        </td>
+    </tr>
+</table>

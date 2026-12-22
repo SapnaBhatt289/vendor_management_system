@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Email:etc/email_templates.xsd">
+
+    <template id="vendor_statement_template" label="Sales statement Template" file="vendor_statement_template.html" type="html" module="Loom_VMS" area="frontend"/>
+    <template id="vendor_register_template" label="Vendor Register Template" file="vendor_register_template.html" type="html" module="Loom_VMS" area="frontend"/>
+    <template id="vendor_indent_template" label="Vendor Indent Template" file="vendor_indent_template.html" type="html" module="Loom_VMS" area="frontend"/>
+    <template id="vendor_item_not_received" label="Vendor Item Not Received Template" file="vendor_item_not_received.html" type="html" module="Loom_VMS" area="frontend"/>
+    <template id="reallot_item_template" label="Reallot item" file="reallot_item_template.html" type="html" module="Loom_VMS" area="frontend"/>
+    
+    <!-- send payout email template -->
+    <template id="vendor_payout_template" label="Vendor Payout Template" file="vendor_payout_template.html" type="html" module="Loom_VMS" area="frontend"/>
+
+    <!-- dispatch module email template -->
+    <template id="pending_awb_template" label="Pending AWB Template" file="pending_awb_template.html" type="html" module="Loom_VMS" area="frontend"/>
+
+    <!-- procurement module email template -->
+    <template id="procurement_followup_template" label="Procurement Followup Email Template" file="procurement_followup_template.html" type="html" module="Loom_VMS" area="frontend"/>
+    <template id="procurement_task_template" label="Procurement and Processing Task Email Template" file="procurement_task_template.html" type="html" module="Loom_VMS" area="frontend"/>
+    <template id="procurement_admin_remark_reminder_template" label="Procurement / Processing Admin Remark Reminder" file="procurement_admin_remark_reminder_template.html" type="html" module="Loom_VMS" area="frontend"/>
+</config>

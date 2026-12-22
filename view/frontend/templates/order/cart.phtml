@@ -1,0 +1,435 @@
+<?php
+$reNumber = '';
+$finalChallan = '';
+$totalInvoiceAmt = '';
+$totalGstAmt = '';
+$totalTaxableAmt = '';
+$displaySubmitButton = 'display-none';
+$displayPrintButton = '';
+$reId = '';
+
+$cartItemCount = $block->getCartItemCollection()->getSize();
+$vendorId = $block->getVendorId();
+$userId = $block->getUserId();
+$vendor = $block->vendorDetails();
+
+$roughEstimate = $block->getRoughEstimateData();
+$userCanEdit = $block->getUserPermission();
+
+if($roughEstimate->getId()) {
+    $reId = $roughEstimate->getId();
+    $status = $roughEstimate->getStatus();
+    $reNumber = $roughEstimate->getReNumber();
+    $finalChallan = str_replace('RE', 'DC', $reNumber ? $reNumber : '');
+    $totalInvoiceAmt = $roughEstimate->getTotalInvoiceAmt();
+    $totalGstAmt = $roughEstimate->getTotalGstAmt();
+    $totalTaxableAmt = $roughEstimate->getTotalTaxableAmt();
+
+    if($status){
+        $displaySubmitButton = '';
+        // $displayPrintButton = 'display-none';
+    }  
+} 
+$filters = $block->getFilterValues();
+$activeFilters = $block->getActiveFilters();
+ ?>
+
+<div class="filter_container">
+    <!-- Top bar with search and main controls (Always Visible) -->
+    <div class="top-bar">
+
+        <div class="controls-container">
+            <!-- 'active' class removed so it starts in default state -->
+            <button id="toggleFilterBtn" class="control-btn">
+                <i class="fa fa-filter"></i> Filters
+            </button>
+        </div>
+    </div>
+
+    <form action="<?= $block->escapeUrl($block->getCurrentUrl());?>" method="get" id="vendor-cart-filter">
+        <!-- Common Filters - This section is now always visible -->
+        <div class="common-filter-container">
+            <div class="filter-grid-layout">
+                <!-- Item ID -->
+                <div class="form-group">
+                    <label for="item-id">Item Id</label>
+                    <input type="text" name="item_id" id="item-id" name="item_id" placeholder="Enter Item Id"
+                        value="<?= $block->escapeHtml($filters['item_id'] ?? '')?>">
+                </div>
+                <!-- Item Name -->
+                <div class="form-group">
+                    <label for="item-name">Item Name</label>
+                    <input type="text" id="item-name" name="item_name" placeholder="Enter Item Name"
+                        value="<?= $block->escapeHtml($filters['item_name'] ?? '')?>">
+                </div>
+                <!-- SKU -->
+                <div class="form-group">
+                    <label for="sku">SKU</label>
+                    <input type="text" id="sku" name="item_sku" placeholder="Enter SKU"
+                        value="<?= $block->escapeHtml($filters['item_sku'] ?? '')?>">
+                </div>
+                <!-- Last Name -->
+                <div class="form-group">
+                    <label for="last-name">Last Name</label>
+                    <input type="text" id="last-name" name="last_name" placeholder="Enter Last Name"
+                        value="<?= $block->escapeHtml($filters['last_name'] ?? '')?>">
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Collapsible Advanced Filters - This section is hidden by default -->
+        <div id="filterPanel" class="filter-panel hidden">
+            <div class="filter-grid-layout">
+                <!-- Size -->
+                <!-- <div class="form-group">
+                    <label for="size">Size</label>
+                    <select id="size">
+                        <option disabled selected>Select Size</option>
+                        <option value="s">Small (S)</option>
+                        <option value="m">Medium (M)</option>
+                        <option value="l">Large (L)</option>
+                        <option value="xl">Extra Large (XL)</option>
+                    </select>
+                </div> -->
+                <!-- Order Date -->
+                <div class="form-group range-group wk-mp-body">
+                    <label>Order Date</label>
+                    <div class="input-row">
+                        <label for="order-date-from">from</label>
+                        <input type="text" id="order-date-from" name="order_from_date" value="<?= $block->escapeHtml($filters['order_from'] ?? '')?>">
+                    </div>
+                    <div class="input-row">
+                        <label for="order-date-to">to</label>
+                        <input type="text" id="order-date-to" name="order_to_date" value="<?= $block->escapeHtml($filters['order_to'] ?? '')?>">
+                    </div>
+                </div>
+            </div>
+            <!-- Action buttons at the bottom of the advanced filter panel -->
+        </div>
+        <!-- Bar to display active filters (pills) - Initially Hidden -->
+        <?php if (!empty($activeFilters)) : ?>
+        <div id="activeFiltersBar" class="active-filters-bar">
+            <div class="active-filters-content">
+                <strong>Active filters:</strong>
+                <div id="pillsContainer" class="pills-container">
+
+                    <?php
+                        $hasOrderFrom = isset($activeFilters['Order From']);
+                        $hasOrderTo = isset($activeFilters['Order To']);
+
+                        // Render "Order Date" pill if either date is present
+                        if ($hasOrderFrom || $hasOrderTo) {
+                            $orderDateValue = '';
+                            if ($hasOrderFrom && $hasOrderTo) {
+                                $orderDateValue = $activeFilters['Order From'] . ' to ' . $activeFilters['Order To'];
+                            } elseif ($hasOrderFrom) {
+                                $orderDateValue = 'From ' . $activeFilters['Order From'];
+                            } elseif ($hasOrderTo) {
+                                $orderDateValue = 'To ' . $activeFilters['Order To'];
+                            }
+                            ?>
+                    <div class="filter-pill" data-input-id="order-date">
+                        <span class="pill-label"><?= __('Order Date') ?></span>
+                        <span class="pill-value"><?= $block->escapeHtml($orderDateValue) ?></span>
+                        <span class="remove-pill" title="Remove filter">×</span>
+                    </div>
+                    <?php
+                        }
+
+                        // Render other pills
+                        foreach ($activeFilters as $label => $filter) {
+                            if (in_array($label, ['Order From', 'Order To'])) {
+                                continue; // already rendered above
+                            }
+                            ?>
+                    <div class="filter-pill" data-input-id="<?= strtolower(str_replace(' ', '-', $label)) ?>">
+                        <span class="pill-label"><?= $block->escapeHtml($label) ?></span>
+                        <span class="pill-value"><?= $block->escapeHtml($filter) ?></span>
+                        <span class="remove-pill" title="Remove filter">×</span>
+                    </div>
+                    <?php } ?>
+                </div>
+            </div>
+            <a href="#" id="clearAllBtn" class="clear-all-btn">Clear all</a>
+        </div>
+        <?php endif; ?>
+
+        <div class="filter-actions">
+            <button type="button" id="cancelBtn" class="action-btn cancel-btn">Cancel</button>
+            <button type="submit" id="applyBtn" class="action-btn apply-btn">Apply Filters</button>
+        </div>
+    </form>
+</div>
+
+<?php if($cartItemCount && $userCanEdit){ ?>
+<div class="challan_buttons">
+    <button class="button submit-rough-eatimate <?= $displaySubmitButton ?>" title="Save" type="button">
+        <span><?= $block->escapeHtml(__('Print final Delivery Challan')) ?></span>
+    </button>
+    <button class="rough-eatimate <?= $displayPrintButton ?>" title="<?= __('Print Rough Estimate') ?>">
+        <span><?= __('Print Rough Estimate') ?></span>
+    </button>
+</div>
+<?php } ?>
+
+<div class="wk-mp-design">
+    <fieldset class="fieldset info wk-mp-fieldset">
+        <div class="grid">
+            <div class="hor-scroll">
+
+
+                <?php
+                if (count($block->getCartItemCollection())==0) { ?>
+                <div class="fieldset wk-mp-fieldset">
+                    <div class="wk-emptymsg">
+                        <?= $block->escapeHtml(__('No Items Available')) ?>
+                    </div>
+                </div>
+                <?php
+                } else { ?>
+                <div class="table-wrapper">
+                    <table cellspacing="0" class="border wk-mp-list-table wk-mp-list-container-table table">
+                        <thead>
+                            <tr>
+                                <th>
+                                    <span class="label">
+                                        <?= $block->escapeHtml(__('Preview'))?>
+                                    </span>
+                                </th>
+                                <th>
+                                    <span class="label">
+                                        <?= $block->escapeHtml(__('Item Id'))?>
+                                    </span>
+                                </th>
+                                <th>
+                                    <span class="label name">
+                                        <?= $block->escapeHtml(__('Last Name'))?>
+                                    </span>
+                                </th>
+                                <th>
+                                    <span class="label">
+                                        <?= $block->escapeHtml(__('Order Date'))?>
+                                    </span>
+                                </th>
+                                <th>
+                                    <span class="label">
+                                        <?= $block->escapeHtml(__('Item'))?>
+                                    </span>
+                                </th>
+                                <th>
+                                    <span class="label">
+                                        <?= $block->escapeHtml(__('Sku'))?>
+                                    </span>
+                                </th>
+                                <th>
+                                    <span class="label">
+                                        <?= $block->escapeHtml(__('Size'))?>
+                                    </span>
+                                </th>
+                                <th>
+                                    <span class="label">
+                                        <?= $block->escapeHtml(__('HSN'))?>
+                                    </span>
+                                </th>
+                                <th>
+                                    <span class="label">
+                                        <?= $block->escapeHtml(__('Price On Website'))?>
+                                    </span>
+                                </th>
+                                <th>
+                                    <span class="label">
+                                        <?= $block->escapeHtml(__('Cost to the Loom'))?>
+                                    </span>
+                                </th>
+                                <?php if($userCanEdit): ?>
+                                <th>
+                                    <span class="label">
+                                        <?= $block->escapeHtml(__('Remove from Bag'))?>
+                                    </span>
+                                </th>
+                                <?php endif; ?>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php                                
+                                foreach ($block->getCartItemCollection() as $item) { ?>
+                            <tr>
+                                <?php
+                                            $imgParam = $block->getProductImage($item->getProductId());
+                                        ?>
+                                <td data-th="<?= $block->escapeHtml(__('product preview'))?>">
+                                    <img data-name="<?= $imgParam['name'] ?>"
+                                        data-preview="<?= $imgParam['preview_url'] ?>"
+                                        data-thumbnail="<?= $imgParam['thumbnail'] ?>" class="item-img"
+                                        src="<?= $imgParam['small_img'] ?>"></img>
+                                </td>
+                                <td data-th="<?= $block->escapeHtml(__('item Id'))?>">
+                                    <span class="label">
+                                        <?= /* @noEscape */ $item->getItemId(); ?>
+                                    </span>
+                                </td>
+                                <td data-th="<?= $block->escapeHtml(__('last name'))?>">
+                                    <span class="label">
+                                        <?= /* @noEscape */ $item->getCustomerLastname(); ?>
+                                    </span>
+                                </td>
+                                <td data-th="<?= $block->escapeHtml(__('Date'))?>">
+                                    <span class="label">
+                                        <?= /* @noEscape */ $block->formatDate($item->getCreatedAt())  ; ?>
+                                    </span>
+                                </td>
+                                <td data-th="<?= $block->escapeHtml(__('item name'))?>">
+                                    <span class="label">
+                                        <?= /* @noEscape */ $item->getItemName(); ?>
+                                    </span>
+                                </td>
+                                <td data-th="<?= $block->escapeHtml(__('sku'))?>">
+                                    <span class="label">
+                                        <?= /* @noEscape */ $item->getParentSku(); ?>
+                                    </span>
+                                </td>
+                                <td data-th="<?= $block->escapeHtml(__('size'))?>">
+                                    <span class="label">
+                                        <?= /* @noEscape */ $block->getItemSize($item->getProductOptions()); ?>
+                                    </span>
+                                </td>
+                                <td data-th="<?= $block->escapeHtml(__('hsn'))?>">
+                                    <span class="label">
+                                        <?= /* @noEscape */ $item->getHsnCode(); ?>
+                                    </span>
+                                </td>
+                                <td data-th="<?= $block->escapeHtml(__('domestic price'))?>">
+                                    <span class="label">
+                                        <?= /* @noEscape */ $item->getDomesticPrice(); ?>
+                                    </span>
+                                </td>
+                                <td data-th="<?= $block->escapeHtml(__('cost to loom'))?>">
+                                    <span class="label">
+                                        <?= /* @noEscape */ $item->getCostToLoom(); ?>
+                                    </span>
+                                </td>
+                                <?php if($userCanEdit): ?>
+                                <td class="action_btn" data-th="<?= $block->escapeHtml(__('Action'))?>">
+                                    <div class="action_fire">
+                                        <span data-entity="<?= $item->getParentId() ?>" data-vendorid="<?= $vendorId ?>"
+                                            title='Remove Item From Cart'
+                                            class='remove_from_bag move-to-bag-action'></span>
+                                    </div>
+                                </td>
+                                <?php endif; ?>
+                            </tr>
+                            <?php
+                                }?>
+                        </tbody>
+                    </table>
+                </div>
+                <?php
+                }?>
+            </div>
+        </div>
+        <?php if ($block->getPagerHtml()): ?>
+        <div class="order-products-toolbar toolbar bottom"><?= $block->getPagerHtml(); ?></div>
+        <?php endif ?>
+    </fieldset>
+</div>
+<div class="buttons-set">
+    <p class="back-link back_link">
+        <a href="javascript:;" onclick="javascript: window.history.back();" class="left">&laquo;
+            <?= $block->escapeHtml(__('Back')) ?></a>
+    </p>
+</div>
+
+<div class="thumbnail-preview display-none" data-role="thumbnail-preview">
+    <div class="thumbnail-preview-image-block">
+        <img class="thumbnail-preview-image" />
+        <h1 class="Product-name"></h1>
+    </div>
+</div>
+
+<!-- submit rough estimate popup -->
+<div class="submit-estimate display-none">
+    <div class="challan-details">
+
+        <div class="popup-field">
+            <label class="label"><?= $block->escapeHtml(__('Invoice Number / Party Challan No')) ?>:</label>
+            <div class="popup-control">
+                <input type="text" name="invoice_number" id="invoice_number" class="input-text invoice_number" />
+                <span class="Rough Estimate-value">RE No: <strong class="re-cal"> <?= $reNumber ?> </strong></span>
+            </div>
+        </div>
+
+        <div class="popup-field">
+            <label class="label"><?= $block->escapeHtml(__('Total Taxable Amount')) ?>:</label>
+            <div class="popup-control">
+                <input type="text" name="taxable_amt" id="taxable_amt" class="input-text loom_re taxable_amt" />
+                <span class="Rough Estimate-value">Rough Estimate: <strong class="re-cal"> ₹<?= $totalTaxableAmt ?>
+                    </strong> </span>
+            </div>
+        </div>
+
+        <div class="popup-field">
+            <label class="label"><?= $block->escapeHtml(__('Total GST Amount')) ?>:</label>
+            <div class="popup-control">
+                <input type="text" name="tax_amt" id="tax_amt" class="input-text loom_re tax_amt" />
+                <span class="Rough Estimate-value">Rough Estimate: <strong class="re-cal"> ₹<?= $totalGstAmt ?>
+                    </strong> </span>
+            </div>
+        </div>
+
+        <div class="popup-field">
+            <label class="label"><?= $block->escapeHtml(__('Total Invoice Amount')) ?>:</label>
+            <div class="popup-control">
+                <input type="text" name="total_amt" id="total_amt" class="input-text loom_re total_amt" />
+                <span class="Rough Estimate-value">Rough Estimate: <strong class="re-cal"> ₹<?= $totalInvoiceAmt ?>
+                    </strong> </span>
+            </div>
+        </div>
+
+        <div class="popup-field">
+            <label class="label"><?= $block->escapeHtml(__('Invoice Last Page Image')) ?>:</label>
+            <div class="popup-control">
+                <input type="file" name="invoice_image" id="invoice_image" class="input-text invoice_image" /> <br>
+                <span class="Rough Estimate-value">* Upload JPG/PNG/PDF only (File size must be less than 3MB)</span>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- Proxy scrollbar that scrolls the same as .fixed-scroll-container -->
+<div id="body-scrollbar">
+  <div id="scrollbar-content" style="height: 1px;"></div>
+</div>
+
+<?php
+    $formData = [
+        'move_to_bag' => $block->getUrl('vms/order/movetobag'),
+        'action_from' => 'cart-page',
+        'vendor_id' => $vendorId,
+        'user_id' => $userId,
+        'vendor_name' => $vendor['venor_name'],
+        'vendor_state' => $vendor['state'],
+        'rough_estimate' => $block->getUrl('vms/order/roughestimate'),
+        'print_page' => $block->getUrl('vms/order/printroughestimate', ['vendor_id' => $vendorId,'_secure' => $this->getRequest()->isSecure()]),
+        'save_delivery_challan' =>  $block->getUrl('vms/order/savedeliverychallan'),
+        'print_delivery_challan' => $block->getUrl('vms/order/printdeliverychallan', ['vendor_id' => $vendorId, '_secure' => $this->getRequest()->isSecure()]),
+        'total_taxable_amt' => $totalTaxableAmt,
+        'total_gst_amt' => $totalGstAmt,
+        'total_invoice_amt' => $totalInvoiceAmt,
+        'dc_number' => $finalChallan,
+        'cart_item_count' => count($block->getCartItemCollection()),
+        'rough_estimate_id' => $reId
+        
+    ];
+    $serilaizeData = json_encode($formData);
+?>
+<script type="text/x-magento-init">
+    {
+        "*": {
+            "Loom_VMS/js/order/history" : <?= $serilaizeData ?>
+        }
+    }
+</script>
+

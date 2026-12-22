@@ -1,0 +1,52 @@
+<!--@subject {{trans "New Vendor Registration"}} @-->
+{{customVar code=theloom-email-header }}
+<tbody>
+    <tr>
+        <td>
+            <table style="width:100%; max-width:700px; border:0; border-collapse:collapse;" cellpadding="0" cellspacing="0">
+                <tr>
+                    <td style="text-align:left; padding: 0 10px 5px 10px;">
+                        <p class="greeting" style="font-size: 1.5rem; font-family:'Lato', sans-serif; font-weight: 600; text-align: center;">
+                            {{trans "New Vendor Registration"}}
+                        </p>
+                        <p style="font-size: 1rem;">
+                            {{trans "Dear Vendor,"}}
+                        </p>
+                        <p style="font-size: 1rem;">
+                            {{trans "Thanks for joining The Loom. Request you to check all below details (esp. Markdown % and Bank Details) and let us know if there is any discrepancy within 24 hours."}}
+                        </p>
+                        <table style="width:100%; border:1px solid #ddd; border-collapse:collapse; margin-top:10px;  margin-bottom:10px;" cellpadding="8" cellspacing="0">
+                            <thead>
+                                <tr>
+                                    <th style="border:1px solid #ddd; background-color:#f5f5f5;">Magento Vendor ID</th>
+                                    <th style="border:1px solid #ddd; background-color:#f5f5f5;">Vendor Name</th>
+                                    <th style="border:1px solid #ddd; background-color:#f5f5f5;">GST Status</th>
+                                    <th style="border:1px solid #ddd; background-color:#f5f5f5;">Markdown %</th>
+                                    <th style="border:1px solid #ddd; background-color:#f5f5f5;">Email Id</th>
+                                    <th style="border:1px solid #ddd; background-color:#f5f5f5;">Phone Number</th>
+                                    <th style="border:1px solid #ddd; background-color:#f5f5f5;">Account Name</th>
+                                    <th style="border:1px solid #ddd; background-color:#f5f5f5;">Account Number</th>
+                                    <th style="border:1px solid #ddd; background-color:#f5f5f5;">IFSC</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td style="border:1px solid #ddd;"> {{trans "%vendor_option_id" vendor_option_id=$vendor_option_id}} </td>
+                                    <td style="border:1px solid #ddd;"> {{trans "%vendor_name" vendor_name=$vendor_name}} </td>
+                                    <td style="border:1px solid #ddd;"> {{trans "%gst_status" gst_status=$gst_status}} </td>
+                                    <td style="border:1px solid #ddd;"> {{trans "%commission" commission=$commission}} </td>
+                                    <td style="border:1px solid #ddd;"> {{trans "%email" email=$email}} </td>
+                                    <td style="border:1px solid #ddd;"> {{trans "%phone_number" phone_number=$phone_number}} </td>
+                                    <td style="border:1px solid #ddd;"> {{trans "%account_name" account_name=$account_name}} </td>
+                                    <td style="border:1px solid #ddd;"> {{trans "%account_number" account_number=$account_number}} </td>
+                                    <td style="border:1px solid #ddd;"> {{trans "%ifsc" ifsc=$ifsc}} </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+</tbody>
+{{customVar code=theloom-email-footer}}

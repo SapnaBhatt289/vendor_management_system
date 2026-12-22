@@ -1,0 +1,54 @@
+<!--@subject Procurement Follow-up Pending Alert @-->
+
+<table cellpadding="0" cellspacing="0" border="0" width="100%" style="font-family: Arial, Helvetica, sans-serif; font-size: 14px; color: #222;">
+    <tr>
+        <td style="padding: 0 0 12px 0;">
+            Dear {{var followup_name}},
+        </td>
+    </tr>
+    <tr>
+        <td style="padding: 0 0 12px 0;">
+            Pending procurement follow-up items are listed below.
+            Total pending rows: <strong>{{var rows_count}}</strong>.
+        </td>
+    </tr>
+    <tr>
+        <td style="padding: 0 0 16px 0;">
+            <table cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse: collapse; font-size: 13px;">
+                <thead>
+                    <tr>
+                        <th style="border:1px solid #d9d9d9;padding:8px;background:#f7f7f7;">#</th>
+                        <th style="border:1px solid #d9d9d9;padding:8px;background:#f7f7f7;">Vendor</th>
+                        <th style="border:1px solid #d9d9d9;padding:8px;background:#f7f7f7;">Start Date</th>
+                        <th style="border:1px solid #d9d9d9;padding:8px;background:#f7f7f7;">Job No</th>
+                        <th style="border:1px solid #d9d9d9;padding:8px;background:#f7f7f7;">Collection No.</th>
+                        <th style="border:1px solid #d9d9d9;padding:8px;background:#f7f7f7;">Item Code</th>
+                        <th style="border:1px solid #d9d9d9;padding:8px;background:#f7f7f7;">Item Width</th>
+                        <th style="border:1px solid #d9d9d9;padding:8px;background:#f7f7f7;">Procurement Color</th>
+                        <th style="border:1px solid #d9d9d9;padding:8px;background:#f7f7f7;">Merchant</th>
+                        <th style="border:1px solid #d9d9d9;padding:8px;background:#f7f7f7;">Responsible Person</th>
+                        <th style="border:1px solid #d9d9d9;padding:8px;background:#f7f7f7;">Qty to be recd</th>
+                        <th style="border:1px solid #d9d9d9;padding:8px;background:#f7f7f7;">Actual qty recd</th>
+                        <th style="border:1px solid #d9d9d9;padding:8px;background:#f7f7f7;">Balance</th>
+                        <th style="border:1px solid #d9d9d9;padding:8px;background:#f7f7f7;">Last Followup Date</th>
+                        <th style="border:1px solid #d9d9d9;padding:8px;background:#f7f7f7;">Followup Remark</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{var rows_html|raw}}
+                </tbody>
+            </table>
+        </td>
+    </tr>
+    <tr>
+        <td style="padding: 0 0 10px 0;">
+            Generated at: {{var generated_at}}
+        </td>
+    </tr>
+    <tr>
+        <td>
+            Regards,<br/>
+            VMS Procurement Team
+        </td>
+    </tr>
+</table>

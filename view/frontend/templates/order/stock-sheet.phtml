@@ -1,0 +1,335 @@
+<?php
+
+$filters = $block->getFilterValues();
+$activeFilters = $block->getActiveFilters();
+?>
+<div class="filter_container">
+    <!-- Top bar with search and main controls (Always Visible) -->
+    <div class="top-bar">
+
+        <div class="controls-container">
+            <!-- 'active' class removed so it starts in default state -->
+            <button id="toggleFilterBtn" class="control-btn">
+                <i class="fa fa-filter"></i> Filters
+            </button>
+        </div>
+    </div>
+
+    <form action="<?= $block->escapeUrl($block->getCurrentUrl());?>" method="get" id="vendor-stock-filter">
+        <!-- Common Filters - This section is now always visible -->
+        <div class="common-filter-container">
+            <div class="filter-grid-layout">
+                <!-- Item ID -->
+                <div class="form-group">
+                    <label for="item-id">Item Id</label>
+                    <input type="text" name="item_id" id="item-id" name="item_id" placeholder="Enter Item Id"
+                        value="<?= $block->escapeHtml($filters['item_id'] ?? '')?>">
+                </div>
+                <!-- Item Name -->
+                <div class="form-group">
+                    <label for="item-name">Item Name</label>
+                    <input type="text" id="item-name" name="item_name" placeholder="Enter Item Name"
+                        value="<?= $block->escapeHtml($filters['item_name'] ?? '')?>">
+                </div>
+                <!-- SKU -->
+                <div class="form-group">
+                    <label for="sku">SKU</label>
+                    <input type="text" id="sku" name="item_sku" placeholder="Enter SKU"
+                        value="<?= $block->escapeHtml($filters['item_sku'] ?? '')?>">
+                </div>
+                <!-- Status -->
+                <div class="form-group">
+                    <label for="status">Status</label>
+                    <select id="status" name="status">
+                        <option disabled selected>Select Status</option>
+                        <option value="all_item"
+                            <?= (isset($filters['status']) && $filters['status'] === 'all_item') ? 'selected' : '' ?>>
+                            Show All Items</option>
+                        <option value="shipped_item"
+                            <?= (isset($filters['status']) && $filters['status'] === 'shipped_item') ? 'selected' : '' ?>>
+                            Show Shipped Item(s)</option>
+                        <option value="hidden_item"
+                            <?= (isset($filters['status']) && $filters['status'] === 'hidden_item') ? 'selected' : '' ?>>
+                            Show Hidden Item(s)</option>
+                        <option value="item_to_return"
+                            <?= (isset($filters['status']) && $filters['status'] === 'item_to_return') ? 'selected' : '' ?>>
+                            Item(s) to Return</option>
+                    </select>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Collapsible Advanced Filters - This section is hidden by default -->
+        <div id="filterPanel" class="filter-panel hidden">
+            <div class="filter-grid-layout">
+                <div class="form-group">
+                    <label for="reallotable">Reallotable</label>
+                    <select id="reallotable" name="reallotable">
+                        <option disabled selected>Select Option</option>
+                        <option value="1">Yes</option>
+                        <option value="2">No</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="reallocated">Reallocated</label>
+                    <select id="reallocated" name="reallocated">
+                        <option disabled selected>Select Option</option>
+                        <option value="1">Yes</option>
+                        <option value="2">No</option>
+                    </select>
+                </div>
+                <!-- Size -->
+                <!-- <div class="form-group">
+                    <label for="size">Size</label>
+                    <select id="size" name="size">
+                        <option disabled selected>Select Size</option>
+                        <option value="s">Small (S)</option>
+                        <option value="m">Medium (M)</option>
+                        <option value="l">Large (L)</option>
+                        <option value="xl">Extra Large (XL)</option>
+                    </select>
+                </div> -->
+                <!-- Challan Number -->
+                <div class="form-group">
+                    <label for="challan-number">Challan Number</label>
+                    <input type="text" id="challan-no" name="dc_number"
+                        value="<?= $block->escapeHtml($filters['dc_number'] ?? '')?>"
+                        placeholder="Enter Challan Number">
+                </div>
+
+                <!-- Invoice Number -->
+                <div class="form-group">
+                    <label for="invoice-number">Invoice Number</label>
+                    <input type="text" id="invoice-no" name="invoice_number"
+                        value="<?= $block->escapeHtml($filters['invoice_number'] ?? '')?>"
+                        placeholder="Enter Invoice Number">
+                </div>
+                <!-- Order Date -->
+                <div class="form-group range-group wk-mp-body">
+                    <label>Stock Careated at</label>
+                    <div class="input-row">
+                        <label for="order-date-from">from</label>
+                        <input type="text" id="order-date-from" name="order_from_date"
+                            value="<?= $block->escapeHtml($filters['order_from'] ?? '')?>">
+                    </div>
+                    <div class="input-row">
+                        <label for="order-date-to">to</label>
+                        <input type="text" id="order-date-to" name="order_to_date"
+                            value="<?= $block->escapeHtml($filters['order_to'] ?? '')?>">
+                    </div>
+                </div>
+            </div>
+            <!-- Action buttons at the bottom of the advanced filter panel -->
+        </div>
+
+        <!-- Bar to display active filters (pills) - Initially Hidden -->
+        <?php if (!empty($activeFilters)) : ?>
+        <div id="activeFiltersBar" class="active-filters-bar">
+            <div class="active-filters-content">
+                <strong>Active filters:</strong>
+                <div id="pillsContainer" class="pills-container">
+
+                    <?php
+                        $hasOrderFrom = isset($activeFilters['Order From']);
+                        $hasOrderTo = isset($activeFilters['Order To']);
+
+                        // Render "Order Date" pill if either date is present
+                        if ($hasOrderFrom || $hasOrderTo) {
+                            $orderDateValue = '';
+                            if ($hasOrderFrom && $hasOrderTo) {
+                                $orderDateValue = $activeFilters['Order From'] . ' to ' . $activeFilters['Order To'];
+                            } elseif ($hasOrderFrom) {
+                                $orderDateValue = 'From ' . $activeFilters['Order From'];
+                            } elseif ($hasOrderTo) {
+                                $orderDateValue = 'To ' . $activeFilters['Order To'];
+                            }
+                            ?>
+                    <div class="filter-pill" data-input-id="order-date">
+                        <span class="pill-label"><?= __('Created At') ?></span>
+                        <span class="pill-value"><?= $block->escapeHtml($orderDateValue) ?></span>
+                        <span class="remove-pill" title="Remove filter">×</span>
+                    </div>
+                    <?php
+                        }
+
+                        // Render other pills
+                        foreach ($activeFilters as $label => $filter) {
+                            if (in_array($label, ['Order From', 'Order To'])) {
+                                continue; // already rendered above
+                            }
+                            ?>
+                    <div class="filter-pill" data-input-id="<?= strtolower(str_replace(' ', '-', $label)) ?>">
+                        <span class="pill-label"><?= $block->escapeHtml($label) ?></span>
+                        <span class="pill-value"><?= $block->escapeHtml($filter) ?></span>
+                        <span class="remove-pill" title="Remove filter">×</span>
+                    </div>
+                    <?php } ?>
+                </div>
+            </div>
+            <a href="#" id="clearAllBtn" class="clear-all-btn">Clear all</a>
+        </div>
+        <?php endif; ?>
+
+        <div class="filter-actions">
+            <button type="button" class="action-btn cancel-btn">Cancel</button>
+            <button type="submit" class="action-btn apply-btn">Apply Filters</button>
+        </div>
+    </form>
+</div>
+
+<input type="hidden" id="vendor-stock-sheet">
+<div class="wk-mp-design">
+    <fieldset class="fieldset info wk-mp-fieldset">
+        <div class="grid">
+            <div class="hor-scroll">
+                <div class="table-wrapper">
+                    <table cellspacing="0" class="border wk-mp-list-table wk-mp-list-container-table table">
+                        <thead>
+                            <tr>
+                                <th>Image</th>
+                                <th>Item ID</th>
+                                <th>Product Name</th>
+                                <th>SKU</th>
+                                <th>Size</th>
+                                <th>Reallotable</th>
+                                <th>Reallocated</th>
+                                <th>Reallocated Item</th>
+                                <th>Added in SS</th>
+                                <th>DC No</th>
+                                <th>Invoice No</th>
+                                <th>Return Status</th>
+                                <th>Return Date</th>
+                                <th>Return Challan No</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php if (count($block->getStockItemCollection()) == 0): ?>
+                            <tr>
+                                <td colspan="11" style="text-align: center;">
+                                    <?= $block->escapeHtml(__('No Items Available')) ?>
+                                </td>
+                            </tr>
+                            <?php else: ?>
+                            <?php foreach ($block->getStockItemCollection() as $item): 
+                            $isRealloted = $item->getIsReallotted();
+                            $id = $item->getId();
+                            $markMintGreen = $isRealloted ? 'mark-item-realloted' : '';
+                            $isScanned = $item->getScannedAt();
+                            $markScanned = ($isScanned && $isScanned != '0000-00-00 00:00:00') ? 'mark-scan-for-return' : '';
+                            $imgParam = $block->getProductImage($item->getSku()); 
+                        ?>
+                            <tr class="<?= $markMintGreen ?>" id="grid-row-id-<?= $id ?>">
+                                <td>
+                                    <img data-name="<?= $imgParam['name'] ?>"
+                                        data-preview="<?= $imgParam['preview_url'] ?>"
+                                        data-thumbnail="<?= $imgParam['thumbnail'] ?>" class="item-img"
+                                        src="<?= $imgParam['small_img'] ?>" />
+                                </td>
+                                <td>
+                                    <span class="label">
+                                        <?= /* @noEscape */ $item->getItemId(); ?>
+                                    </span>
+                                </td>
+                                <td data-th="<?= $block->escapeHtml(__('item name'))?>">
+                                    <?php $name = substr($item->getProductName() ? $item->getProductName() : '', 0, 20); ?>
+                                    <div class="tooltip"> <?= $name ?>
+                                        <span class="tooltiptext"><?= /* @noEscape */ $item->getProductName(); ?></span>
+                                    </div>
+                                </td>
+                                <td data-th="<?= $block->escapeHtml(__('sku'))?>">
+                                    <?php $remarks = substr($item->getSku() ? $item->getSku() : '', 0, 20); ?>
+                                    <div class="tooltip"> <?= $remarks ?>
+                                        <span class="tooltiptext"><?= /* @noEscape */ $item->getSku(); ?></span>
+                                    </div>
+                                </td>
+                                <td data-th="<?= $block->escapeHtml(__('size'))?>">
+                                    <span class="label">
+                                        <?= /* @noEscape */$item->getSize(); ?>
+                                    </span>
+                                </td>
+
+                                <td data-th="<?= $block->escapeHtml(__('reallotable'))?>">
+                                    <span class="label">
+                                        <?= $item->getAllotable() == 1 ? 'Yes' : ''; ?>
+                                    </span>
+                                </td>
+                                <td data-th="<?= $block->escapeHtml(__('reallocated'))?>">
+                                    <span class="label">
+                                        <?= $isRealloted == 1 ? 'Yes' : ''; ?>
+                                    </span>
+                                </td>
+                                <td data-th="<?= $block->escapeHtml(__('reallocated itemid'))?>">
+                                    <span class="label">
+                                        <?= /* @noEscape */ $item->getReallotatedItemId(); ?>
+                                    </span>
+                                </td>
+                                <td data-th="<?= $block->escapeHtml(__('ss date'))?>">
+                                    <span class="label">
+                                        <?= /* @noEscape */ $block->formatDate($item->getCreatedAt()); ?>
+                                    </span>
+                                </td>
+                                <td data-th="<?= $block->escapeHtml(__('challan number'))?>">
+                                    <?php $dcNumber = substr($item->getDcNumber() ? $item->getDcNumber() : '', 0, 20); ?>
+                                    <div class="tooltip"> <?= $dcNumber ?>
+                                        <span class="tooltiptext"><?= /* @noEscape */ $item->getDcNumber(); ?></span>
+                                    </div>
+                                </td>
+                                <td data-th="<?= $block->escapeHtml(__('invoice number'))?>">
+                                    <?php $dcNumber = substr($item->getInvoiceNumber() ? $item->getInvoiceNumber() : '', 0, 20); ?>
+                                    <div class="tooltip"> <?= $dcNumber ?>
+                                        <span
+                                            class="tooltiptext"><?= /* @noEscape */ $item->getInvoiceNumber(); ?></span>
+                                    </div>
+                                </td>
+                                <td data-th="<?= $block->escapeHtml(__('shipment Status'))?>">
+                                    <span class="label">
+                                        <?= $item->getIsShipped() == 1 ? 'Returned' : 'Not Shipped'; ?>
+                                    </span>
+                                </td>
+                                <td data-th="<?= $block->escapeHtml(__('Shipment Date'))?>">
+                                    <span class="label">
+                                        <?= /* @noEscape */ $block->formatDate($item->getShippedAt()); ?>
+                                    </span>
+                                </td>
+                                <td data-th="<?= $block->escapeHtml(__('return number'))?>">
+                                    <?php $rcNumber = substr($item->getRcNumber() ? $item->getRcNumber() : '', 0, 20); ?>
+                                    <div class="tooltip"> <?= $rcNumber ?>
+                                        <a target="_blank"
+                                            href="<?= $block->escapeUrl($block->getUrl('vms/admin_challan/printrc', ['vendor_id' => $item->getVendorId(), 'rc_id' => $item->getRcId(), '_secure' => $this->getRequest()->isSecure()]));?>">
+                                            <span
+                                                class="tooltiptext"><?= /* @noEscape */ $item->getRcNumber(); ?></span>
+                                        </a>
+
+                                    </div>
+                                </td>
+                            </tr>
+                            <?php endforeach; ?>
+                            <?php endif; ?>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <?php if ($block->getPagerHtml()): ?>
+        <div class="order-products-toolbar toolbar bottom"><?= $block->getPagerHtml(); ?></div>
+        <?php endif ?>
+    </fieldset>
+</div>
+<div class="buttons-set">
+    <p class="back-link back_link">
+        <a href="javascript:;" onclick="javascript: window.history.back();" class="left">&laquo;
+            <?= $block->escapeHtml(__('Back')) ?></a>
+    </p>
+</div>
+<!-- Proxy scrollbar that scrolls the same as .fixed-scroll-container -->
+<div id="body-scrollbar">
+  <div id="scrollbar-content" style="height: 1px;"></div>
+</div>
+<script type="text/x-magento-init">
+    {
+        "*": {
+            "Loom_VMS/js/utility" : {}
+        }
+    }
+</script>

@@ -1,0 +1,35 @@
+<?php
+/**
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var array $items
+ */
+$items = $block->getData('items');
+if (!empty($items) && is_array($items)):
+    foreach ($items as $item):
+        $orderType = $item['order_type'] ?? '';
+        $orderId = $item['order_id'] ?? '';
+        $incrementId = $item['increment_id'] ?? '';
+        $name = $item['name'] ?? '';
+        $shipmentFor = $item['shipment_for'] ?? '';
+        $awbNo = $item['awb_no'] ?? '';
+        $courier = $item['courier'] ?? '';
+        $createdAt = $item['created_at'] ?? '';
+        $orderStatus = $item['order_status'] ?? '';
+        
+        // For Non Magento orders, use name/shipment_for instead of increment_id
+        $displayId = ($orderType === 'Non Magento') ? ($name . ($shipmentFor ? ' (' . $shipmentFor . ')' : '')) : $incrementId;
+?>
+<tr>
+    <td style="border:1px solid #ddd;"><?= $block->escapeHtml($orderType) ?></td>
+    <td style="border:1px solid #ddd;"><?= $block->escapeHtml($orderId) ?></td>
+    <td style="border:1px solid #ddd;"><?= $block->escapeHtml($displayId) ?></td>
+    <td style="border:1px solid #ddd;"><?= $block->escapeHtml($awbNo) ?></td>
+    <td style="border:1px solid #ddd;"><?= $block->escapeHtml($courier) ?></td>
+    <td style="border:1px solid #ddd;"><?= $block->escapeHtml($createdAt) ?></td>
+    <td style="border:1px solid #ddd;"><?= $block->escapeHtml($orderStatus ?: 'N/A') ?></td>
+</tr>
+<?php
+    endforeach;
+endif;
+?>
+

@@ -1,0 +1,165 @@
+<?php
+
+$paramData = $this->getRequest()->getParams();
+$adminId = $block->getAdminId();
+$filters = [];
+$activeFilters = [];
+$vendorname = isset($paramData['vendor_name']) ? $paramData['vendor_name'] : "";
+$vendor_id = isset($paramData['vendor_id']) ? $paramData['vendor_id'] : "";
+if($vendorname){
+    $activeFilters = ['Vendor Name' => $vendorname];
+}
+if($vendor_id){
+    $activeFilters = ['Vendor Id' => $vendor_id];
+} 
+?>
+<div class="filter_container">
+    <!-- Top bar with search and main controls (Always Visible) -->
+    <form action="<?= $block->escapeUrl($block->getCurrentUrl());?>" method="get" id="vendor-history-filter">
+        <!-- Common Filters - This section is now always visible -->
+        <div class="common-filter-container">
+            <div class="filter-grid-layout">
+                <!-- Vendor id -->
+                <div class="form-group">
+                    <label for="vendor_id">Vendor Id</label>
+                    <input type="text" name="vendor_id" value="<?= $block->escapeHtml($filters['vendor_id'] ?? '')?>" placeholder="Enter Vendor Id">
+                </div>
+                <!-- Vendor name -->
+                <div class="form-group">
+                    <label for="vendor_name">Vendor Name</label>
+                    <input type="text" name="vendor_name" value="<?= $block->escapeHtml($filters['vendor_name'] ?? '')?>" placeholder="Enter Vendor Name">
+                </div>
+            </div>
+
+        </div>
+        <!-- Bar to display active filters (pills) - Initially Hidden -->
+        <?php  if(!empty($activeFilters)){ ?>
+        <div id="activeFiltersBar" class="active-filters-bar">
+            <div class="active-filters-content">
+                <strong>Active filters:</strong>
+                <div id="pillsContainer" class="pills-container">
+                    <?php foreach($activeFilters as $label => $filter) { ?>
+                    <div class="filter-pill" data-input-id="item-id">
+                        <span class="pill-label"><?= $label ?></span>
+                        <span class="pill-value"><?= $filter ?></span>
+                        <span class="remove-pill" title="Remove filter">×</span>
+                    </div>
+                    <?php } ?>
+                </div>
+            </div>
+            <a href="#" id="clearAllBtn" class="clear-all-btn">Clear all</a>
+        </div>
+        <?php } ?>
+            <!-- Action buttons at the bottom of the advanced filter panel -->
+        <div class="filter-actions">
+            <button type="button" id="cancelBtn" class="action-btn cancel-btn">Cancel</button>
+            <button type="submit" id="applyBtn" class="action-btn apply-btn">Apply Filters</button>
+        </div>
+    </form>
+</div>
+
+<div class="wk-mp-design">
+    <fieldset class="fieldset info wk-mp-fieldset">
+        <div class="grid">
+            <div class="hor-scroll">
+                <?php
+                if (count($block->getVendorCollection())==0) { ?>
+                <div class="fieldset wk-mp-fieldset">
+                    <div class="wk-emptymsg">
+                        <?= $block->escapeHtml(__('No Items Available')) ?>
+                    </div>
+                </div>
+                <?php
+                } else { ?>
+                <div class="table-wrapper">
+                    <table cellspacing="0" class="border wk-mp-list-table wk-mp-list-container-table table">
+                        <thead>
+                            <tr>
+                                <th>
+                                    <span class="label">
+                                        <?= $block->escapeHtml(__('Vendor Id'))?>
+                                    </span>
+                                </th>
+                                <th>
+                                    <span class="label">
+                                        <?= $block->escapeHtml(__('Vendor Name'))?>
+                                    </span>
+                                </th>
+                                <th>
+                                    <span class="label">
+                                        <?= $block->escapeHtml(__('Created At'))?>
+                                    </span>
+                                </th>
+                                <th>
+                                    <span class="label">
+                                        <?= $block->escapeHtml(__('View Order'))?>
+                                    </span>
+                                </th>
+                                <th>
+                                    <span class="label">
+                                        <?= $block->escapeHtml(__('View Stock Sheet'))?>
+                                    </span>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php                                
+                                foreach ($block->getVendorCollection() as $item) { ?>
+                            <tr>
+                                <?php
+                                            $imgParam = $block->getProductImage($item->getProductId());
+                                        ?>
+                                <td data-th="<?= $block->escapeHtml(__('item Id'))?>">
+                                    <span class="label">
+                                        <?= /* @noEscape */ $item->getId(); ?>
+                                    </span>
+                                </td>
+                                <td data-th="<?= $block->escapeHtml(__('last name'))?>">
+                                    <span class="label">
+                                        <?= /* @noEscape */ $item->getVendorName(); ?>
+                                    </span>
+                                </td>
+                                <td data-th="<?= $block->escapeHtml(__('Date'))?>">
+                                    <span class="label">
+                                        <?= /* @noEscape */ $block->formatDate($item->getCreatedAt())  ; ?>
+                                    </span>
+                                </td>
+                                <td data-th="<?= $block->escapeHtml(__('Action'))?>">
+                                    <a target="_blank"
+                                        href="<?= $block->getUrl('vms/admin_vendor/order', ['vendor_id' => $item->getId(), '_secure' => $this->getRequest()->isSecure()]) ?>"><span>
+                                            <?= __('View') ?> </span></a>
+                                </td>
+                                <td data-th="<?= $block->escapeHtml(__('Action'))?>">
+                                    <a target="_blank"
+                                        href="<?= $block->getUrl('vms/admin_vendor/stocksheet', ['vendor_id' => $item->getId(), '_secure' => $this->getRequest()->isSecure()]) ?>"><span>
+                                            <?= __('Stock Sheet') ?> </span></a>
+                                </td>
+                            </tr>
+                            <?php
+                                }?>
+                        </tbody>
+                    </table>
+                </div>
+                <?php
+                }?>
+            </div>
+        </div>
+        <?php if ($block->getPagerHtml()): ?>
+        <div class="order-products-toolbar toolbar bottom"><?= $block->getPagerHtml(); ?></div>
+        <?php endif ?>
+    </fieldset>
+</div>
+<div class="buttons-set">
+    <p class="back-link">
+        <a href="javascript:;" onclick="javascript: window.history.back();" class="left">&laquo;
+            <?= $block->escapeHtml(__('Back')) ?></a>
+    </p>
+</div>
+
+<script type="text/x-magento-init">
+    {
+        "*": {
+            "Loom_VMS/js/utility" : {}
+        }
+    }
+</script>

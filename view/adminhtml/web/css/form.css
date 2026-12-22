@@ -1,0 +1,12 @@
+.validate-button{
+    text-align: center;
+}
+
+.display-none {
+    display: none;
+}
+
+.error {
+    color: red;
+    font-weight: 600;
+}

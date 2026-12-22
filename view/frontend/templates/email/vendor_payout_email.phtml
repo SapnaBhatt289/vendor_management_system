@@ -1,0 +1,30 @@
+<?php
+/**
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var array $items
+ */
+$items = $block->getData('items');
+if (!empty($items) && is_array($items)):
+    foreach ($items as $item):
+        $amount = $item['Amount'] ?? '';
+        $bankCodeIndicator = $item['Bank_Code_Indicator'] ?? '';
+        $debitNarration = $item['Debit_Narration'] ?? '';
+        $beneficiaryName = $item['Beneficiary_Name'] ?? '';
+        $beneficiaryBank = $item['Beneficiary_Bank'] ?? ''; 
+        $beneficiaryBranchIfscCode = $item['IFSCCode'] ?? '';
+        $beneficiaryAccNo = $item['Beneficiary_Acc_No'] ?? '';
+?>
+<tr>
+    <td style="border:1px solid #ddd;"><?= $block->escapeHtml($amount) ?></td>
+    <td style="border:1px solid #ddd;"><?= $block->escapeHtml($bankCodeIndicator) ?></td>
+    <td style="border:1px solid #ddd;"><?= $block->escapeHtml($debitNarration) ?></td>
+    <td style="border:1px solid #ddd;"><?= $block->escapeHtml($beneficiaryName) ?></td>
+    <td style="border:1px solid #ddd;"><?= $block->escapeHtml($beneficiaryBank) ?></td>
+    <td style="border:1px solid #ddd;"><?= $block->escapeHtml($beneficiaryBranchIfscCode) ?></td>
+    <td style="border:1px solid #ddd;"><?= $block->escapeHtml($beneficiaryAccNo) ?></td>
+</tr>
+<?php
+    endforeach;
+endif;
+?>
+

@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <tab id="theloom" translate="label" sortOrder="10">
+            <label>The Loom</label>
+        </tab>
+        <section id="loom" translate="label" type="text" sortOrder="300" showInDefault="1" showInWebsite="0" showInStore="0">
+            <label>General Settings</label>
+            <group id="razorpay_x" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="0">
+                <label>Razorpay X Credentials</label>
+                <field id="mode" translate="label" type="select" sortOrder="1" showInDefault="1" showInWebsite="1"
+                       showInStore="0">
+                    <label>Sandbox Mode</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="account_number" translate="label" type="text" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Account Number</label>
+                </field>
+                <field id='api_key' translate='label' type='text' sortOrder='3' showInDefault='1' showInWebsite='1' showInStore='0'>
+                    <label>API Key</label> 
+                </field>
+                <field id='key_secret' translate='label' type='text' sortOrder='5' showInDefault='1' showInWebsite='1' showInStore='0'>
+                    <label>API Secret</label> 
+                </field>
+            </group>
+            <group id="vms" translate="label" type="text" sortOrder="22" showInDefault="1" showInWebsite="1" showInStore="0">
+                <label>VMS</label>
+                <field id="admin_id" translate="label" type="text" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Allowed Admin User IDs</label>
+                   <comment>Enter comma-separated admin user IDs. Only these users will be allowed to add or update vendor details.</comment>
+                </field>
+                <field id="enable_column" translate="label" type="select" sortOrder="5" showInDefault="1" showInWebsite="1"
+                       showInStore="0">
+                    <label>Enable Country and State Columns</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>enable country and state column for vendors</comment>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

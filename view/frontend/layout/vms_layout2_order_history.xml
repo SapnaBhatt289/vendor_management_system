@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" layout="seller-2columns-left" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+     <update handle="marketplace_styles"/>
+     <head>
+        <css src="Loom_VMS::css/wk_block.css"/>
+        <css src="Loom_VMS::css/default.css"/>
+    </head>
+    <body>
+        <referenceContainer name="seller.content">
+            <block class="Loom\VMS\Block\Vendor\Order\History" name="vendor_order_history" template="Loom_VMS::order/history.phtml" cacheable="false"/>
+        </referenceContainer>
+    </body>
+</page>

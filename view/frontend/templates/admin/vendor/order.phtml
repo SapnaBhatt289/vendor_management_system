@@ -1,0 +1,721 @@
+<?php
+
+$paramData = $this->getRequest()->getParams();
+$adminId = $block->getAdminId();
+$filters = $block->getFilterValues();
+$activeFilters = $block->getActiveFilters();
+
+$orderStatus = ['closed', 'complete'];
+$itemStatus = ['STATUS_PENDING', 'STATUS_REFUNDED', 'STATUS_SHIPPED'];
+$stateValue = [1 => 'Defected', 2 => 'Wrong-Product', 3 => 'RAC', 4 => 'Not-Received', 5 => 'Duplicate', 7 => 'Other'];
+$allotStatusForViewOrder = [0,1,2,5];
+?>
+<style>
+    .table > tbody > tr > td.wrap{
+white-space: unset;
+    }
+    .table > tbody > tr > td.wrap select{
+        min-width: 170px;
+    }
+</style>
+
+<div class="filter_container">
+    <!-- Top bar with search and main controls (Always Visible) -->
+    <div class="top-bar">
+
+        <div class="controls-container">
+            <!-- 'active' class removed so it starts in default state -->
+            <button id="toggleFilterBtn" class="control-btn">
+                <i class="fa fa-filter"></i> Filters
+            </button>
+            <div class="control-btn display-none">
+                <i class="fa fa-cog"></i> Columns </i>
+            </div>
+            <!-- <div class="control-btn">
+                <i class="fa fa-upload"></i> Export </i>
+            </div> -->
+        </div>
+    </div>
+
+    <form action="<?= $block->escapeUrl($block->getCurrentUrl());?>" method="get" id="vendor-order-filter">
+        <!-- Common Filters - This section is now always visible -->
+        <div class="common-filter-container">
+            <div class="filter-grid-layout">
+                <!-- Item ID -->
+                <div class="form-group">
+                    <label for="item-id">Item Id</label>
+                    <input type="text" id="item-id" name="item_id" value="<?= $block->escapeHtml($filters['item_id'] ?? '')?>" placeholder="Enter Item Id">
+                </div>
+
+                <!-- Item Name -->
+                <div class="form-group">
+                    <label for="item-name">Item Name</label>
+                    <input type="text" id="item-name" name="item_name" value="<?= $block->escapeHtml($filters['item_name'] ?? '')?>" placeholder="Enter Item Name">
+                </div>
+                <!-- SKU -->
+                <div class="form-group">
+                    <label for="sku">SKU</label>
+                    <input type="text" id="sku" value="<?= $block->escapeHtml($filters['item_sku'] ?? '')?>" name="item_sku" placeholder="Enter SKU">
+                </div>
+
+                <div class="form-group">
+                    <label for="last-name">Last Name</label>
+                    <input type="text" id="last-name" name="last_name" value="<?= $block->escapeHtml($filters['last_name'] ?? '')?>" placeholder="Enter Last Name">
+                </div>              
+            </div>
+
+        </div>
+       
+
+        <!-- Collapsible Advanced Filters - This section is hidden by default -->
+        <div id="filterPanel" class="filter-panel hidden">
+            <div class="filter-grid-layout">            
+                <!-- Challan No -->
+                <div class="form-group">
+                    <label for="challan-no">Challan no</label>
+                    <input type="text" id="challan-no" name="dc_number" value="<?= $block->escapeHtml($filters['dc_number'] ?? '')?>" placeholder="Enter Challan No">
+                </div>
+                <!-- Size -->
+                <!-- <div class="form-group">
+                    <label for="size">Size</label>
+                    <select id="size" name="size">
+                        <option disabled selected>Select Size</option>
+                        <option value="s">Small (S)</option>
+                        <option value="m">Medium (M)</option>
+                        <option value="l">Large (L)</option>
+                        <option value="xl">Extra Large (XL)</option>
+                    </select>
+                </div> -->
+              
+                <!-- On time / Delayed -->
+                <div class="form-group">
+                    <label for="timeliness">On time / Delayed</label>
+                    <select id="timeliness" name="timeliness">
+                        <option disabled selected>Select Timeliness</option>
+                        <option <?= (isset($filters['timeliness']) && $filters['timeliness'] === 'on_time') ? 'selected' : '' ?> value="on_time">On Time</option>
+                        <option <?= (isset($filters['timeliness']) && $filters['timeliness'] === 'delayed') ? 'selected' : '' ?> value="delayed">Delayed</option>
+                    </select>
+                </div>
+                <!-- Due Date -->
+                <div class="form-group range-group wk-body">
+                    <label>Due Date</label>
+                    <div class="input-row"><label for="due-date-from">from</label><input name="due-date-from" type="text" class="date-range-from" id="due-date-from">
+                    </div>
+                    <div class="input-row"><label for="due-date-to">to</label><input name="due-date-to" type="text" class="date-range-to" id="due-date-to"></div>
+                </div>
+                <!-- Order Date -->
+                <div class="form-group range-group wk-body">
+                    <label>Order Date</label>
+                    <div class="input-row"><label for="order-date-from">from</label><input type="text" class="date-range-from" id="order-date-from" name="order_from_date"></div>
+                    <div class="input-row"><label for="order-date-to">to</label><input type="text" class="date-range-to" id="order-date-to" name="order_to_date">
+                    </div>
+                </div>
+                <!-- Price on Website -->
+                <div class="form-group range-group">
+                    <label>Price on Website</label>
+                    <div class="input-row"><label for="price-from">from</label><input type="number" id="price-from" placeholder="0.00" name="price_from_date"></div>
+                    <div class="input-row"><label for="price-to">to</label><input type="number" id="price-to" placeholder="0.00" name="price_to_date"></div>
+                </div>
+                <!-- Cost to the loom -->
+                <div class="form-group range-group">
+                    <label>Cost to the loom</label>
+                    <div class="input-row"><label for="loom-cost-from">from</label><input type="number" name="loom-cost-from" id="loom-cost-from" placeholder="0.00"></div>
+                    <div class="input-row"><label for="loom-cost-to">to</label><input type="number" name="loom-cost-to" id="loom-cost-to" placeholder="0.00"></div>
+                </div>
+                <!-- Challan Date -->
+                <div class="form-group range-group wk-body">
+                    <label>Challan Date</label>
+                    <div class="input-row"><label for="challan-date-from">from</label><input type="text" name="challan-date-from" class="date-range-from" id="challan-date-from"></div>
+                    <div class="input-row"><label for="challan-date-to">to</label><input type="text" name="challan-date-to" class="date-range-to" id="challan-date-to"></div>
+                </div>
+                <!-- Loom Receive Date -->
+                <div class="form-group range-group wk-body">
+                    <label>Loom Receive Date</label>
+                    <div class="input-row"><label for="receive-date-from">from</label><input type="text" class="date-range-from" name="receive-date-from" id="receive-date-from"></div>
+                    <div class="input-row"><label for="receive-date-to">to</label><input type="text" class="date-range-to" name="receive-date-to" id="receive-date-to">
+                    </div>
+                </div>
+                <!-- Vendor Dispatch Date -->
+                <!-- <div class="form-group range-group wk-body">
+                    <label>Vendor Dispatch Date</label>
+                    <div class="input-row"><label for="dispatch-date-from">from</label><input type="text" class="date-range-from" name="dispatch-date-from" id="dispatch-date-from"></div>
+                    <div class="input-row"><label for="dispatch-date-to">to</label><input type="text" class="date-range-to" name="dispatch-date-to" id="dispatch-date-to">
+                    </div>
+                </div> -->
+            </div>
+
+            <!-- Action buttons at the bottom of the advanced filter panel -->
+        </div>
+
+         <!-- Bar to display active filters (pills) - Initially Hidden -->
+         <?php if (!empty($activeFilters)) : ?>
+            <div id="activeFiltersBar" class="active-filters-bar">
+                <div class="active-filters-content">
+                    <strong>Active filters:</strong>
+                    <div id="pillsContainer" class="pills-container">
+
+                        <?php
+                        // Reusable function to render range pills
+                        function renderRangePill($fromLabel, $toLabel, $displayLabel, $activeFilters) {
+                            $hasFrom = isset($activeFilters[$fromLabel]);
+                            $hasTo = isset($activeFilters[$toLabel]);
+
+                            if ($hasFrom || $hasTo) {
+                                $value = '';
+                                if ($hasFrom && $hasTo) {
+                                    $value = $activeFilters[$fromLabel] . ' to ' . $activeFilters[$toLabel];
+                                } elseif ($hasFrom) {
+                                    $value = 'From ' . $activeFilters[$fromLabel];
+                                } elseif ($hasTo) {
+                                    $value = 'To ' . $activeFilters[$toLabel];
+                                }
+
+                                // Build an ID from label for JS to target
+                                $dataId = strtolower(str_replace(' ', '-', $displayLabel));
+
+                                echo '<div class="filter-pill" data-input-id="' . $dataId . '">';
+                                echo '<span class="pill-label">' . __($displayLabel) . '</span>';
+                                echo '<span class="pill-value">' . htmlspecialchars($value) . '</span>';
+                                echo '<span class="remove-pill" title="Remove filter">×</span>';
+                                echo '</div>';
+                            }
+                        }
+
+                        renderRangePill('Order From', 'Order To', 'Order Date', $activeFilters);
+                        renderRangePill('Challan Date From', 'Challan Date To', 'Challan Date', $activeFilters);
+                        renderRangePill('Receive Date To', 'Receive Date From', 'Loom Receive Date', $activeFilters);
+                        renderRangePill('Dispatch Date From', 'Dispatch Date From', 'Vendor Dispatch Date', $activeFilters);
+                        renderRangePill('Due Date From', 'Due Date From', 'Due Date', $activeFilters);
+
+                        // Render remaining single-value pills
+                        foreach ($activeFilters as $label => $filter) {
+                            if (in_array($label, ['Order From', 'Order To', 'Challan Date From', 'Challan Date To', 'Receive Date From', 'Receive Date To', 'Dispatch Date From', 'Dispatch Date To', 'Due Date From', 'Due Date From'])) {
+                                continue; // Already rendered above
+                            }
+                            echo '<div class="filter-pill" data-input-id="' . strtolower(str_replace(' ', '-', $label)) . '">';
+                            echo '<span class="pill-label">' . htmlspecialchars($label) . '</span>';
+                            echo '<span class="pill-value">' . htmlspecialchars($filter) . '</span>';
+                            echo '<span class="remove-pill" title="Remove filter">×</span>';
+                            echo '</div>';
+                        }
+                        ?>
+                    </div>
+                </div>
+                <a href="#" id="clearAllBtn" class="clear-all-btn">Clear all</a>
+            </div>
+        <?php endif; ?>
+        
+        <div class="filter-actions">
+            <button type="button" id="cancelBtn" class="action-btn cancel-btn">Cancel</button>
+            <button type="submit" id="applyBtn" class="action-btn apply-btn">Apply Filters</button>
+        </div>
+    </form>
+</div>
+
+<div class="wk-mp-design">
+    <fieldset class="fieldset info wk-mp-fieldset">
+        <div class="grid">
+            <div class="hor-scroll">
+                <?php
+                if (count($block->getOrderItemCollection())==0) { ?>
+                    <div class="fieldset wk-mp-fieldset">
+                        <div class="wk-emptymsg">
+                            <?= $block->escapeHtml(__('No Items Available')) ?>
+                        </div>
+                    </div>
+                    <?php
+                } else { ?>
+                    <div class="table-wrapper">
+                        <table cellspacing="0" class="border wk-mp-list-table wk-mp-list-container-table table">
+                            <thead>
+                                <tr>
+                                    <th>
+                                        <span class="label">
+                                            <?= $block->escapeHtml(__('Preview'))?>
+                                        </span>
+                                    </th>
+                                    <th>
+                                        <span class="label">
+                                            <?= $block->escapeHtml(__('Order Id'))?>
+                                        </span>
+                                    </th>
+                                    <th>
+                                        <span class="label">
+                                            <?= $block->escapeHtml(__('Item Id'))?>
+                                        </span>
+                                    </th>
+                                    <th>
+                                        <span class="label name">
+                                            <?= $block->escapeHtml(__('Last Name'))?>
+                                        </span>
+                                    </th>
+                                    <th>
+                                        <span class="label">
+                                            <?= $block->escapeHtml(__('Order Date'))?>
+                                        </span>
+                                    </th>
+                                    <th>
+                                        <span class="label">
+                                            <?= $block->escapeHtml(__('Item'))?>
+                                        </span>
+                                    </th>
+                                    <th>
+                                        <span class="label">
+                                            <?= $block->escapeHtml(__('Sku'))?>
+                                        </span>
+                                    </th>
+                                    <th>
+                                        <span class="label">
+                                            <?= $block->escapeHtml(__('Size'))?>
+                                        </span>
+                                    </th>
+                                    <th>
+                                        <span class="label">
+                                            <?= $block->escapeHtml(__('Due Date'))?>
+                                        </span>
+                                    </th>
+                                    <th>
+                                        <span class="label">
+                                            <?= $block->escapeHtml(__('Remarks'))?>
+                                        </span>
+                                    </th>
+                                    <th>
+                                        <span class="label">
+                                            <?= $block->escapeHtml(__('Challan Number'))?>
+                                        </span>
+                                    </th>
+                                    <th>
+                                        <span class="label">
+                                            <?= $block->escapeHtml(__('Invoice Number'))?>
+                                        </span>
+                                    </th>                                  
+                                    <th>
+                                        <span class="label">
+                                            <?= $block->escapeHtml(__('Allot'))?>
+                                        </span>
+                                    </th>
+                                    <th>
+                                        <span class="label">
+                                            <?= $block->escapeHtml(__('Urgent'))?>
+                                        </span>
+                                    </th>
+                                    <th>
+                                        <span class="label">
+                                            <?= $block->escapeHtml(__('Actions'))?>
+                                        </span>
+                                    </th>
+                                    <th>
+                                        <span class="label">
+                                            <?= $block->escapeHtml(__('View Order'))?>
+                                        </span>
+                                    </th>
+                                    <th>
+                                        <span class="label">
+                                            <?= $block->escapeHtml(__('HSN'))?>
+                                        </span>
+                                    </th>
+                                    <th>
+                                        <span class="label">
+                                            <?= $block->escapeHtml(__('Shipping City'))?>
+                                        </span>
+                                    </th>
+                                    <th>
+                                        <span class="label">
+                                            <?= $block->escapeHtml(__('Shipping State'))?>
+                                        </span>
+                                    </th>
+                                    <th>
+                                        <span class="label">
+                                            <?= $block->escapeHtml(__('Shipping Country'))?>
+                                        </span>
+                                    </th>
+                                    <th>
+                                        <span class="label">
+                                            <?= $block->escapeHtml(__('Defected Images'))?>
+                                        </span>
+                                    </th>
+                                    <th>
+                                        <span class="label">
+                                            <?= $block->escapeHtml(__('Click History'))?>
+                                        </span>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <?php                                
+                                foreach ($block->getOrderItemCollection() as $item) {
+                                    $itemLastStatus = $item->getItemLastStatus();
+                                    $allotStatus = $item->getAllotStatus();
+                                    $challanNumber = $item->getDcNumber();
+                                    $disableButton = '';
+                                    $strikeClass= '';
+                                    $refundedDate = '';
+                                    $markGreen = '';
+                                    $shippedLabel = '';
+
+                                    // disable row if refunded
+                                    if($itemLastStatus == 'STATUS_REFUNDED') {
+                                        $refundedDate = $block->getFormateDate($item->getRefundedDate(), false, true);
+                                        $disableButton = 'disabled';
+                                        $strikeClass = 'strike-old-size';
+                                    } 
+
+                                    // disable allot btn condition
+                                    $disableAllotBtn = 'disabled';
+                                    if($allotStatus == 2 || $allotStatus == 5) {
+                                        $disableAllotBtn = ''; 
+                                    }
+
+                                    // visiability of unallot action button
+                                    $disableUnallotButton = '';
+                                    if($itemLastStatus == 'STATUS_SHIPPED' || $itemLastStatus == 'STATUS_DELIVERED'){
+                                    // if($allotStatus == 3) {
+                                        $shippedLabel = 'Fulfilled';
+                                        $disableButton = 'disabled';
+                                        $markGreen = 'show-shipped';
+                                    } 
+
+                                    // visibility of urgent button
+                                    $disableUrgentButton = '';
+                                    if($allotStatus == 3 || $allotStatus == 4){
+                                        $disableUrgentButton = 'disabled';
+                                    } 
+                                      
+                                    // visibility of wrong product and defected product
+                                    $disableDDButton = 'disabled';
+                                    if($allotStatus == 4){
+                                        $disableDDButton = '';
+                                    } 
+
+                                    $showViewOrderBtn = false;  
+                                    $backendOrderUrl = $block->backendUrl->getUrl('sales/order/view', ['order_id' => $item->getOrderId()]); 
+                                    $shippingCountry = $item->getShippingCountry();
+                                    $baseRowTotal = $item->getBaseRowTotal();
+                                    $paymentMethod = $item->getPaymentMethodCode();
+                                    $checkNotes = $item->getCheckNotes();
+                                    $orderHoldStatus = $item->getHoldStatus();
+                                    $isShipped = $item->getIsShipped();
+
+                                    if(($baseRowTotal < 2000 || $paymentMethod == 'banktransfer' || $checkNotes || $orderHoldStatus) && in_array($allotStatus , $allotStatusForViewOrder)){
+                                        $showViewOrderBtn = true;                                        
+                                    }
+                                    if(($item->getOrderView() || $strikeClass != '') && ($allotStatus == 3 || $allotStatus == 4)){
+                                        $showViewOrderBtn = false; 
+                                    }
+
+                                    // visibility of rac button
+                                    $disableRacBtn = 'disabled';
+                                    if($challanNumber != '' && $itemLastStatus == 'STATUS_REFUNDED' && $allotStatus == 3 && $isShipped == 0){
+                                        $disableRacBtn = '';
+                                    } 
+
+                                    // visibility of item not received
+                                    $disableItemNotRec = 'disabled';
+                                    if($challanNumber != '' && $allotStatus == 2){
+                                        $disableItemNotRec = ''; 
+                                    }
+
+                                    // visibility of duplicate item received
+                                    // visibility of allot to another
+                                    $disableDuplicateItemRec = 'disabled';
+                                    if($allotStatus == 4){
+                                        $disableDuplicateItemRec = ''; 
+                                    }
+
+                                    // visibility of CA after shipment
+                                    $disableCABtn = 'disabled';
+                                    if($allotStatus == 3 && $isShipped == 1 && $itemLastStatus != 'STATUS_REFUNDED'){
+                                        $disableCABtn = '';
+                                    }
+
+                                    // visibility of can't be fullfill
+                                    $cantFulFill = 'disabled';
+                                    if($allotStatus == 3 && $isShipped == 0){
+                                        $cantFulFill = '';
+                                    }
+
+                                    // drop action btn selection
+                                    $itemState = $item->getItemState();
+                                    $stateTime = $item->getItemStateTime();
+                                    $itemStatueValue = '';
+                                    if($itemState){
+                                        $itemStatueValue = $stateValue[$itemState];
+                                    }   
+                                    $imgUrl = '';  
+                                    if($item->getDefectedImages()){
+                                        $imgUrl = $block->getUrl('vms/defecteditem').'?id='.urlencode($item->getItemId());
+                                    }  
+                                 
+                                    ?>
+                                    <tr class="<?= $strikeClass ?> <?= $markGreen ?>">
+                                        <?php
+                                            $imgParam = $block->getProductImage($item->getProductId());
+                                        ?>
+                                        <td data-th="<?= $block->escapeHtml(__('product preview'))?>">
+                                           <img data-name="<?= $imgParam['name'] ?>" data-preview="<?= $imgParam['preview_url'] ?>" data-thumbnail="<?= $imgParam['thumbnail'] ?>" class="admin-item-img" src="<?= $imgParam['small_img'] ?>"></img>
+                                        </td>
+                                        <td data-th="<?= $block->escapeHtml(__('order Id'))?>">
+                                            <span class="label">
+                                                <?= /* @noEscape */ $item->getIncrementId(); ?>
+                                            </span>
+                                        </td>
+                                        <td data-th="<?= $block->escapeHtml(__('item Id'))?>">
+                                            <span class="label">
+                                                <?= /* @noEscape */ $item->getItemId(); ?>
+                                            </span>
+                                        </td>
+                                        <td data-th="<?= $block->escapeHtml(__('last name'))?>">
+                                            <span class="label">
+                                                <?= /* @noEscape */ $item->getCustomerLastname(); ?>
+                                            </span>
+                                        </td>
+                                        <td data-th="<?= $block->escapeHtml(__('Date'))?>">
+                                            <span class="label">
+                                                <?= /* @noEscape */ $block->getFormateDate($item->getCreatedAt(), true, true)  ; ?>
+                                            </span>
+                                        </td>
+                                        <td data-th="<?= $block->escapeHtml(__('item name'))?>">
+                                            <?php $itemName = substr($item->getItemName() ? $item->getItemName() : '', 0, 20); ?>
+                                            <div class="tooltip"> <?= $itemName ?>
+                                                <span class="tooltiptext"><?= /* @noEscape */ $item->getItemName(); ?></span>
+                                            </div>
+                                        </td>
+                                        <td data-th="<?= $block->escapeHtml(__('sku'))?>">
+                                            <?php $itemSku = substr($item->getParentSku() ? $item->getParentSku() : '/', 0, 20); ?>
+                                            <div class="tooltip"> <?= $itemSku ?>
+                                                <span class="tooltiptext"><?= /* @noEscape */ $item->getParentSku(); ?></span>
+                                            </div>
+                                        </td>
+                                        <?php
+                                            $itemSize = $block->getItemSize($item->getProductOptions()); 
+                                            $class = '';
+                                            if($itemSize['new_size'] != ''){
+                                                $showViewOrderBtn = true;  
+                                                $class = 'strike-old-size';
+                                            }
+                                        ?>
+                                        <td data-th="<?= $block->escapeHtml(__('size'))?>">
+                                            <span class="label <?= $class ?>">
+                                                <?= /* @noEscape */ $itemSize['old_size']; ?>
+                                            </span>
+                                            <?php if($itemSize['new_size'] != ''){ ?>
+                                                <span class="label new-size">
+                                                    <?= /* @noEscape */ $itemSize['new_size']; ?>
+                                                </span>
+                                            <?php } ?>                                            
+                                        </td>
+                                        <td data-th="<?= $block->escapeHtml(__('Dispatched date'))?>">
+                                            <span class="label">
+                                                <?= /* @noEscape */ $block->getFormateDate($item->getDispatchedDate(), true); ?>
+                                            </span>
+                                        </td>
+                                        <td data-th="<?= $block->escapeHtml(__('Remarks'))?>">
+                                            <?php $remarks = substr($item->getRemarks() ? $item->getRemarks() : '', 0, 20); ?>
+                                            <div class="tooltip"> <?= $remarks ?>
+                                                <span class="tooltiptext"><?= /* @noEscape */ $item->getRemarks(); ?></span>
+                                            </div>
+                                        </td>
+                                        <td data-th="<?= $block->escapeHtml(__('Challan Number'))?>">
+                                            <?php $subChallan = substr($challanNumber ? $challanNumber : '', 0, 20); ?>
+                                            <div class="tooltip"> <?= $subChallan ?>
+                                                <span class="tooltiptext"><?= /* @noEscape */ $challanNumber; ?></span>
+                                            </div>
+                                        </td>
+                                        <td data-th="<?= $block->escapeHtml(__('Invoice Number'))?>">
+                                            <?php if($refundedDate) { ?>
+                                                <span class="label"> Refund Date:
+                                                    <?=  /* @noEscape */ $refundedDate; ?>
+                                                </span>
+                                            <?php } else if($shippedLabel) { ?>
+                                                <span>
+                                                <?=  /* @noEscape */ $shippedLabel; ?>
+                                                </span>
+                                            <?php } else { ?>
+                                                <?php $subInvoice = substr($item->getInvoiceNumber() ? $item->getInvoiceNumber() : '', 0, 15); ?>
+                                                <div class="tooltip"> <?= $subInvoice ?>
+                                                    <span class="tooltiptext"><?= /* @noEscape */ $item->getInvoiceNumber(); ?></span>
+                                                </div>
+                                            <?php } ?>                                           
+                                        </td>
+                                        <td class="wrap" data-th="<?= $block->escapeHtml(__('Allot'))?>">
+                                            <div class="order-action-wrapper" id="order-action-<?= $item->getItemId() ?>">
+                                                <?php if($showViewOrderBtn) {  ?>
+                                                    <a class="new-size view-order" href="#" data-itemid="<?= $item->getItemId()?>" data-orderid="<?= $item->getOrderId()?>" data-url="<?= $backendOrderUrl ?>">
+                                                        <span><?= __('View Order') ?></span>
+                                                    </a>   
+                                                <?php } else { 
+                                                    if($item->getAllot()){ ?>
+                                                        <button class="unallot-btn" <?= $disableButton ?> <?= $disableUnallotButton ?> title="Unallot" type="button" data-product="<?= $item->getItemName() ?>" data-sku="<?= $item->getParentSku() ?>" data-size="<?= $itemSize['new_size'] != '' ? $itemSize['new_size'] : $itemSize['old_size'] ?>" data-dcnumner="<?= $challanNumber ?>" data-invoice="<?= $item->getInvoiceNumber() ?>" data-dcdate="<?= $item->getDcCreatedAt() ?>" data-vendorid="<?= $item->getVendorId()?>" data-itemid="<?= $item->getItemId()?>" data-orderid="<?= $item->getOrderId()?>" data-country="<?= $shippingCountry ?>">
+                                                            <span class="spn-txt"><?= $block->escapeHtml(__('Unallot')) ?></span>
+                                                        </button>  
+                                                    <?php } else { ?>
+                                                        <button class="allot-btn" <?= $disableButton ?> <?= $disableAllotBtn?> title="Allot" type="button" data-itemid="<?= $item->getItemId()?>" data-orderid="<?= $item->getOrderId()?>" data-country="<?= $shippingCountry ?>">
+                                                            <span class="spn-txt"><?= $block->escapeHtml(__('Allot')) ?></span>
+                                                        </button>    
+                                                    <?php }?>
+                                                    <span class="allot-time-<?= $item->getItemId()?>"> <?= $block->getFormateDate($item->getAllotTime(), false, true) ?></span>
+                                                    <!-- popup for stock sheet  -->                                                        
+                                                    <div class="unallot-stock-sheet-<?= $item->getItemId() ?> display-none">
+                                                            <div class="challan-details">                                                                 
+                                                                <!-- <div class="popup-field"> -->
+                                                                    <label class="label"><h3><?= $block->escapeHtml(__('Want to add in stock sheet?')) ?></h3></label>
+                                                                    <div class="popup-control">
+                                                                        <label class="label"><input type="radio" name="stock-sheet-confirm-<?= $item->getItemId() ?>" class="input-radio radio-yes-<?= $item->getItemId() ?>"/><strong> <?= $block->escapeHtml(__('Yes')) ?></strong> </label> <br>
+                                                                        <label class="label"> <input type="radio" name="stock-sheet-confirm-<?= $item->getItemId() ?>" class="input-radio radio-no-<?= $item->getItemId() ?>"/><strong>  <?= $block->escapeHtml(__('No')) ?></strong> </label>
+                                                                    </div>
+                                                                <!-- </div>-->
+                                                            </div>
+                                                        </div>   
+                                                        <!-- end -->
+                                                <?php } ?>    
+                                            </div>                                        
+                                        </td>
+                                        <td class="wrap" data-th="<?= $block->escapeHtml(__('Urgent'))?>">            
+                                           
+                                            <?php if($item->getUrgent()){ ?>
+                                                <button class="non-urgent-btn" <?= $disableButton ?> title="NonUrgent" type="button" data-itemid="<?= $item->getItemId()?>" data-orderid="<?=    $item->getOrderId()?>">
+                                                    <span class="spn-txt"><?= $block->escapeHtml(__('NonUrgent')) ?></span>
+                                                </button>  
+                                            <?php } else { ?>
+                                                <button class="urgent-btn" <?= $disableButton ?> <?= $disableUrgentButton ?> title="Urgent" type="button" data-itemid="<?= $item->getItemId()?>" data-orderid="<?=    $item->getOrderId()?>">
+                                                    <span class="spn-txt"><?= $block->escapeHtml(__('Urgent')) ?></span>
+                                                </button>  
+                                            <?php } ?>
+                                            <span class="urgent-time-<?= $item->getItemId()?>"> <?= $block->getFormateDate($item->getUrgentTime(), false, true) ?></span>
+                                        </td>
+                                        <td class="wrap" data-th="<?= $block->escapeHtml(__('Actions'))?>">             
+                                            <select class="dd-action" data-product="<?= $item->getItemName() ?>" data-sku="<?= $item->getParentSku() ?>" data-size="<?= $itemSize['new_size'] != '' ? $itemSize['new_size'] : $itemSize['old_size'] ?>" data-dcnumner="<?= $challanNumber ?>" data-invoice="<?= $item->getInvoiceNumber() ?>" data-dcdate="<?= $item->getDcCreatedAt() ?>" data-imgurl="<?= $imgUrl ?>" data-itemid="<?= $item->getItemId()?>" data-orderid="<?= $item->getOrderId()?>" data-vendorid="<?= $item->getVendorId()?>" >
+                                                <option><?= __('Select Action') ?></option>
+                                                <option value="add-remarks"><?= __('Add Remarks') ?></option>
+                                                <option <?= $itemState == 1 ? "selected" : "" ?> value="received-defected" <?= $disableDDButton ?>><?= __('Received Defected') ?></option>
+                                                <option <?= $itemState == 2 ? "selected" : "" ?> value="wrong-product" <?= $disableDDButton ?>><?= __('Wrong product') ?></option>
+                                                <option title="Received after Cancellation" <?= $itemState == 3 ? "selected" : "" ?> value="rac" <?= $disableRacBtn ?>><?= __('RAC') ?></option>
+                                                <option <?= $itemState == 4 ? "selected" : "" ?> value="item-not-rec" <?= $disableItemNotRec ?>><?= __('Item Not Received') ?></option>
+                                                <option <?= $itemState == 5 ? "selected" : "" ?> value="duplicate-item-rec" <?= $disableDuplicateItemRec ?>><?= __('Duplicate Item Received') ?></option>
+                                                <option title="Cancel Allotment after Shipment" <?= $itemState == 6 ? "selected" : "" ?> value="ca-after-shipment" <?= $disableCABtn ?>><?= __('CA After Shipment') ?></option>
+                                                <option <?= $itemState == 7 ? "selected" : "" ?> value="allot-to-another" <?= $disableDuplicateItemRec ?>><?= __('Allot To Another') ?></option>
+                                                <option <?= $itemState == 8 ? "selected" : "" ?> value="cant-fulfill" <?= $cantFulFill ?>><?= __("Can't Be Fulfill") ?></option>
+                                            </select>  
+                                            <div class="dd-action-val-<?= $item->getItemId()?>"> <?= $itemStatueValue ?></div>
+                                            <span class="dd-action-time-<?= $item->getItemId()?>"> <?= $block->getFormateDate($stateTime, false, true) ?></span>
+                                        </td>
+                                        <div class="reason-txt-<?= $item->getItemId() ?> display-none">    
+                                            <textarea class="remarks-txt-<?= $item->getItemId() ?>" rows="4" cols="50"><?= $item->getRemarks() ?></textarea>  
+                                        </div>
+                                        <div class="wrong-product-<?= $item->getItemId() ?> display-none challan-details"> 
+                                            <div class="popup-field">
+                                                <label class="label"><?= $block->escapeHtml(__('ReAllotable')) ?>:</label>
+                                                <div class="popup-control">
+                                                    <input type="checkbox" checked name="allotable" id="allotable-<?= $item->getItemId() ?>" class="input-text"/>
+                                                </div>
+                                            </div>  
+                                        
+                                            <div class="popup-field">
+                                                <label class="label"><?= $block->escapeHtml(__('Sku')) ?>:</label>
+                                                <div class="popup-control">
+                                                    <input type="text" name="wrong-product-sku" id="wrong-product-sku-<?= $item->getItemId() ?>" class="input-text wrong-product-sku"/>
+                                                </div>                                               
+                                                <button data-itemid="<?= $item->getItemId()?>" data-orderid="<?= $item->getOrderId()?>" class="verify-sku"><?= __('Verify Sku') ?></button>
+                                            </div> 
+                                            
+                                            <div class="size-remark-div-<?= $item->getItemId() ?> display-none popup-fields">
+                                                <div class="popup-field">
+                                                    <label class="label"><?= $block->escapeHtml(__('Size')) ?>:</label>
+                                                    <div class="popup-control">
+                                                        <select name="select-size" id="wrong-product-size-<?= $item->getItemId() ?>">
+
+                                                        </select>
+                                                    </div>
+                                                </div> 
+
+                                                <div class="popup-field">
+                                                    <label class="label"><?= $block->escapeHtml(__('Remarks')) ?>:</label>
+                                                    <div class="popup-control">
+                                                        <textarea class="wrong-product-remarks-txt-<?= $item->getItemId() ?>" rows="4" cols="50"><?= $item->getRemarks() ? $item->getRemarks().', ' : '' ?></textarea> 
+                                                    </div>
+                                                </div> 
+                                            </div>                                         
+                                            
+                                        </div>
+                                        <td>
+                                            <a href="<?= $backendOrderUrl ?>" target="_blank">
+                                                <span><?= __('View Order') ?></span>
+                                            </a>
+                                        </td>
+                                        <td data-th="<?= $block->escapeHtml(__('hsn'))?>">
+                                            <span class="label">
+                                                <?= /* @noEscape */ $item->getHsnCode(); ?>
+                                            </span>
+                                        </td>
+                                        <td data-th="<?= $block->escapeHtml(__('shipping city'))?>">
+                                            <span class="label">
+                                                <?= /* @noEscape */ $item->getShippingCity(); ?>
+                                            </span>
+                                        </td>
+                                        <td data-th="<?= $block->escapeHtml(__('shipping State'))?>">
+                                            <span class="label">
+                                                <?= /* @noEscape */ $item->getShippingState(); ?>
+                                            </span>
+                                        </td>
+                                        <td data-th="<?= $block->escapeHtml(__('shipping Country'))?>">
+                                            <span class="label">
+                                                <?= /* @noEscape */ $shippingCountry; ?>
+                                            </span>
+                                        </td>   
+                                        <td data-th="<?= $block->escapeHtml(__('Defected Images'))?>">
+                                            <?php if($imgUrl) { ?>
+                                                <span class="label">
+                                                    <a target="_blank" href="<?= $imgUrl ?>">View Images</a>
+                                                </span>
+                                            <?php } ?>
+                                        </td> 
+                                        <td data-th="<?= $block->escapeHtml(__('Action click history'))?>"> 
+                                            <?php 
+                                            if($item->getActionId()){ 
+                                                $clickHistoryUrl = $block->getUrl('vms/admin_action/clickhistory').'?id='.urlencode($item->getItemId()); ?>    
+                                                <span class="label">
+                                                    <a target="_blank" href="<?= $clickHistoryUrl ?>">View</a>
+                                                </span>   
+                                            <?php } ?>                                        
+                                        </td>                          
+                                    </tr>
+                                    <?php
+                                }?>
+                            </tbody>
+                        </table>
+                    </div>
+                    <?php
+                }?>
+            </div>
+        </div>
+        <?php if ($block->getPagerHtml()): ?>
+            <div class="order-products-toolbar toolbar bottom"><?= $block->getPagerHtml(); ?></div>
+        <?php endif ?>
+    </fieldset>
+</div>
+<div class="buttons-set">
+    <p class="back-link  back_link">
+        <a href="javascript:;" onclick="javascript: window.history.back();" class="left">&laquo; <?= $block->escapeHtml(__('Back')) ?></a>
+    </p>
+</div>
+<!-- Proxy scrollbar that scrolls the same as .fixed-scroll-container -->
+<div id="body-scrollbar">
+  <div id="scrollbar-content" style="height: 1px;"></div>
+</div>
+<?php
+    $formData = [
+        'vendorId' => $adminId,
+        'save_action' => $block->getUrl('vms/admin_action/saveaction'),
+        'currenct_date' => date('Y-m-d H:i:s'),
+        'validate_sku' => $block->getUrl('vms/admin_action/validatesku')
+    ];
+    $serilaizeData = json_encode($formData);
+?>
+<script type="text/x-magento-init">
+    {
+        "*": {
+            "Loom_VMS/js/order/history" : <?= $serilaizeData ?>
+        }
+    }
+</script>
+

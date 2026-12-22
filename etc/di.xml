@@ -1,0 +1,101 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+  <!-- custom logger -->
+  <type name="Loom\VMS\Logger\Handler">
+    <arguments>
+      <argument name="filesystem" xsi:type="object">Magento\Framework\Filesystem\Driver\File</argument>
+    </arguments>
+  </type>
+  <type name="Loom\VMS\Logger\Logger">
+    <arguments>
+      <argument name="name" xsi:type="string">customLogHandler</argument>
+      <argument name="handlers" xsi:type="array">
+        <item name="system" xsi:type="object">Loom\VMS\Logger\Handler</item>
+      </argument>
+    </arguments>
+  </type>
+  <!-- preference for interfaces -->
+  <preference for="Loom\VMS\Api\Data\SalesOrderInterface" type="Loom\VMS\Model\SalesOrder"/>
+  <preference for="Loom\VMS\Api\Data\SalesOrderItemInterface" type="Loom\VMS\Model\SalesOrderItem"/>
+  <preference for="Loom\VMS\Api\Data\VendorInterface" type="Loom\VMS\Model\Vendor"/>
+  <preference for="Loom\VMS\Api\Data\VendorLoginInterface" type="Loom\VMS\Model\VendorLogin"/>
+  <preference for="Loom\VMS\Api\Data\VendorCommissionInterface" type="Loom\VMS\Model\VendorCommission"/>
+  <preference for="Loom\VMS\Api\Data\VendorCartInterface" type="Loom\VMS\Model\VendorCart"/>
+  <preference for="Loom\VMS\Api\Data\RoughtEstimateInterface" type="Loom\VMS\Model\RoughtEstimate"/>
+  <preference for="Loom\VMS\Api\Data\RoughEstimateHistoryInterface" type="Loom\VMS\Model\RoughEstimateHistory"/>
+  <preference for="Loom\VMS\Api\Data\DeliveryChallanInterface" type="Loom\VMS\Model\DeliveryChallan"/>
+  <preference for="Loom\VMS\Api\Data\DeliveryChallanItemInterface" type="Loom\VMS\Model\DeliveryChallanItem"/>
+  <preference for="Loom\VMS\Api\Data\VendorManagerInterface" type="Loom\VMS\Model\VendorManager"/>
+  <preference for="Loom\VMS\Api\Data\ItemActionInterface" type="Loom\VMS\Model\ItemAction"/>
+  <preference for="Loom\VMS\Api\Data\StockSheetInterface" type="Loom\VMS\Model\StockSheet"/>
+  <preference for="Loom\VMS\Api\Data\ReturnChallanInterface" type="Loom\VMS\Model\ReturnChallan"/>
+  <preference for="Loom\VMS\Api\Data\ReturnChallanItemInterface" type="Loom\VMS\Model\ReturnChallanItem"/>
+  <preference for="Loom\VMS\Api\RoughEstimateItemInterface" type="Loom\VMS\Model\RoughEstimateItem"/>
+  <preference for="Loom\VMS\Api\ReallotmentPriorityInterface" type="Loom\VMS\Model\ReallotmentPriority"/>
+  <!-- preference for Repository -->
+  <preference for="Loom\VMS\Api\SalesOrderRepositoryInterface" type="Loom\VMS\Model\Repository\SalesOrderRepository"/>
+  <preference for="Loom\VMS\Api\SalesOrderItemRepositoryInterface" type="Loom\VMS\Model\Repository\SalesOrderItemRepository"/>
+  <preference for="Loom\VMS\Api\VendorRepositoryInterface" type="Loom\VMS\Model\Repository\VendorRepository"/>
+  <preference for="Loom\VMS\Api\VendorLoginRepositoryInterface" type="Loom\VMS\Model\Repository\VendorLoginRepository"/>
+  <preference for="Loom\VMS\Api\CommissionRepositoryInterface" type="Loom\VMS\Model\Repository\CommissionRepository"/>
+  <preference for="Loom\VMS\Api\VendorCartRepositoryInterface" type="Loom\VMS\Model\Repository\VendorCartRepository"/>
+  <preference for="Loom\VMS\Api\RoughtEstimateRepositoryInterface" type="Loom\VMS\Model\Repository\RoughtEstimateRepository"/>
+  <preference for="Loom\VMS\Api\DeliveryChallanRepositoryInterface" type="Loom\VMS\Model\Repository\DeliveryChallanRepository"/>
+  <preference for="Loom\VMS\Api\ItemActionRepositoryInterface" type="Loom\VMS\Model\Repository\ItemActionRepository"/>
+  <preference for="Loom\VMS\Api\StockSheetRepositoryInterface" type="Loom\VMS\Model\Repository\StockSheetRepository"/>
+  <preference for="Loom\VMS\Api\ReturnChallanRepositoryInterface" type="Loom\VMS\Model\Repository\ReturnChallanRepository"/>
+  <preference for="Loom\VMS\Api\ReturnChallanItemRepositoryRepositoryInterface" type="Loom\VMS\Model\Repository\ReturnChallanItemRepository"/>
+  <!-- data soure for grid -->
+  <type name="Magento\Framework\View\Element\UiComponent\DataProvider\CollectionFactory">
+    <arguments>
+      <argument name="collections" xsi:type="array">
+        <item name="loom_vendor_listing_data_source" xsi:type="string">Loom\VMS\Model\ResourceModel\Vendor\Grid\Collection</item>
+        <item name="loom_vendor_order_listing_data_source" xsi:type="string">Loom\VMS\Model\ResourceModel\SalesOrderItem\Grid\Collection</item>
+        <item name="loom_vendor_manager_listing_data_source" xsi:type="string">Loom\VMS\Model\ResourceModel\VendorManager\Grid\Collection</item>
+        <item name="loom_priority_listing_data_source" xsi:type="string">Loom\VMS\Model\ResourceModel\ReallotmentPriority\Grid\Collection</item>
+      </argument>
+    </arguments>
+  </type>
+  <!-- for vendor listing grid -->
+  <type name="Loom\VMS\Model\ResourceModel\Vendor\Grid\Collection">
+    <arguments>
+      <argument name="mainTable" xsi:type="string">loom_vms_vendor</argument>
+      <argument name="eventPrefix" xsi:type="string">loom_vendor_grid_collection</argument>
+      <argument name="eventObject" xsi:type="string">loom_vms_loom_vendor</argument>
+      <argument name="resourceModel" xsi:type="string">Loom\VMS\Model\ResourceModel\Vendor</argument>
+    </arguments>
+  </type>
+  <!-- forvendor order listing -->
+  <type name="Loom\VMS\Model\ResourceModel\SalesOrderItem\Grid\Collection">
+    <arguments>
+      <argument name="mainTable" xsi:type="string">loom_sales_order_item</argument>
+      <argument name="eventPrefix" xsi:type="string">loom_vendor_order_grid_collection</argument>
+      <argument name="eventObject" xsi:type="string">loom_vms_loom_vendor_order</argument>
+      <argument name="resourceModel" xsi:type="string">Loom\VMS\Model\ResourceModel\SalesOrderItem</argument>
+    </arguments>
+  </type>
+  <!-- for venodor manager grid -->
+  <type name="Loom\VMS\Model\ResourceModel\VendorManager\Grid\Collection">
+    <arguments>
+      <argument name="mainTable" xsi:type="string">loom_vms_vendor_manager</argument>
+      <argument name="eventPrefix" xsi:type="string">loom_vendor_manager_grid_collection</argument>
+      <argument name="eventObject" xsi:type="string">loom_vms_loom_vendor_manager</argument>
+      <argument name="resourceModel" xsi:type="string">Loom\VMS\Model\ResourceModel\VendorManager</argument>
+    </arguments>
+  </type>
+  <!-- for reallotment priority grid -->
+  <type name="Loom\VMS\Model\ResourceModel\ReallotmentPriority\Grid\Collection">
+    <arguments>
+      <argument name="mainTable" xsi:type="string">loom_vms_reallotment_priority</argument>
+      <argument name="eventPrefix" xsi:type="string">loom_priority_grid_collection</argument>
+      <argument name="eventObject" xsi:type="string">loom_vms_priority</argument>
+      <argument name="resourceModel" xsi:type="string">Loom\VMS\Model\ResourceModel\ReallotmentPriority</argument>
+    </arguments>
+  </type>
+  <!-- session -->
+  <type name="Loom\VMS\Model\Session">
+    <arguments>
+      <argument name="storage" xsi:type="object">Loom\VMS\Model\Session\Storage</argument>
+    </arguments>
+  </type>
+</config>

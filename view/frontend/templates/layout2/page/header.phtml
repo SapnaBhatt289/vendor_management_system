@@ -1,0 +1,73 @@
+<?php
+
+/** @var $block \Loom\VMS\Block\Page\Header */
+$helper = $this->helper(\Loom\VMS\Helper\StoreConfig::class);
+$isPartner= $helper->isUserLoggedIn();
+$isAdmin= $helper->isAdminLoggedIn();
+$logoutUser = '';
+$adminName = '';
+$readOnlyUser = '';
+if($isPartner){
+    $logoutUser = $block->getUrl('vms/account/logout');
+    $canEdit = $helper->getUserPermission();
+    if(!$canEdit){
+        $readOnlyUser = 'ReadOnly User';
+    }
+}
+if($isAdmin){
+    $logoutUser = $block->getUrl('vms/admin_account/logout');
+    $adminName = $helper->vmsSession->getAdminName();
+}
+?>
+<?php switch ($block->getShowPart()):
+    case 'logo':
+        ?>
+        <a
+            href="<?= /* @escapeNotVerified */ $block->escapeUrl($block->getBaseUrl()) ?>"
+            class="wk-mp-logo">
+            <span class="wk-mp-logo-img-wrapper">
+                <img src="<?= /* @noEscape */ $this->getViewFileUrl('Loom_VMS::icon/logo-2.jpeg'); ?>" class='wk-mp-seller-header-logo' title="<?= $block->escapeHtml(__('Vendor Panel')) ?>"/>
+            </span>
+        </a>
+        <?php
+              break; ?>
+    <?php case 'user':
+        ?>
+        <div class="wk-mp-user wk-mp__action-dropdown-wrap">
+            <a
+                href="#"
+                onlick="return false;"
+                class="wk-mp__action-dropdown"
+                title="<?= $block->escapeHtml(__('My Account')) ?>"
+                data-mage-init='{"dropdown":{}}'
+                data-toggle="dropdown">
+                <span class="wk-mp-seller-header-logo-wrapper">
+                    <img src="<?= /* @noEscape */ $this->getViewFileUrl('Loom_VMS::icon/logo.jpeg'); ?>" class='wk-mp-seller-header-logo' title="<?= $block->escapeHtml(__('Vendor Panel')) ?>"/>
+                </span>
+                <span class="wk-mp__action-dropdown-text">
+                    <span class="wk-mp-user-account-text">
+                        <span class="wk-mp-user-account-text-wrapper">
+                            <?= $block->escapeHtml($adminName); ?>
+                        </span>
+                    </span>
+                </span>
+            </a>
+            <ul class="wk-mp__action-dropdown-menu">
+                <li class="wk-mp-dropdown-menu-logout">
+                    <a
+                        href="<?= /* @escapeNotVerified */ $block->escapeUrl($logoutUser) ?>"
+                        class="wk-mp-account-logout"
+                        title="<?= $block->escapeHtml(__('Logout')) ?>">
+                        <?= /* @escapeNotVerified */ $block->escapeHtml(__('Logout')) ?>
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <?php
+        break; ?>
+    <?php case 'other':
+        ?>
+        <?= $block->getChildHtml(); ?>
+        <?php
+              break; ?>
+<?php endswitch; ?>

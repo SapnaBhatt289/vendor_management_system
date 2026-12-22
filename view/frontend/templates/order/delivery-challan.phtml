@@ -1,0 +1,342 @@
+<?php
+$paramData = $this->getRequest()->getParams();
+$status = '';
+$userCanEdit = $block->getUserPermission();
+$filters = $block->getFilterValues();
+$activeFilters = $block->getActiveFilters();
+
+if (isset($paramData['status'])) {
+    $status = $paramData['status'] != ""?$paramData['status']:"";
+}
+ ?>
+<div class="filter_container">
+    <!-- Top bar with search and main controls (Always Visible) -->
+    <div class="top-bar">
+        <div class="controls-container">
+            <!-- 'active' class removed so it starts in default state -->
+            <button id="toggleFilterBtn" class="control-btn">
+                <i class="fa fa-filter"></i> Filters
+            </button>
+        </div>
+    </div>
+
+    <form action="<?= $block->escapeUrl($block->getCurrentUrl());?>" method="get" id="vendor-challan-filter">
+        <!-- Common Filters - This section is now always visible -->
+        <div class="common-filter-container">
+            <div class="filter-grid-layout">              
+
+                <!-- Challan Number -->
+                <div class="form-group">
+                    <label for="challan-number">Challan Number</label>
+                    <input type="text" id="challan-no" name="dc_number" value="<?= $block->escapeHtml($filters['dc_number'] ?? '')?>" placeholder="Enter Challan Number">
+                </div>
+
+                <!-- Invoice Number -->
+                <div class="form-group">
+                    <label for="invoice-number">Invoice Number</label>
+                    <input type="text" id="invoice-no" name="invoice_number" value="<?= $block->escapeHtml($filters['invoice_number'] ?? '')?>" placeholder="Enter Invoice Number">
+                </div>
+
+                <!-- Count of Item -->
+                <div class="form-group">
+                    <label for="item-count">Count of Item</label>
+                    <input type="number" id="item-count" name="item_count" value="<?= $block->escapeHtml($filters['item_count'] ?? '')?>" placeholder="Item Count">
+                </div>
+                   <!-- Status -->
+                <div class="form-group">
+                    <label for="status">Status</label>
+                    <select id="status" name="status">
+                        <option value="" selected>Select Status</option>
+                        <option <?= $status == 'pending' ? 'selected' : '' ?> value="pending">Pending</option>
+                        <option <?= $status == 'in_transit' ? 'selected' : '' ?> value="in_transit">In Transit</option>
+                        <option <?= $status == 'delivered' ? 'selected' : '' ?> value="delivered">Delivered</option>
+                        <option <?= $status == 'cancelled' ? 'selected' : '' ?> value="cancelled">Cancelled</option>
+                    </select>
+                </div>              
+            </div>
+        </div>
+
+        <!-- Collapsible Advanced Filters - This section is hidden by default -->
+        <div id="filterPanel" class="filter-panel hidden">
+            <div class="filter-grid-layout">
+                 <!-- AWB -->
+                <div class="form-group">
+                    <label for="awb">AWB</label>
+                    <input type="text" id="awb" name="awb" value="<?= $block->escapeHtml($filters['awb'] ?? '')?>" placeholder="AWB">
+                </div>
+
+                <!-- Courier Company -->
+                <div class="form-group">
+                    <label for="courier-company">Courier Company</label>
+                    <input type="text" id="courier" name="courier" value="<?= $block->escapeHtml($filters['courier'] ?? '')?>" placeholder="Courier Company">
+                </div>
+
+             
+                 <!-- Created At -->
+                <div class="form-group range-group wk-mp-body">
+                    <label>Created At</label>
+                    <div class="input-row">
+                        <label for="order-date-from">from</label>
+                        <input type="text" id="order-date-from" name="order_from_date" value="<?= $block->escapeHtml($filters['order_from'] ?? '')?>">
+                    </div>
+                    <div class="input-row">
+                        <label for="order-date-to">to</label>
+                        <input type="text" id="order-date-to" name="order_to_date" value="<?= $block->escapeHtml($filters['order_to'] ?? '')?>">
+                    </div>
+                </div>
+            </div>
+            <!-- Action buttons at the bottom of the advanced filter panel -->
+        </div>
+        <?php if (!empty($activeFilters)) : ?>
+            <div id="activeFiltersBar" class="active-filters-bar">
+                <div class="active-filters-content">
+                    <strong>Active filters:</strong>
+                    <div id="pillsContainer" class="pills-container">
+
+                        <?php
+                        $hasOrderFrom = isset($activeFilters['Order From']);
+                        $hasOrderTo = isset($activeFilters['Order To']);
+
+                        // Render "Order Date" pill if either date is present
+                        if ($hasOrderFrom || $hasOrderTo) {
+                            $orderDateValue = '';
+                            if ($hasOrderFrom && $hasOrderTo) {
+                                $orderDateValue = $activeFilters['Order From'] . ' to ' . $activeFilters['Order To'];
+                            } elseif ($hasOrderFrom) {
+                                $orderDateValue = 'From ' . $activeFilters['Order From'];
+                            } elseif ($hasOrderTo) {
+                                $orderDateValue = 'To ' . $activeFilters['Order To'];
+                            }
+                            ?>
+                            <div class="filter-pill" data-input-id="order-date">
+                                <span class="pill-label"><?= __('Created At') ?></span>
+                                <span class="pill-value"><?= $block->escapeHtml($orderDateValue) ?></span>
+                                <span class="remove-pill" title="Remove filter">×</span>
+                            </div>
+                        <?php
+                        }
+
+                        // Render other pills
+                        foreach ($activeFilters as $label => $filter) {
+                            if (in_array($label, ['Order From', 'Order To'])) {
+                                continue; // already rendered above
+                            }
+                            ?>
+                            <div class="filter-pill" data-input-id="<?= strtolower(str_replace(' ', '-', $label)) ?>">
+                                <span class="pill-label"><?= $block->escapeHtml($label) ?></span>
+                                <span class="pill-value"><?= $block->escapeHtml($filter) ?></span>
+                                <span class="remove-pill" title="Remove filter">×</span>
+                            </div>
+                        <?php } ?>
+                    </div>
+                </div>
+                <a href="#" id="clearAllBtn" class="clear-all-btn">Clear all</a>
+            </div>
+        <?php endif; ?>
+        <div class="filter-actions">
+            <button type="button" class="action-btn cancel-btn">Cancel</button>
+            <button type="submit" class="action-btn apply-btn">Apply Filters</button>
+        </div>
+    </form>
+</div>
+
+<div class="wk-mp-design">
+    <fieldset class="fieldset info wk-mp-fieldset">
+        <div class="grid">
+            <div class="hor-scroll">
+                <?php
+                if (count($block->getDeliveryChallanCollection())==0) { ?>
+                <div class="fieldset wk-mp-fieldset">
+                    <div class="wk-emptymsg">
+                        <?= $block->escapeHtml(__('No Items Available')) ?>
+                    </div>
+                </div>
+                <?php
+                } else { ?>
+                <div class="table-wrapper">
+                    <table cellspacing="0" class="border wk-mp-list-table wk-mp-list-container-table table"
+                        id="vendor-delivery-challlan">
+                        <thead>
+                            <tr>
+                                <th>
+                                    <span class="label">
+                                        <?= $block->escapeHtml(__('Created At'))?>
+                                    </span>
+                                </th>
+                                <th>
+                                    <span class="label name">
+                                        <?= $block->escapeHtml(__('Challan Number'))?>
+                                    </span>
+                                </th>
+                                <th>
+                                    <span class="label">
+                                        <?= $block->escapeHtml(__('Invoice Number'))?>
+                                    </span>
+                                </th>
+                                <th>
+                                    <span class="label">
+                                        <?= $block->escapeHtml(__('Count Of items'))?>
+                                    </span>
+                                </th>
+                                <th>
+                                    <span class="label">
+                                        <?= $block->escapeHtml(__('Total Challan Amount'))?>
+                                    </span>
+                                </th>
+                                <th>
+                                    <span class="label">
+                                        <?= $block->escapeHtml(__('AWB'))?>
+                                    </span>
+                                </th>
+                                <th>
+                                    <span class="label">
+                                        <?= $block->escapeHtml(__('Courier Partner'))?>
+                                    </span>
+                                </th>
+                                <th>
+                                    <span class="label">
+                                        <?= $block->escapeHtml(__('Action'))?>
+                                    </span>
+                                </th>
+                                <th>
+                                    <span class="label">
+                                        <?= $block->escapeHtml(__('Update AWB'))?>
+                                    </span>
+                                </th>
+                                <th>
+                                    <span class="label">
+                                        <?= $block->escapeHtml(__('Status'))?>
+                                    </span>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php                                
+                                foreach ($block->getDeliveryChallanCollection() as $item) { 
+                                    $challanStatus = $item->getIsReceived(); ?>
+                            <tr>
+                                <?php
+                                            $imgParam = $block->getProductImage($item->getProductId());
+                                        ?>
+                                <td data-th="<?= $block->escapeHtml(__('Created At'))?>">
+                                    <span class="label">
+                                        <?= /* @noEscape */ $block->formatDate($item->getCreatedAt()) ; ?>
+                                    </span>
+                                </td>
+                                <td data-th="<?= $block->escapeHtml(__('Challan Number'))?>">
+                                    <span class="label">
+                                        <?= /* @noEscape */ $item->getDcNumber(); ?>
+                                    </span>
+                                </td>
+                                <td data-th="<?= $block->escapeHtml(__('Invoice Number'))?>">
+                                    <span class="label">
+                                        <?= /* @noEscape */ $item->getInvoiceNumber(); ?>
+                                    </span>
+                                </td>
+                                <td data-th="<?= $block->escapeHtml(__('Count Of items'))?>">
+                                    <span class="label">
+                                        <?= /* @noEscape */ $item->getItemCount(); ?>
+                                    </span>
+                                </td>
+                                <td data-th="<?= $block->escapeHtml(__('Total Challan Amount'))?>">
+                                    <span class="label">
+                                        <?= /* @noEscape */ $item->getTotalInvoiceAmt(); ?>
+                                    </span>
+                                </td>
+                                <td data-th="<?= $block->escapeHtml(__('AWB'))?>">
+                                    <span class="label">
+                                        <?= /* @noEscape */ $item->getAwb(); ?>
+                                    </span>
+                                </td>
+                                <td data-th="<?= $block->escapeHtml(__('Partner'))?>">
+                                    <span class="label">
+                                        <?= /* @noEscape */ $item->getCourierPartner(); ?>
+                                    </span>
+                                </td>
+                                <td data-th="<?= $block->escapeHtml(__('Action'))?>">
+                                    <a target="_blank"
+                                        href="<?= $block->escapeUrl($block->getUrl('vms/order/printdeliverychallan', ['vendor_id' => $item->getVendorId(), 'dc_id' => $item->getId(), '_secure' => $this->getRequest()->isSecure()]));?>">
+                                        <span><?= $block->escapeHtml(__('Print')) ?></span>
+                                    </a>
+                                </td>
+                                <td data-th="<?= $block->escapeHtml(__('Action'))?>">
+                                    <?php if($challanStatus == 0 && $userCanEdit) { ?>
+                                    <a href="#" class="update-dc-awb" data-dc-id=<?= $item->getId() ?>>
+                                        <span><?= $block->escapeHtml(__('Update AWB')) ?></span>
+                                    </a>
+                                    <?php } ?>
+                                    <div class="update-awb-<?= $item->getId() ?> display-none">
+                                        <div class="challan-details">
+
+                                            <div class="popup-field">
+                                                <label class="label"><?= $block->escapeHtml(__('AWB')) ?>:</label>
+                                                <div class="popup-control">
+                                                    <input type="text" name="awb" id="awb"
+                                                        class="input-text awb-<?= $item->getId() ?>" />
+                                                </div>
+                                            </div>
+
+                                            <div class="popup-field">
+                                                <label
+                                                    class="label"><?= $block->escapeHtml(__('Courier Partner')) ?>:</label>
+                                                <div class="popup-control">
+                                                    <input type="text" name="partner" id="partner"
+                                                        class="input-text partner-<?= $item->getId() ?>" />
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </td>
+                                <td data-th="<?= $block->escapeHtml(__('Action'))?>">
+                                    <?php if($challanStatus == 0 && $userCanEdit) { ?>
+                                    <a href="#" class="cancel-dc" data-dc-id=<?= $item->getId() ?>>
+                                        <span><?= $block->escapeHtml(__('Cancel')) ?></span>
+                                    </a>
+                                    <?php }
+                                            if($challanStatus == 1) { ?>
+                                    <span><?= $block->escapeHtml(__('Received By Loom')) ?></span>
+                                    <?php } 
+                                            if($challanStatus == 2 || $challanStatus == 3) { ?>
+                                    <span><?= $block->escapeHtml(__('Cancelled')) ?></span>
+                                    <?php } ?>
+                                </td>
+                            </tr>
+                            <?php
+                                }?>
+                        </tbody>
+                    </table>
+                </div>
+                <?php
+                }?>
+            </div>
+        </div>
+        <?php if ($block->getPagerHtml()): ?>
+        <div class="order-products-toolbar toolbar bottom"><?= $block->getPagerHtml(); ?></div>
+        <?php endif ?>
+    </fieldset>
+</div>
+<div class="buttons-set">
+    <p class="back-link back_link">
+        <a href="javascript:;" onclick="javascript: window.history.back();" class="left">&laquo;
+            <?= $block->escapeHtml(__('Back')) ?></a>
+    </p>
+</div>
+<!-- Proxy scrollbar that scrolls the same as .fixed-scroll-container -->
+<div id="body-scrollbar">
+  <div id="scrollbar-content" style="height: 1px;"></div>
+</div>
+<?php
+    $formData = [
+       'update_dc_awb' => $block->getUrl('vms/order/updateawb'),
+       'cancel_dc' => $block->getUrl('vms/order/canceldc')
+    ];
+    $serilaizeData = json_encode($formData);
+?>
+<script type="text/x-magento-init">
+    {
+        "*": {
+            "Loom_VMS/js/utility" : <?= $serilaizeData ?>
+        }
+    }
+</script>

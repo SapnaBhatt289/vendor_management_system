@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="Loom_VMS::vms" title="Vendor Management System" translate="title" module="Loom_VMS" sortOrder="100" resource="Loom_VMS::vms" parent="Loom_Marquee::menu"/>
+        <add id="Loom_VMS::all_vendor" title="Vendor Listing" translate="title" module="Loom_VMS" sortOrder="10" resource="Loom_VMS::all_vendor" parent="Loom_VMS::vms" action="vms/vendor/index"/>
+        <add id="Loom_VMS::vendor_manager" title="Vendor Manager" module="Loom_VMS" sortOrder="11"  action="vms/admin/index" parent="Loom_VMS::vms" resource="Loom_VMS::vendor_manager"/>
+         <add id="Loom_VMS::reallot_priority" title="Reallotment Priority" module="Loom_VMS" sortOrder="12"  action="vms/reallotment/index" parent="Loom_VMS::vms" resource="Loom_VMS::reallot_priority"/>
+    </menu>
+</config>
